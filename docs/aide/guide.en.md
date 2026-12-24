@@ -145,6 +145,12 @@ Fourteen templates are available: scrolling page, expanding panels, tabs, flip c
 - **Points game**: each question has a theme and a value.
 - **Software simulation**: add one screenshot per step, then draw the place to click. You can also ask for a text to type.
 
+### Using a quiz or activity elsewhere
+
+**Export to H5P**, in the quiz or activity window, creates a file that Moodle and other platforms can import and edit. The platform must already have the H5P content types. Omegia lists what has no equivalent: areas on a picture, written answers, scales, points game, simulation. Your scoring is not kept.
+
+If the platform refuses the file, export it again and choose the type **H5P, older platform**.
+
 ### Dialogue
 
 A dialogue is a series of scenes. In each one a character speaks and the learner chooses a reply. Drag the dot of a reply to a scene to connect them. Each reply can be worth points, and each ending can be a success or a retry. Characters are drawn in Omegia or made from photos; in that case, get the written consent of the people shown.
@@ -174,6 +180,8 @@ Three sources are possible: an address, an HTML file or an embed code. Check the
 The preview shows the module as learners will see it. The arrow of the button lets you start from the current slide, choose a few slides, or simulate a tablet or a phone.
 
 Omegia reads the saved file. After a change in PowerPoint, save, then refresh the preview.
+
+**Frame by frame** opens a bar under the preview. Move the cursor, go forward or back one frame (arrow keys), or play in slow motion down to a tenth of the speed. Click steps follow one another and sounds are silent. Click the button again to close the bar.
 
 ### Fidelity
 
@@ -262,6 +270,8 @@ Recorded voices and text drawn inside pictures still have to be redone.
 
 The whole course is saved to an MP4 file, voice and animations included. Quizzes and activities are shown in their starting state. The window lists what will no longer be interactive.
 
+Once the video is ready, **Put on YouTube** opens the upload page in your browser and shows the file in its folder. The upload uses your own account and does not go through Omegia.
+
 ## Getting help from an AI
 
 The assistant is optional and nothing is connected at first. In the AI engine page, choose between a model installed at your place and an online service with your own key. Each page says what will be sent and to whom, before you click.
@@ -317,6 +327,24 @@ Check that the quiz is a scored quiz, that the destination is SCORM and that you
 
 In the Windows settings, open **Privacy & security**, then allow desktop apps to use the microphone and camera. Close any software already using them.
 
+### Updating Omegia
+
+Open **Help > Updates**. Omegia looks for a new version only when you click **Look for an update**. The downloaded installer is accepted only if it carries the Omegia signature. The previous version stays available if you want to go back.
+
 ### Reporting a problem
 
 Describe what you did, with your versions of Windows and PowerPoint, on the project page: github.com/jinroh31-lgtm/omegia. The Omegia log helps to understand an error; a button in the **Help** window opens it. Do not attach a confidential presentation.
+
+## What is new
+
+### Version 1.1
+
+- 3D charts drawn in depth and animated: columns, bars, cylinders, cones, pyramids, lines, areas and pies.
+- Preview frame by frame and in slow motion.
+- Export of quizzes and activities to H5P.
+- Signed updates, on request.
+- xAPI, SCORM 2004 and AICC tracking corrected after trials on real platforms.
+
+### Version 1.0
+
+- Remarks without a server, free resources, Windows executable, scrolling page, guide and course in English.

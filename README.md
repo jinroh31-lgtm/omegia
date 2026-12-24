@@ -40,12 +40,13 @@ L'interface, le cours et le guide existent en français et en anglais : Omegia s
 | Travail à plusieurs | Version à relire et remarques rassemblées sans serveur, archive de projet, historique |
 | Ressources | Plus de 1 400 icônes libres à recolorer, recherche dans ses propres dossiers |
 | Accessibilité | Descriptions d'images, ordre de lecture, clavier, contrastes, sous-titres réglables par l'apprenant |
-| Publication | Dossier HTML5, SCORM 1.2, SCORM 2004 (2e, 3e et 4e éditions), xAPI, cmi5, AICC, mot de passe, dépôt sur un serveur (SFTP, FTPS, FTP), exécutable Windows |
+| Publication | Dossier HTML5, SCORM 1.2, SCORM 2004 (2e, 3e et 4e éditions), xAPI, cmi5, AICC, mot de passe, dépôt sur un serveur (SFTP, FTPS, FTP), exécutable Windows, export des quiz et activités en H5P |
 
 | | |
 |---|---|
 | ![Dialogue](docs/captures/dlg.png) | ![Livre](docs/captures/livre-tourne.png) |
 | ![Règles](docs/captures/logique-regles.png) | ![Habillage](docs/captures/habillage-editeur.png) |
+| ![Graphiques 3D](docs/captures/graphiques-3d.png) | ![Aperçu image par image](docs/captures/image-par-image.png) |
 | ![Activité](docs/captures/act-gallery.png) | ![Ordre de lecture](docs/captures/lecture.png) |
 
 ## Intelligence artificielle, si vous le voulez
@@ -56,14 +57,14 @@ Omegia n'envoie aucune statistique. Il n'utilise le réseau que pour ce que vous
 
 ## État du projet
 
-Version 1.0.0 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
+Version 1.1.0 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
 
-**Essayé sur Moodle :** un module SCORM 1.2 avec quiz (ouverture, reprise, note, réponses enregistrées).
+**Essayé sur de vraies plateformes :** Moodle 5.2 avec un compte d'étudiant (SCORM 1.2, SCORM 2004 2e, 3e et 4e éditions, AICC, H5P : ouverture, reprise, réponses, note, achèvement) ; base de suivi xAPI de référence de l'ADL (reprise, réponses, réussite, fermeture).
 
-**Pas encore essayé en conditions réelles :** suivi xAPI, cmi5 et AICC avec une vraie plateforme, services d'IA en ligne, lecture des vidéos en ligne. Les paquets SCORM sont contrôlés par des tests automatiques et sur un simulateur de plateforme.
+**Pas encore essayé en conditions réelles :** cmi5 avec une vraie plateforme, services d'IA en ligne, lecture des vidéos en ligne.
 
 **Limites connues :**
-- graphiques 3D dessinés à plat, cartes géographiques gardées en image ;
+- cartes géographiques des graphiques gardées en image ;
 - épaisseur des formes 3D non dessinée, certains effets de lumière approchés ;
 - langues écrites de droite à gauche : le lecteur n'est pas mis en miroir ;
 - protection par dates ou par sites : dissuasive, un utilisateur averti peut la contourner.

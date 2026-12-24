@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Windows;
+using Loriot.App.Core;
 using Loriot.App.Ui;
 using Loriot.Project;
 using Loriot.Publish.Module;
@@ -156,6 +157,7 @@ internal sealed partial class AppHost
                     break;
                 }
             case "pdf": await QuizPdf(e, (string?)m["title"] ?? "quiz", (int?)m["count"] ?? 1, (bool?)m["review"] == true); break;
+            case "open": await QuizOpen(e, m["file"] as JsonObject); break;
             case "printReady": e.PrintReady?.TrySetResult(true); break;
             case "aiEngine": case "aiSettings": case "aiStop": case "aiText": case "aiQuestions": await QuizAi(e, m); break;
             case "pickBook": case "bookPage": case "bookDone": await BookMessage(e, m); break;
@@ -213,6 +215,20 @@ internal sealed partial class AppHost
             if (e is { Dirty: true, Draft: { } d }) Guard("brouillon du quiz", () => { e.Id ??= QuizStore.NewId(); d["id"] = e.Id; e.Store.Save(d); if (e.Placed && e.SlideKey != null) AttachQuiz(e.Session!, e.SlideKey, e.Store.Kind, e.Id, e.Attach); });
             e.Closing = true; e.Window.Close();
         }
+    }
+
+    /// <summary>Export au format ouvert de contenus interactifs, avec la liste de ce qui n'a pas d'équivalent (F-213).</summary>
+    private async Task QuizOpen(QuizEditing e, JsonObject? file)
+    {
+        if (file == null) return; var title = (string?)file["title"] ?? "quiz"; var d = new Microsoft.Win32.SaveFileDialog { FileName = ModulePublisher.SafeName(title) + ".h5p", Filter = $"{_s["quiz.openTypes"]}|*.h5p|{_s["quiz.openOlder"]}|*.h5p" }; if (d.ShowDialog(e.Window) != true) return; var older = d.FilterIndex == 2; var copy = (JsonObject)file.DeepClone(); OpenExportReport r;
+        try { r = await Task.Run(() => new OpenExport(e.Store.ContentDir, _s.Lang == "en" && copy["lang"] == null ? "en" : (string?)copy["lang"] ?? "fr", older).Write(copy, d.FileName)); }
+        catch (Exception x) when (x is IOException or UnauthorizedAccessException) { e.Window.Post(new JsonObject { ["type"] = "notice", ["text"] = _s["quiz.openFailed", ("e", x.Message)] }); return; }
+        e.Window.Post(new JsonObject { ["type"] = "notice", ["text"] = r.Done == 0 ? _s["quiz.openNone"] : _s["quiz.openDone", ("n", r.Done), ("file", Path.GetFileName(d.FileName))] }); if (_windows.TryGetValue("open-export", out var before)) before.Close();
+        Window("open-export", () => new PanelWindow(_s, _s["quiz.openTitle"], w =>
+        {
+            w.Text(r.Done == 0 ? _s["quiz.openNone"] : _s["quiz.openDone", ("n", r.Done), ("file", Path.GetFileName(d.FileName))]); if (r.Done > 0) w.Text(_s["quiz.openHow"]);
+            if (r.Left.Count > 0) { w.Heading(_s["quiz.openLeft"]); foreach (var (t, why) in r.Left) w.Text("• " + (t.Length > 90 ? t[..90] + "…" : t) + " — " + why); } if (r.Notes.Count > 0) { w.Heading(_s["quiz.openNotes"]); foreach (var t in r.Notes) w.Text("• " + t); }
+        }, 620, 520));
     }
 
     private async Task QuizPdf(QuizEditing e, string title, int count, bool review)

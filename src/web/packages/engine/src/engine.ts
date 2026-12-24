@@ -78,7 +78,9 @@ export class Engine {
     const e = renderSlide(p.slide, { assetUrl: id => (media.has(id) ? 'link:' : p.assets[id] ?? this.opt.assetUrl(id)), slideSize: p.slideSize }).root; for (const x of e.querySelectorAll('[id]')) if (!x.closest('defs')) x.removeAttribute('id'); for (const x of e.querySelectorAll('audio, .lrt-hit')) x.remove(); for (const x of e.querySelectorAll('video')) x.controls = false; e.removeAttribute('aria-label'); return e;
   }
 
-  private outgoing: { player: SlidePlayer; anims: Animation[]; end: () => void; until: number } | null = null;
+  private outgoing: { player: SlidePlayer; anims: Animation[]; end: () => void; until: number; added: HTMLElement[] } | null = null;
+  /** Curseur temporel de l'aperçu (F-210) : la transition reste rejouable dans les deux sens. */
+  hold = false;
   private dropOutgoing() { const o = this.outgoing; if (!o) return; this.outgoing = null; o.end(); o.player.destroy(); }
   /** Copie inerte d'une diapositive, pour les transitions en morceaux. */
   private copy(of: HTMLElement) { const c = of.cloneNode(true) as HTMLElement; for (const e of c.querySelectorAll('[id]')) if (!e.closest('defs')) e.removeAttribute('id'); for (const e of c.querySelectorAll('audio')) e.remove(); for (const e of c.querySelectorAll('video')) { e.removeAttribute('autoplay'); e.muted = true; } c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.inert = true; Object.assign(c.style, { position: 'absolute', left: '0', top: '0' }); this.host.appendChild(c); return c; }
@@ -89,7 +91,7 @@ export class Engine {
       if (f.outParts) for (const k of f.outParts) { const c = this.copy(prev.root); added.push(c); go(c, k); } if (f.inParts) for (const k of f.inParts) { const c = this.copy(p.root); added.push(c); go(c, k); } go(prev.root, f.outgoing); if (f.onTop) go(p.root, [{ zIndex: '1' }, { zIndex: '1' }]);
       if (f.content) { const b = document.createElement('div'); b.setAttribute('aria-hidden', 'true'); b.style.cssText = `position:absolute;left:0;top:0;width:${p.rendered.widthPx}px;height:${p.rendered.heightPx}px;overflow:hidden`; for (const [i, r] of [prev.root, p.root].entries()) { const g = r.querySelector(':scope > .lrt-bg'); if (!g) continue; const c = g.cloneNode(true) as Element; b.appendChild(c); if (i) go(c, [{ opacity: '0' }, { opacity: '1' }]); } this.host.prepend(b); added.push(b); const no = [{ visibility: 'hidden' }, { visibility: 'hidden' }]; for (const r of [prev.root, p.root, ...added.filter(x => x !== b)]) { for (const g of r.querySelectorAll(':scope > .lrt-bg')) go(g, no); go(r, [{ backgroundColor: 'transparent' }, { backgroundColor: 'transparent' }]); } }
     }
-    this.outgoing = { player: prev, anims, until: p.transitionDur, end: () => { end(); for (const a of anims) a.cancel(); for (const e of added) e.remove(); } };
+    this.outgoing = { player: prev, anims, until: p.transitionDur, added, end: () => { end(); for (const a of anims) a.cancel(); for (const e of added) e.remove(); } };
   }
   /** Charge une diapositive. Avec `transition`, l'ancienne reste affichée et joue la partie « départ »
    *  de la transition de la nouvelle, pilotée par la même horloge (aperçu = module = banc). */
@@ -114,7 +116,8 @@ export class Engine {
   private syncOutgoing() {
     const o = this.outgoing; if (!o || !this.player) return;
     const t = this.player.time;
-    if (t >= o.until) { this.dropOutgoing(); return; }
+    if (this.hold) for (const e of [o.player.root, ...o.added]) e.style.visibility = t >= o.until ? 'hidden' : '';
+    if (t >= o.until && !this.hold) { this.dropOutgoing(); return; }
     for (const a of o.anims) a.currentTime = Math.max(0, t);
   }
   /** Lecture en temps réel (horloge réelle). Onglet en arrière-plan : pas de dérive, l'horloge reprend où elle était. */

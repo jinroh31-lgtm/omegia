@@ -78,6 +78,20 @@
   "Téléphone": "Phone",
   "Pivoter": "Rotate",
   "Rejouer": "Replay",
+  "Étape {k} sur {n}": "Step {k} of {n}",
+  "{t} s sur {n} s": "{t} s of {n} s",
+  "Cette diapositive n'a ni animation ni transition.": "This slide has no animation or transition.",
+  "Lire": "Play",
+  "Pause": "Pause",
+  "Image par image": "Frame by frame",
+  "Image −1": "Frame −1",
+  "Image +1": "Frame +1",
+  "Vitesse": "Speed",
+  "1 ×": "1 ×",
+  "0,5 ×": "0.5 ×",
+  "0,25 ×": "0.25 ×",
+  "0,1 ×": "0.1 ×",
+  "Instant de la diapositive": "Time in the slide",
   "Modifier dans PowerPoint": "Edit in PowerPoint",
   "Fidélité": "Fidelity",
   "Actualiser l'aperçu": "Refresh preview",
@@ -235,5 +249,5 @@
   "Ajouter un dossier…": "Add a folder…",
   "Icônes Phosphor, licence MIT : utilisables librement dans vos cours.": "Phosphor icons, MIT licence: free to use in your courses.",
   "Créer un exécutable Windows": "Create a Windows executable",
-  "Nouvelles versions": "New versions"
+  "Mises à jour": "Updates"
 }

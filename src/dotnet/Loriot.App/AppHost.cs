@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
+using Loriot.App.Core;
 using Loriot.App.Ui;
 using Loriot.Convert.Fallback;
 using Loriot.HostBridge;
@@ -485,9 +486,26 @@ internal sealed partial class AppHost : IAppHandlers
     private void ShowHelp() => Window("help", () =>
     {
         var w = new WebWindow(_s, _s["help.title"], Page("help"), null, 1100, 780);
-        w.Message += m => Guard("aide", () => { switch ((string?)m["type"]) { case "tutorial": ShowTutorial(); break; case "pdf": Native.Open(Path.Combine(AppPaths.Web("app-ui"), "help", _s.Lang == "fr" ? "Guide-Omegia.pdf" : "Omegia-Guide.pdf")); break; case "news": Native.Open("https://github.com/jinroh31-lgtm/omegia/releases"); break; case "log": if (File.Exists(Log.File)) Native.Open(Log.File); else w.Say(_s["help.noLog"]); break; } });
+        w.Message += m => Guard("aide", () => { switch ((string?)m["type"]) { case "tutorial": ShowTutorial(); break; case "pdf": Native.Open(Path.Combine(AppPaths.Web("app-ui"), "help", _s.Lang == "fr" ? "Guide-Omegia.pdf" : "Omegia-Guide.pdf")); break; case "news": ShowUpdates(); break; case "log": if (File.Exists(Log.File)) Native.Open(Log.File); else w.Say(_s["help.noLog"]); break; } });
         return w;
     });
+
+    /// <summary>Mises à jour signées, à la demande (F-188).</summary>
+    private void ShowUpdates()
+    {
+        var up = new Updates(Path.Combine(AppPaths.Root, "installateurs")); var here = typeof(AppHost).Assembly.GetName().Version ?? new(0, 0); Release? found = null; string? note = null; var busy = false;
+        Window("updates", () => new PanelWindow(_s, _s["update.title"], w =>
+        {
+            void Tell(string t) { note = t; w.Refresh(); }
+            void Install(string file) { if (!up.Verify(file)) { Tell(_s["update.refused"]); return; } if (System.Diagnostics.Process.GetProcessesByName("POWERPNT").Length > 0) { Tell(_s["update.ppt"]); return; } Tell(_s["update.start"]); System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(file) { UseShellExecute = true }); _wpf.Shutdown(); }
+            w.Text(_s["update.now", ("v", here.ToString(3))]); w.Text(_s["update.help"]); if (note != null) w.Text(note);
+            if (found is { } f) w.Action(_s["update.get", ("v", f.Version)], () => _ = Run("mise à jour", async () => { if (busy) return; busy = true; try { var last = -1; var file = await up.DownloadAsync(f, new Progress<double>(p => { var k = (int)(p * 100); if (k / 5 != last / 5) { last = k; Tell(_s["update.getting", ("p", k)]); } }), _cts.Token); Install(file); } catch (UpdateException e) { Tell(_s[e.Key]); } finally { busy = false; } }));
+            else w.Action(_s["update.search"], () => _ = Run("mise à jour", async () => { if (busy) return; busy = true; Tell(_s["update.searching"]); try { var r = await up.LatestAsync(_cts.Token); if (r != null && Updates.Newer(r.Version, here)) found = r; Tell(r == null ? _s["update.unsigned"] : found != null ? _s["update.found", ("v", r.Version)] : _s["update.none"]); } catch (UpdateException e) { Tell(_s[e.Key]); } finally { busy = false; } }));
+            w.Action(_s["update.file"], () => { var d = new Microsoft.Win32.OpenFileDialog { Filter = "Omegia|Omegia-Setup-*.exe" }; if (d.ShowDialog(w) == true) Install(d.FileName); }); w.Text(_s["update.fileHelp"]);
+            var old = up.Kept().Where(x => Updates.Newer(here, x.Version)).ToList(); if (old.Count > 0) { w.Heading(_s["update.back"]); foreach (var o in old) w.Action(_s["update.backTo", ("v", o.Version)], () => Install(o.Path)); }
+            w.Action(_s["update.page"], () => Native.Open(Updates.Page));
+        }, 560, 480));
+    }
 
     /// <summary>Cours d'accueil fait avec Omegia : ouvert au démarrage tant qu'il n'est ni fini ni décoché.</summary>
     private void ShowTutorial() => Window("tutorial", () =>

@@ -596,7 +596,7 @@ export class Shell {
   private watch() {
     const tick = () => {
       if (this.gone.signal.aborted) return; const p = this.engine.current;
-      if (p && !this.busy) {
+      if (p && !this.busy && !this.engine.hold) {
         const end = this.slideEnd();
         if (!this.nav.currentEnded && p.time >= end) {
           this.nav.markEnded();

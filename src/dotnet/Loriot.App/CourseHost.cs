@@ -70,6 +70,7 @@ internal sealed partial class AppHost
                         var d = new Microsoft.Win32.SaveFileDialog { FileName = ModulePublisher.SafeName((string?)m["name"] is { Length: > 0 } n ? n : "cours") + ".mp4", Filter = "MP4|*.mp4", InitialDirectory = _session != null ? Path.GetDirectoryName(_session.PresentationPath) : null }; var ok = d.ShowDialog(w) == true; f.ExportTo = ok ? d.FileName : null; f.Store.Drop(VideoStore.Outputs); Re(("ok", ok)); break;
                     }
                 case "openFile": if (f.ExportTo is { } file && File.Exists(file)) Native.Open(file); Re(); break;
+                case "share": if (f.ExportTo is { } v && File.Exists(v)) { try { Clipboard.SetText((string?)m["text"] ?? ""); } catch (System.Runtime.InteropServices.COMException) { } System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{v}\""); Native.Open("https://www.youtube.com/upload"); } Re(); break;
                 case "openFolder": if (f.ExportTo is { } g) Native.Open(Path.GetDirectoryName(g)!); Re(); break;
             }
         }

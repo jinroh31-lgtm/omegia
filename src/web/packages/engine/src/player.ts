@@ -256,6 +256,11 @@ export class SlidePlayer {
     this.t = this.lastT = o + ms; for (const ev of this.events) { const A = this.acts.get(ev.act); ev.fired = A !== undefined && A + ev.begin < this.t; }
     this.seek(this.t); this.emit({ type: 'stepChanged', step: this.stepIndex, steps: this.steps.length });
   }
+  /** Aperçu à curseur (F-210) : toutes les étapes mises bout à bout, sans attendre de clic ni jouer de son. Rend les débuts d'étape et la durée. */
+  spread(): { starts: number[]; total: number } {
+    let t = this.transitionDur; this.acts.clear(); this.acts.set('slide', 0); const starts = this.steps.map((s, k) => { const m = this.times[k]; if (m !== null && m !== undefined) t = Math.max(t, this.transitionDur + m); const at = t; this.acts.set(`step:${k}`, at); const e = sequenceEnd(s); t += Number.isFinite(e) ? e : 0; return at; });
+    this.times = []; this.stepIndex = this.steps.length - 1; this.endEmitted = true; for (const ev of this.events) ev.fired = true; this.seek(0); return { starts, total: t };
+  }
   /** Instants prévus des étapes (null : au clic). */
   get marks(): readonly (number | null)[] { return this.times; }
   /** Vrai si une animation, ou la transition, change quelque chose entre deux instants. */

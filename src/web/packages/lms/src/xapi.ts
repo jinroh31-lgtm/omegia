@@ -95,10 +95,15 @@ export class XapiSession implements LmsSession {
   private flush(keepalive = false): void {
     const run = async () => {
       if (!this.queue.length) return; const batch = this.queue.splice(0); // retirés tout de suite : une fermeture pendant l'envoi ne les expédie pas deux fois
-      try { const r = await this.http(this.L.endpoint + 'statements', { method: 'POST', headers: this.head(true), body: JSON.stringify(batch), keepalive }); this.note('POST statements', [String(batch.length)], String(r.status)); if (!r.ok && r.status !== 409) throw new Error('HTTP ' + r.status); this.lost = false; }
+      // « keepalive » aussi en cours de route : un envoi parti juste avant la fermeture va au bout au lieu d'être coupé puis renvoyé
+      const post = async (l: Json[]) => { const body = JSON.stringify(l), r = await this.http(this.L.endpoint + 'statements', { method: 'POST', headers: this.head(true), body, keepalive: keepalive || body.length < 30000 }); this.note('POST statements', [String(l.length)], String(r.status)); if (!r.ok && r.status !== 409) throw new Error('HTTP ' + r.status); return r.status; };
+      // 409 : un relevé déjà enregistré fait refuser tout le lot ; les autres repartent donc un par un
+      try { if (await post(batch) === 409 && batch.length > 1) while (batch.length) { await post(batch.slice(0, 1)); batch.shift(); } this.lost = false; }
       catch (e) { this.queue.unshift(...batch); this.note('POST statements', [String(batch.length)], '', String(e)); if (!this.lost) { this.lost = true; this.o.onConnectionLost?.(); } this.keep(); }
     };
-    if (keepalive) void run(); else this.sending = this.sending.then(run);
+    // à la fermeture il n'y a plus de second essai : un envoi par relevé, pour qu'un relevé refusé n'emporte pas les autres (la norme cmi5 impose l'ordre, donc un seul lot)
+    if (keepalive && !this.c5 && this.queue.length < 9) { const all = this.queue.splice(0); for (const x of all) { this.queue = [x]; void run(); } }
+    else if (keepalive) void run(); else this.sending = this.sending.then(run);
   }
   /** File locale (xAPI seulement : la norme cmi5 interdit d'écrire après la fin de la session). */
   private keep() { if (!this.c5) try { this.o.storage?.setItem(this.key('file'), JSON.stringify(this.queue.slice(-200))); } catch { /* quota */ } }
@@ -109,9 +114,11 @@ export class XapiSession implements LmsSession {
   suspendData() { return this.suspend; }
   pendingLocal(): string | null { try { return this.o.storage?.getItem(this.key('etat')) ?? null; } catch { return null; } }
   returnUrl() { return this.ret; }
+  private saving = false;
   private save(keepalive = false) {
-    const body = JSON.stringify({ suspend: this.suspend, earned: this.saved });
-    const run = async () => { try { const r = await this.http(this.url('activities/state', this.stateQ('omegia.reprise')), { method: 'PUT', headers: this.head(true), body, keepalive }); this.note('PUT state', [], String(r.status)); if (!r.ok) throw new Error('HTTP ' + r.status); this.o.storage?.removeItem(this.key('etat')); } catch (e) { this.note('PUT state', [], '', String(e)); try { this.o.storage?.setItem(this.key('etat'), this.suspend); } catch { /* quota */ } } };
+    if (!keepalive && this.saving) return; // un enregistrement attend déjà son tour : il prendra l'état le plus récent
+    if (!keepalive) this.saving = true;
+    const run = async () => { if (!keepalive) this.saving = false; const body = JSON.stringify({ suspend: this.suspend, earned: this.saved }); try { const r = await this.http(this.url('activities/state', this.stateQ('omegia.reprise')), { method: 'POST', headers: this.head(true), body, keepalive }); this.note('POST state', [], String(r.status)); if (!r.ok) throw new Error('HTTP ' + r.status); this.o.storage?.removeItem(this.key('etat')); } catch (e) { this.note('POST state', [], '', String(e)); try { this.o.storage?.setItem(this.key('etat'), this.suspend); } catch { /* quota */ } } };
     if (keepalive) void run(); else this.sending = this.sending.then(run);
   }
   saveProgress(_location: string, suspend: string): boolean { if (!this.connected) return false; this.suspend = suspend; this.save(); return true; }

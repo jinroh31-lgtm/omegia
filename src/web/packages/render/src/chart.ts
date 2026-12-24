@@ -1,5 +1,6 @@
 // Graphiques (F-007) : dessin vectoriel élément par élément. Une série = un groupe, un point = un tracé (data-s, data-c), animables séparément.
 import { EMU_PER_PX, type ChartAxis, type ChartGroup, type ChartLabels, type ChartMarker, type ChartNode, type ChartSeries, type Fill, type Line, type Run, type TextBody } from '@loriot/model-types';
+import { drawPie3d, drawVolume, type Kit } from './chart-3d';
 import { drawRecent } from './chart-recent';
 import { format } from './chart-format';
 import { autoScale, fit, place, ticks, type Scale } from './chart-scale';
@@ -75,6 +76,7 @@ export function drawChart(node: ChartNode, w: number, h: number, paint: Paint, l
   if (rnd) {
     const g = node.groups.find(q => q.type === 'pie' || q.type === 'doughnut')!, ring = g.type === 'doughnut', out = !ring && g.series[0].labels && (g.series[0].labels.pos === 'outEnd'), m = out ? lh(sizeOf(runOf(g.series[0].labels!.style))) * 1.2 : 0, at = bx(node.plot) ?? { x: area.x + m, y: area.y + m, w: area.w - 2 * m, h: area.h - 2 * m }, side = Math.min(at.w, at.h), cx = at.x + at.w / 2, cy = at.y + at.h / 2, list = ring ? g.series : g.series.slice(0, 1), burst = Math.max(0, ...list.flatMap(s => [s.explosion ?? 0, ...(s.points ?? []).map(p => p.explosion ?? 0)])) / 100, R1 = side / 2 / (1 + burst), R0 = ring ? (R1 * (g.hole ?? 50)) / 100 : 0;
     box(back, at, node.plotFill, node.plotLine);
+    if (node.view3d && !ring) { const c = list[0].cats ?? []; drawPie3d({ ...kit(), names: list[0].values.map((_, i) => nameOf(c[i] ?? String(i + 1))) }, g, at); return svg; }
     list.forEach((s, k) => { const G = group(s), V = s.values.map(v => Math.abs(v ?? 0)), sum = V.reduce((a, b) => a + b, 0) || 1, a0 = ((g.firstAngle ?? 0) / 180) * Math.PI, ri = R0 + ((R1 - R0) * k) / list.length, ro = ring ? R0 + ((R1 - R0) * (k + 1)) / list.length : R1; let a = a0; const labels: (() => void)[] = [];
       V.forEach((v, i) => { const b = a + (v / sum) * 2 * Math.PI, mid = (a + b) / 2, ex = ((s.points?.find(p => p.idx === i)?.explosion ?? s.explosion ?? 0) / 100) * R1, ox = cx + Math.sin(mid) * ex, oy = cy - Math.cos(mid) * ex, at2 = (r: number, t: number) => `${n(ox + Math.sin(t) * r)} ${n(oy - Math.cos(t) * r)}`, big = b - a > Math.PI ? 1 : 0, whole = b - a > 2 * Math.PI - 1e-6, z = whole ? b - 1e-3 : b, c = nameOf(s.cats?.[i] ?? String(i + 1));
         if (v > 0) { const e = el('path', { d: ri > 0.5 ? `M${at2(ro, a)}A${n(ro)} ${n(ro)} 0 ${big} 1 ${at2(ro, z)}L${at2(ri, z)}A${n(ri)} ${n(ri)} 0 ${big} 0 ${at2(ri, a)}Z` : `M${n(ox)} ${n(oy)}L${at2(ro, a)}A${n(ro)} ${n(ro)} 0 ${big} 1 ${at2(ro, z)}Z`, ...say(s, i, c, s.values[i]) }); paint.fill(e, fillAt(s, i), 2 * ro, 2 * ro); const l = lineAt(s, i); if (stroked(l)) paint.line(e, l); G.append(e);
@@ -90,6 +92,8 @@ export function drawChart(node: ChartNode, w: number, h: number, paint: Paint, l
   const scaleOf = (a: ChartAxis | undefined, alongX: boolean, len: number, horizontal: boolean) => { const r = rangeOf(a, alongX), s = sizeOf(a && runOf(a.style)), room = horizontal ? Math.min(10, Math.max(5, len / (4.5 * s))) : Math.min(10, len / (0.95 * s)); if (r.pct) return { min: a?.min ?? (r.lo < 0 ? -1 : 0), max: a?.max ?? 1, major: a?.major ?? (room >= 9.9 ? 0.1 : room >= 5 ? 0.2 : 0.5) }; if (radar) return autoScale(r.lo, r.hi / 1.05, a ?? {}, len / (1.1 * s), true); return autoScale(r.lo, r.hi, a ?? {}, room, r.zero); };
   const cats = S.find(q => q.s.cats?.length)?.s.cats ?? [], N = Math.max(1, cats.length, ...S.map(q => q.s.values.length)), first = pairs[0], names = (a?: ChartAxis) => Array.from({ length: N }, (_, i) => nameOf(cats[i] ?? String(i + 1), a?.format && a.format !== 'General' ? a.format : undefined));
   const pctFmt = (a: ChartAxis, v: number) => format(v, a.format && a.format !== 'General' ? a.format : pairs.some(p => p.v === a && p.g.grouping === 'percentStacked') ? '0%' : a.format ?? S[0].s.format);
+
+  if (node.view3d && !radar && !pairs.some(q => xy(q.g))) { box(back, bx(node.plot) ?? area, node.plotFill, node.plotLine); drawVolume({ ...kit(), names: names(first.c), scale: (len, horizontal) => { const r = rangeOf(first.v, false), a = first.v, s = sizeOf(a && runOf(a.style)), room = horizontal ? Math.min(10, Math.max(5, len / (3.5 * s))) : Math.min(10, len / (1.42 * s)); return r.pct ? scaleOf(a, false, horizontal ? len : len / 1.5, horizontal) : autoScale(r.lo, r.hi / 1.05, a ?? {}, room, r.zero); }, format: pctFmt }, node.groups, first.c, first.v); return svg; }
 
   // ---------- Toile d'araignée ----------
   if (radar) {
@@ -159,6 +163,8 @@ export function drawChart(node: ChartNode, w: number, h: number, paint: Paint, l
     if (g.drop && stroked(g.drop)) for (let i = 0; i < N; i++) { const ys = all.map(q => q.pts[i]).filter(Boolean) as [number, number][]; if (!ys.length) continue; const e = el('path', { d: `M${n(ys[0][0])} ${n(Math.min(...ys.map(q => q[1])))}V${n(base)}`, fill: 'none' }); paint.line(e, g.drop); body.insertBefore(e, all[0].G); }
   }
   putAxes(); void lang; return svg;
+
+  function kit(): Omit<Kit, 'names'> { return { node, area, back, body, front, paint, text, rich, say, fillAt, lineAt, labelOf, putLabel, scale: () => ({ min: 0, max: 1, major: 1 }), format: (_, v) => String(v) }; }
 
   function bars(G: Element, s: ChartSeries, e: NonNullable<ChartSeries['errors']>[0], i: number, v: number, c: number, A: Ax, horizontal: boolean) {
     const V = (e.dir === 'x' ? s.xs ?? [] : s.values).filter((q): q is number => q !== null), mean = V.reduce((a, b) => a + b, 0) / (V.length || 1), sd = Math.sqrt(V.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, V.length - 1)); let hi = e.value, lo = e.value, mid = v;

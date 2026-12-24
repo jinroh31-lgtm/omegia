@@ -156,6 +156,12 @@ Quatorze modèles sont proposés : page à faire défiler, volets, onglets, cart
 - **Jeu à points** : chaque question a un thème et une valeur.
 - **Simulation** : ajoutez une capture d'écran par étape, puis tracez l'endroit où cliquer. Vous pouvez aussi demander un texte à saisir.
 
+### Réutiliser un quiz ou une activité ailleurs
+
+**Exporter en H5P**, dans la fenêtre du quiz ou de l'activité, crée un fichier que Moodle et d'autres plateformes savent importer et modifier. La plateforme doit déjà posséder les types de contenu H5P. Omegia liste ce qui n'a pas d'équivalent : zones sur une image, réponses rédigées, échelles, jeu à points, simulation. Le barème n'est pas repris.
+
+Si la plateforme refuse le fichier, exportez à nouveau en choisissant le type **H5P, plateforme plus ancienne**.
+
 ### Dialogue
 
 ![L'éditeur de dialogue](images/dialogue.png)
@@ -189,6 +195,8 @@ Trois sources sont possibles : une adresse, un fichier HTML ou un code d'intégr
 L'aperçu montre le module tel que le verra l'apprenant. La flèche du bouton permet de partir de la diapositive actuelle, de choisir quelques diapositives ou de simuler une tablette ou un téléphone.
 
 Omegia lit le fichier enregistré. Après une modification dans PowerPoint, enregistrez, puis cliquez sur **Actualiser l'aperçu**.
+
+**Image par image** ouvre une barre sous l'aperçu. Déplacez le curseur, avancez ou reculez d'une image (touches fléchées), ou lisez au ralenti jusqu'à un dixième de la vitesse. Les étapes au clic s'enchaînent et les sons se taisent. Un nouveau clic sur le bouton referme la barre.
 
 ### Fidélité
 
@@ -281,6 +289,8 @@ Les voix enregistrées et les textes dessinés dans les images restent à refair
 
 Tout le cours est enregistré dans un fichier MP4, voix et animations comprises. Les quiz et les activités y sont montrés dans leur état de départ. La fenêtre liste ce qui ne sera plus interactif.
 
+Une fois la vidéo créée, **Mettre sur YouTube** ouvre la page d'envoi dans votre navigateur et montre le fichier dans son dossier. L'envoi se fait avec votre compte, sans passer par Omegia.
+
 ## Se faire aider par une IA
 
 L'assistant est facultatif et rien n'est branché au départ. Dans **Moteur d'IA**, choisissez entre un modèle installé chez vous et un service en ligne avec votre propre clé. Chaque page indique ce qui sera envoyé et à qui, avant votre clic.
@@ -338,6 +348,24 @@ Vérifiez que le quiz est de nature **Quiz noté**, que la destination est SCORM
 
 Dans les paramètres de Windows, ouvrez **Confidentialité et sécurité**, puis autorisez les applications de bureau à utiliser le micro et la caméra. Fermez les logiciels qui s'en servent déjà.
 
+### Mettre Omegia à jour
+
+Ouvrez **Aide > Mises à jour**. Omegia ne cherche une nouvelle version que si vous cliquez sur **Rechercher une mise à jour**. L'installateur téléchargé est accepté seulement s'il porte la signature d'Omegia. La version précédente reste proposée, si vous voulez revenir en arrière.
+
 ### Signaler un problème
 
 Décrivez ce que vous avez fait, avec la version de Windows et de PowerPoint, sur la page du projet : github.com/jinroh31-lgtm/omegia. Le journal d'Omegia aide à comprendre une erreur ; un bouton de la fenêtre **Aide** l'ouvre. Ne joignez pas de présentation confidentielle.
+
+## Nouveautés
+
+### Version 1.1
+
+- Graphiques 3D dessinés en volume et animés : histogrammes, barres, cylindres, cônes, pyramides, courbes, aires et secteurs.
+- Aperçu image par image et au ralenti.
+- Export des quiz et des activités en H5P.
+- Mises à jour signées, à la demande.
+- Suivi xAPI, SCORM 2004 et AICC corrigé après des essais sur de vraies plateformes.
+
+### Version 1.0
+
+- Relecture sans serveur, ressources libres, exécutable Windows, page à faire défiler, guide et cours en anglais.

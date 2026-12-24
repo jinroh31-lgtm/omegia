@@ -2265,8 +2265,8 @@
         "blanks": {
           "type": "string"
         },
-        "bars3d": {
-          "type": "boolean"
+        "view3d": {
+          "$ref": "#/definitions/ChartView3d"
         },
         "recent": {
           "type": "boolean"
@@ -2347,6 +2347,9 @@
         },
         "overlap": {
           "type": "number"
+        },
+        "shape": {
+          "type": "string"
         },
         "hole": {
           "type": "number"
@@ -2450,6 +2453,9 @@
         },
         "smooth": {
           "type": "boolean"
+        },
+        "shape": {
+          "type": "string"
         },
         "explosion": {
           "type": "number"
@@ -2819,6 +2825,56 @@
         "style"
       ],
       "additionalProperties": false
+    },
+    "ChartView3d": {
+      "type": "object",
+      "properties": {
+        "rotX": {
+          "type": "number"
+        },
+        "rotY": {
+          "type": "number"
+        },
+        "rightAngle": {
+          "type": "boolean"
+        },
+        "perspective": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "gapDepth": {
+          "type": "number"
+        },
+        "floorFill": {
+          "$ref": "#/definitions/Fill"
+        },
+        "floorLine": {
+          "$ref": "#/definitions/Line"
+        },
+        "sideFill": {
+          "$ref": "#/definitions/Fill"
+        },
+        "sideLine": {
+          "$ref": "#/definitions/Line"
+        },
+        "backFill": {
+          "$ref": "#/definitions/Fill"
+        },
+        "backLine": {
+          "$ref": "#/definitions/Line"
+        }
+      },
+      "required": [
+        "rotX",
+        "rotY"
+      ],
+      "additionalProperties": false,
+      "description": "Vue d'un graphique en volume ; angles en degrés, proportions en pourcentage."
     },
     "DiagramNode": {
       "type": "object",

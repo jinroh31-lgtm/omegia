@@ -12,7 +12,7 @@ function server(launch: Record<string, unknown> = {}, down = { on: false }) {
     const x = new URL(u), m = i.method ?? 'GET', id = x.searchParams.get('stateId') ?? ''; calls.push(m + ' ' + x.pathname);
     if (down.on) throw new TypeError('réseau'); if (x.pathname === '/f') return new Response('{"auth-token":"abc"}');
     expect((i.headers as Record<string, string>).Authorization).toBe('Basic abc');
-    if (x.pathname.endsWith('/state')) { if (m === 'PUT') { docs.set(id, i.body as string); return new Response(null, { status: 204 }); } return docs.has(id) ? new Response(docs.get(id)) : new Response('', { status: 404 }); }
+    if (x.pathname.endsWith('/state')) { if (m === 'POST') { docs.set(id, i.body as string); return new Response(null, { status: 204 }); } return docs.has(id) ? new Response(docs.get(id)) : new Response('', { status: 404 }); }
     if (x.pathname.endsWith('/statements')) { st.push(...(JSON.parse(i.body as string) as S[])); return new Response('[]'); } return new Response('', { status: 404 });
   }) as unknown as typeof fetch;
   return { http, st, calls, docs };

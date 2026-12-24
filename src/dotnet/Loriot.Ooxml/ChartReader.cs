@@ -25,7 +25,7 @@ internal sealed partial class SlideReader
             var pp = plot.Element(C + "spPr"); n.PlotFill = ReadFill(pp); n.PlotLine = pp?.Element(A + "ln") is { } l1 ? ReadLine(l1, null) : null;
             var kinds = plot.Elements().Where(x => x.Name.Namespace == C && x.Name.LocalName.EndsWith("Chart")).ToList(); var total = kinds.Sum(k => k.Elements(C + "ser").Count()); var approx = new List<string>();
             foreach (var k in kinds) if (ReadGroup(k, total, kinds.Count, approx) is { } g) { n.Groups.Add(g); }
-            if (n.Groups.Count == 0) return null;
+            if (n.Groups.Count == 0) return null; if (kinds.FirstOrDefault(k => k.Name.LocalName is "bar3DChart" or "line3DChart" or "area3DChart" or "pie3DChart") is { } solid) n.View3d = ReadView(chart, solid);
             foreach (var a in plot.Elements().Where(x => x.Name.LocalName is "catAx" or "valAx" or "dateAx" or "serAx")) n.Axes.Add(ReadAxis(a));
             var single = total == 1; var auto = chart.Element(C + "autoTitleDeleted"); var t = chart.Element(C + "title");
             // un graphique à une seule série porte le nom de cette série, sauf si l'auteur a retiré le titre
@@ -38,6 +38,13 @@ internal sealed partial class SlideReader
         finally { _curPart = prev; _chartTx = null; }
     }
 
+    /// <summary>Vue en volume : angles et proportions écrits, sinon les valeurs de départ de l'hôte.</summary>
+    ChartView3d ReadView(XElement chart, XElement k)
+    {
+        var v = chart.Element(C + "view3D"); var pie = k.Name.LocalName == "pie3DChart"; Fill? F(string n) => ReadFill(chart.Element(C + n)?.Element(C + "spPr")); Line? L(string n) => chart.Element(C + n)?.Element(C + "spPr")?.Element(A + "ln") is { } l ? ReadLine(l, null) : null;
+        return new ChartView3d { RotX = Num(Val(v, "rotX")) ?? (pie ? 30 : 15), RotY = Num(Val(v, "rotY")) ?? (pie ? 0 : 20), RightAngle = !pie && (Flag(v, "rAngAx") ?? k.Name.LocalName == "bar3DChart") ? true : null, Perspective = Num(Val(v, "perspective")), Height = Num(Val(v, "hPercent")?.TrimEnd('%')), Depth = Num(Val(v, "depthPercent")?.TrimEnd('%')), GapDepth = Num(Val(k, "gapDepth")?.TrimEnd('%')),
+            FloorFill = F("floor"), FloorLine = chart.Element(C + "floor")?.Element(C + "spPr") == null ? new Line { W = 9525, Fill = new SolidFill { Color = "868686FF" } } : L("floor"), SideFill = F("sideWall"), SideLine = L("sideWall"), BackFill = F("backWall"), BackLine = L("backWall") };
+    }
     /// <summary>Place posée à la main (`manualLayout`), en fractions du graphique.</summary>
     static Box? Manual(XElement e, SceneNode n)
     {
@@ -93,8 +100,8 @@ internal sealed partial class SlideReader
     ChartGroup? ReadGroup(XElement k, int total, int kinds, List<string> approx)
     {
         var name = k.Name.LocalName; var flat = name.Replace("3D", ""); var type = flat switch { "barChart" => "bar", "lineChart" => "line", "areaChart" => "area", "pieChart" or "ofPieChart" => "pie", "doughnutChart" => "doughnut", "scatterChart" => "scatter", "bubbleChart" => "bubble", "radarChart" => "radar", "stockChart" => "stock", "surfaceChart" => "area", _ => null };
-        if (type == null) return null; if (name.Contains("3D")) approx.Add("dessiné à plat (3D non reproduite)"); if (flat == "surfaceChart") approx.Add("surface dessinée en aires"); if (flat == "ofPieChart") approx.Add("secteurs de secteur réunis en un seul");
-        var g = new ChartGroup { Type = type, Grouping = Val(k, "grouping"), Gap = Int(Val(k, "gapWidth")), Overlap = Int(Val(k, "overlap")), Hole = Int(Val(k, "holeSize")), FirstAngle = Int(Val(k, "firstSliceAng")), Style = Val(k, "scatterStyle") ?? Val(k, "radarStyle"), Scale = Int(Val(k, "bubbleScale")) }; if (type == "bar" && Val(k, "barDir") == "bar") g.Horizontal = true;
+        if (type == null) return null; if (flat == "surfaceChart") approx.Add("surface dessinée en aires"); if (flat == "ofPieChart") approx.Add("secteurs de secteur réunis en un seul");
+        var g = new ChartGroup { Type = type, Grouping = Val(k, "grouping"), Gap = Int(Val(k, "gapWidth")), Overlap = Int(Val(k, "overlap")), Hole = Int(Val(k, "holeSize")), FirstAngle = Int(Val(k, "firstSliceAng")), Style = Val(k, "scatterStyle") ?? Val(k, "radarStyle"), Scale = Int(Val(k, "bubbleScale")), Shape = name == "bar3DChart" ? Val(k, "shape") ?? "box" : null }; if (type == "bar" && Val(k, "barDir") == "bar") g.Horizontal = true;
         var ax = k.Elements(C + "axId").Select(x => (string?)x.Attribute("val")).ToList(); g.CatAxis = ax.ElementAtOrDefault(0); g.ValAxis = ax.ElementAtOrDefault(1); var vary = Flag(k, "varyColors") ?? true; var sers = k.Elements(C + "ser").ToList(); var pie = type is "pie" or "doughnut"; var markers = Flag(k, "marker") ?? false;
         Line? Ln(XElement? e, long w = 9525) => e == null ? null : e.Element(C + "spPr")?.Element(A + "ln") is { } l ? ReadLine(l, null) : Grey(w);
         g.HighLow = Ln(k.Element(C + "hiLowLines")); g.Drop = Ln(k.Element(C + "dropLines"));
@@ -102,7 +109,7 @@ internal sealed partial class SlideReader
         foreach (var x in sers)
         {
             var i = Int(Val(x, "idx")) ?? g.Series.Count; var sp = x.Element(C + "spPr"); var cat = x.Element(C + "cat") ?? x.Element(C + "xVal"); var val = x.Element(C + "val") ?? x.Element(C + "yVal"); var fc = FormatOf(cat);
-            var s = new ChartSeries { Idx = i, Name = Strings(x.Element(C + "tx"))?.FirstOrDefault() ?? $"Série {i + 1}", Values = Numbers(val), Format = FormatOf(val), Smooth = Flag(x, "smooth") == true || (x.Element(C + "smooth") == null && type == "scatter" && g.Style is "smooth" or "smoothMarker") ? true : null, Explosion = Int(Val(x, "explosion")) };
+            var s = new ChartSeries { Idx = i, Name = Strings(x.Element(C + "tx"))?.FirstOrDefault() ?? $"Série {i + 1}", Values = Numbers(val), Format = FormatOf(val), Smooth = Flag(x, "smooth") == true || (x.Element(C + "smooth") == null && type == "scatter" && g.Style is "smooth" or "smoothMarker") ? true : null, Explosion = Int(Val(x, "explosion")), Shape = type == "bar" ? Val(x, "shape") : null };
             if (type is "scatter" or "bubble") { var xs = Strings(cat); s.Xs = xs == null || xs.All(v => Num(v) == null) ? s.Values.Select((_, j) => (double?)(j + 1)).ToList() : xs.Select(Num).ToList(); if (type == "bubble") s.Sizes = Numbers(x.Element(C + "bubbleSize")); }
             else { s.Cats = Strings(cat); if (s.Cats != null && fc != null && fc != "General" && cat!.Descendants().Any(q => q.Name.LocalName is "numCache" or "numLit")) s.Cats = s.Cats.Select(v => "\u0001" + fc + "\u0001" + v).ToList(); }
             var line = type is "line" or "radar" or "scatter" or "stock" && !(type == "radar" && g.Style == "filled"); var colour = AutoFill(i, total);

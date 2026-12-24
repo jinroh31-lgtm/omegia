@@ -90,7 +90,7 @@ export function mapInteraction(std: Standard, i: InteractionRecord, at: Date): [
     return (r as string[]).map(id).join(v12 ? ',' : '[,]').slice(0, v12 ? 255 : 8000);
   };
   const id = i.id.replace(/[^A-Za-z0-9_.-]/g, '_').slice(0, v12 ? 255 : 4000), out: [string, string][] = [['id', id], ['type', type]];
-  out.push([v12 ? 'time' : 'timestamp', v12 ? `${p2(at.getHours())}:${p2(at.getMinutes())}:${p2(at.getSeconds())}` : at.toISOString().slice(0, 19) + 'Z']);
+  out.push([v12 ? 'time' : 'timestamp', v12 ? `${p2(at.getHours())}:${p2(at.getMinutes())}:${p2(at.getSeconds())}` : at.toISOString().slice(0, 21) + 'Z']);
   if (!v12 && i.description) out.push(['description', i.description.slice(0, 250)]);
   const res = enc(i.response); if (res !== '' && !(type === 'numeric' && !/^-?\d+(\.\d+)?$/.test(res.replace(',', '.')))) out.push([v12 ? 'student_response' : 'learner_response', type === 'numeric' ? res.replace(',', '.') : res]);
   if (i.correct !== undefined && type !== 'likert') { const c = enc(i.correct); if (c) out.push(['correct_responses.0.pattern', !v12 && type === 'numeric' ? `${c}[:]${c}` : c]); }

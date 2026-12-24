@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'none'">
 <title>Aperçu — Omegia</title>
 <link rel="stylesheet" href="%CSS%">
-<script id="labels" type="application/json">{"converting":"Conversion en cours…","stale":"La présentation a changé. Actualisez l'aperçu.","ready":"Aperçu à jour : {n} diapositive(s) reconvertie(s).","error":"L'aperçu n'a pas pu être préparé ({e}). Enregistrez la présentation dans PowerPoint, puis actualisez.","frame":"Aperçu du module"}</script>
+<script id="labels" type="application/json">{"converting":"Conversion en cours…","stale":"La présentation a changé. Actualisez l'aperçu.","ready":"Aperçu à jour : {n} diapositive(s) reconvertie(s).","error":"L'aperçu n'a pas pu être préparé ({e}). Enregistrez la présentation dans PowerPoint, puis actualisez.","frame":"Aperçu du module","time":"{t} s sur {n} s","at":"Étape {k} sur {n}","still":"Cette diapositive n'a ni animation ni transition.","play":"Lire","pause":"Pause"}</script>
 <script src="%JS%" defer></script>
 </head>
 <body>
@@ -19,6 +19,7 @@
     <div class="tools">
       <button type="button" id="rotate">Pivoter</button>
       <button type="button" id="replay">Rejouer</button>
+      <button type="button" id="slow" aria-pressed="false" aria-controls="cursor">Image par image</button>
       <button type="button" id="edit">Modifier dans PowerPoint</button>
       <button type="button" id="fidelity">Fidélité</button>
       <button type="button" id="refresh" class="primary">Actualiser l'aperçu</button>
@@ -26,6 +27,15 @@
   </header>
   <div id="status" role="status" class="notices"></div>
   <main class="stage" id="stage"></main>
+  <section class="cursor" id="cursor" aria-label="Image par image" hidden>
+    <button type="button" id="cPlay">Lire</button>
+    <button type="button" id="cPrev">Image −1</button>
+    <button type="button" id="cNext">Image +1</button>
+    <input type="range" id="cAt" min="0" max="1000" step="1" value="0" aria-label="Instant de la diapositive">
+    <output id="cTime"></output>
+    <span id="cStep" class="muted"></span>
+    <label>Vitesse <select id="cRate"><option value="1">1 ×</option><option value="0.5">0,5 ×</option><option value="0.25" selected>0,25 ×</option><option value="0.1">0,1 ×</option></select></label>
+  </section>
 </div>
 </body>
 </html>

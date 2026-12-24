@@ -231,7 +231,7 @@ public sealed class ChartErrors { public string Dir { get; set; } = "y"; public 
 public sealed class ChartSeries
 {
     public long Idx { get; set; } public string Name { get; set; } = ""; public List<string>? Cats { get; set; } public List<double?> Values { get; set; } = new(); public List<double?>? Xs { get; set; } public List<double?>? Sizes { get; set; }
-    public string? Format { get; set; } public Fill Fill { get; set; } = new NoFill(); public Line? Line { get; set; } public ChartMarker? Marker { get; set; } public bool? Smooth { get; set; } public long? Explosion { get; set; }
+    public string? Format { get; set; } public Fill Fill { get; set; } = new NoFill(); public Line? Line { get; set; } public ChartMarker? Marker { get; set; } public string? Shape { get; set; } public bool? Smooth { get; set; } public long? Explosion { get; set; }
     public List<ChartPoint>? Points { get; set; } public ChartLabels? Labels { get; set; } public List<ChartTrend>? Trends { get; set; } public List<ChartErrors>? Errors { get; set; } public ChartExtra? Extra { get; set; }
 }
 /// <summary>Ce qui est propre aux graphiques récents : cascade, compartimentage, rayons de soleil, histogramme, boîtes à moustaches, entonnoir.</summary>
@@ -247,10 +247,16 @@ public sealed class ChartExtra
     public string? Parents { get; set; }
     public bool? Inclusive { get; set; } public bool? MeanLine { get; set; } public bool? MeanMark { get; set; } public bool? Inner { get; set; } public bool? Outliers { get; set; }
 }
+/// <summary>Vue d'un graphique en volume : angles en degrés, proportions en pourcentage, murs et sol.</summary>
+public sealed class ChartView3d
+{
+    public double RotX { get; set; } public double RotY { get; set; } public bool? RightAngle { get; set; } public double? Perspective { get; set; } public double? Height { get; set; } public double? Depth { get; set; } public double? GapDepth { get; set; }
+    public Fill? FloorFill { get; set; } public Line? FloorLine { get; set; } public Fill? SideFill { get; set; } public Line? SideLine { get; set; } public Fill? BackFill { get; set; } public Line? BackLine { get; set; }
+}
 public sealed class ChartGroup
 {
     /// <summary>bar, line, area, pie, doughnut, scatter, bubble, radar, stock ; récents : waterfall, treemap, sunburst, histogram, box, funnel</summary>
-    public string Type { get; set; } = "bar"; public bool? Horizontal { get; set; } public string? Grouping { get; set; } public long? Gap { get; set; } public long? Overlap { get; set; } public long? Hole { get; set; } public long? FirstAngle { get; set; } public string? Style { get; set; } public long? Scale { get; set; }
+    public string Type { get; set; } = "bar"; public bool? Horizontal { get; set; } public string? Grouping { get; set; } public long? Gap { get; set; } public long? Overlap { get; set; } public string? Shape { get; set; } public long? Hole { get; set; } public long? FirstAngle { get; set; } public string? Style { get; set; } public long? Scale { get; set; }
     public string? CatAxis { get; set; } public string? ValAxis { get; set; } public List<ChartSeries> Series { get; set; } = new(); public Line? HighLow { get; set; } public Line? Drop { get; set; } public Fill? Up { get; set; } public Fill? Down { get; set; } public Line? UpDownLine { get; set; }
 }
 public sealed class ChartAxis
@@ -263,7 +269,7 @@ public sealed class ChartAxis
 public sealed class ChartNode : SceneNode
 {
     public Fill? Fill { get; set; } public Line? Line { get; set; } public bool? Rounded { get; set; } public ChartText? Title { get; set; } public ChartLegend? Legend { get; set; } public Box? Plot { get; set; } public Fill? PlotFill { get; set; } public Line? PlotLine { get; set; }
-    public List<ChartGroup> Groups { get; set; } = new(); public List<ChartAxis> Axes { get; set; } = new(); public string? Blanks { get; set; } public bool? Bars3d { get; set; }
+    public List<ChartGroup> Groups { get; set; } = new(); public List<ChartAxis> Axes { get; set; } = new(); public string? Blanks { get; set; } public ChartView3d? View3d { get; set; }
     /// <summary>graphique récent (cascade, compartimentage…) : dessin et place des parties propres à ces types</summary>
     public bool? Recent { get; set; }
 }
