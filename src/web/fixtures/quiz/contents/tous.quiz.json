@@ -1,0 +1,323 @@
+{
+ "format": "eapsilon.quiz",
+ "version": 1,
+ "id": "tous",
+ "title": "Hygiène des mains",
+ "lang": "fr",
+ "kind": "graded",
+ "intro": {
+  "show": false,
+  "title": "",
+  "text": ""
+ },
+ "settings": {
+  "submit": "each",
+  "passing": {
+   "kind": "percent",
+   "value": 80
+  },
+  "attempts": 1,
+  "attemptReduction": 0,
+  "penalty": 0,
+  "noAnswerPenalty": 0,
+  "points": 10,
+  "shuffleQuestions": false,
+  "shuffleAnswers": true,
+  "allowNegative": false,
+  "reveal": true,
+  "showList": true,
+  "showPoints": true,
+  "allowSkip": true,
+  "retakes": -1,
+  "showCorrect": true,
+  "allowPrint": true,
+  "end": {
+   "kind": "continue"
+  },
+  "pass": {
+   "show": "full"
+  },
+  "fail": {
+   "show": "full"
+  },
+  "learner": {
+   "title": "",
+   "message": "",
+   "fields": [
+    {
+     "id": "n",
+     "label": "Nom",
+     "type": "text",
+     "mode": "required",
+     "prefill": "name"
+    },
+    {
+     "id": "s",
+     "label": "Service",
+     "type": "text",
+     "mode": "required"
+    }
+   ]
+  }
+ },
+ "groups": [
+  {
+   "id": "g1",
+   "title": "Groupe",
+   "mode": "all",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "single",
+     "prompt": "Quel produit utiliser en premier **recours** ?",
+     "points": 10,
+     "choices": [
+      {
+       "id": "a",
+       "text": "Solution hydro-alcoolique",
+       "correct": true
+      },
+      {
+       "id": "b",
+       "text": "Savon doux",
+       "correct": false
+      },
+      {
+       "id": "c",
+       "text": "Eau seule",
+       "correct": false
+      }
+     ],
+     "attempts": 2,
+     "feedback": {
+      "mode": "result",
+      "correct": "Exact.",
+      "incorrect": "Revoyez la diapositive 2.",
+      "retry": "Encore un essai."
+     }
+    },
+    {
+     "id": "q2",
+     "type": "truefalse",
+     "prompt": "Les gants remplacent la friction.",
+     "points": 10,
+     "choices": [
+      {
+       "id": "v",
+       "text": "Vrai",
+       "correct": false
+      },
+      {
+       "id": "f",
+       "text": "Faux",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "type": "multiple",
+     "prompt": "Quand se frictionner ?",
+     "points": 10,
+     "partial": "rightMinusWrong",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Avant un soin",
+       "correct": true
+      },
+      {
+       "id": "b",
+       "text": "Après un soin",
+       "correct": true
+      },
+      {
+       "id": "c",
+       "text": "Jamais",
+       "correct": false
+      },
+      {
+       "id": "d",
+       "text": "Le lundi",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "type": "short",
+     "prompt": "Service de {{service}} : produit utilisé ?",
+     "points": 10,
+     "accept": [
+      "solution hydro-alcoolique",
+      "SHA"
+     ]
+    },
+    {
+     "id": "q5",
+     "type": "numeric",
+     "prompt": "Durée en secondes ?",
+     "points": 10,
+     "conditions": [
+      {
+       "op": "between",
+       "a": 20,
+       "b": 30
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "type": "sequence",
+     "prompt": "Remettez dans l’ordre.",
+     "points": 10,
+     "items": [
+      {
+       "id": "1",
+       "text": "Verser"
+      },
+      {
+       "id": "2",
+       "text": "Frotter"
+      },
+      {
+       "id": "3",
+       "text": "Sécher"
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "type": "matching",
+     "prompt": "Associez.",
+     "points": 10,
+     "pairs": [
+      {
+       "id": "p1",
+       "left": "Paume",
+       "right": "Creux de la main"
+      },
+      {
+       "id": "p2",
+       "left": "Pouce",
+       "right": "Doigt opposable"
+      }
+     ],
+     "decoys": [
+      "Coude"
+     ]
+    },
+    {
+     "id": "q8",
+     "type": "cloze",
+     "prompt": "Complétez.",
+     "points": 10,
+     "text": "La friction dure [[30]] secondes et se fait mains [[sèches|seches]].",
+     "clozeMode": "type",
+     "partial": "proportion"
+    },
+    {
+     "id": "q9",
+     "type": "hotspot",
+     "prompt": "Désignez le disque et le rectangle.",
+     "points": 10,
+     "media": {
+      "kind": "image",
+      "ref": "media/formes.png",
+      "alt": "Trois formes"
+     },
+     "zones": [
+      {
+       "id": "z1",
+       "name": "Disque",
+       "shape": "ellipse",
+       "x": 0.1,
+       "y": 0.16,
+       "w": 0.25,
+       "h": 0.4,
+       "correct": true
+      },
+      {
+       "id": "z2",
+       "name": "Rectangle",
+       "shape": "rect",
+       "x": 0.625,
+       "y": 0.5,
+       "w": 0.25,
+       "h": 0.36,
+       "correct": true
+      },
+      {
+       "id": "z3",
+       "name": "Triangle",
+       "shape": "rect",
+       "x": 0.4,
+       "y": 0.12,
+       "w": 0.2,
+       "h": 0.28
+      }
+     ]
+    },
+    {
+     "id": "q10",
+     "type": "sort",
+     "prompt": "Classez.",
+     "points": 10,
+     "targets": [
+      {
+       "id": "t1",
+       "text": "Avant"
+      },
+      {
+       "id": "t2",
+       "text": "Après"
+      }
+     ],
+     "objects": [
+      {
+       "id": "o1",
+       "text": "Retirer les bijoux",
+       "target": "t1"
+      },
+      {
+       "id": "o2",
+       "text": "Tracer le soin",
+       "target": "t2"
+      },
+      {
+       "id": "o3",
+       "text": "Chanter"
+      }
+     ]
+    },
+    {
+     "id": "q11",
+     "type": "likert",
+     "survey": true,
+     "prompt": "Votre avis",
+     "statements": [
+      {
+       "id": "s1",
+       "text": "Rythme adapté"
+      },
+      {
+       "id": "s2",
+       "text": "Utile"
+      }
+     ],
+     "scale": [
+      "Non",
+      "Plutôt",
+      "Oui"
+     ]
+    },
+    {
+     "id": "q12",
+     "type": "essay",
+     "survey": true,
+     "prompt": "Une remarque ?"
+    }
+   ]
+  }
+ ]
+}

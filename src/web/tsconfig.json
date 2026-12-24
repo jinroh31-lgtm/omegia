@@ -1,0 +1,1 @@
+{ "extends": "./tsconfig.base.json", "include": ["packages/model-types/src", "packages/engine/src", "packages/render/src", "packages/bench-page/src"] }

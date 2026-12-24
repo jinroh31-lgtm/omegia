@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Outil en ligne de commande : publication d'un module depuis un modèle (IF-1) et un projet (IF-7). Sert aux tests e2e et au diagnostic. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>eapsilon-publish</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\..\Loriot.Publish\Loriot.Publish.csproj" /></ItemGroup>
+</Project>

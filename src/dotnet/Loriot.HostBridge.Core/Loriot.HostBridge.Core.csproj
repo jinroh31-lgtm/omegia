@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- IF-3 : contrats et logique portable du pilotage de l'hôte (DTO de lecture, file STA, garde, écritures).
+       net8.0 (sans Windows) : consommable par Loriot.Convert (Dev A) et testable sous Linux avec un modèle objet simulé. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Loriot.HostBridge</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup><InternalsVisibleTo Include="Loriot.HostBridge.Tests" /></ItemGroup>
+</Project>

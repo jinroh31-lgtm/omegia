@@ -1,0 +1,87 @@
+{
+ "format": "eapsilon.narration",
+ "version": 1,
+ "slides": {
+  "s256": {
+   "clips": [
+    {
+     "id": "c1",
+     "name": "voix",
+     "ref": "media/v256.m4a",
+     "at": 0,
+     "srcMs": 6000,
+     "from": 0,
+     "to": 6000,
+     "edits": {}
+    }
+   ],
+   "track": {
+    "ref": "media/v256.m4a",
+    "ms": 6000
+   },
+   "marks": [
+    {
+     "k": "s256/o3#0-0|entr|entr.fade",
+     "t": 1000
+    },
+    {
+     "k": "s256/o3#1-1|entr|entr.fade",
+     "t": 2500
+    },
+    {
+     "k": "s256/o6|path|path.custom",
+     "t": 4000
+    }
+   ],
+   "cues": [
+    {
+     "id": "q1",
+     "start": 300,
+     "end": 1800,
+     "text": "Première ligne\nseconde ligne"
+    },
+    {
+     "id": "q2",
+     "start": 2000,
+     "end": 5000,
+     "text": "Suite"
+    }
+   ]
+  },
+  "s257": {
+   "clips": [
+    {
+     "id": "c2",
+     "name": "voix",
+     "ref": "media/v257.m4a",
+     "at": 0,
+     "srcMs": 2500,
+     "from": 0,
+     "to": 2500,
+     "edits": {}
+    }
+   ],
+   "track": {
+    "ref": "media/v257.m4a",
+    "ms": 2500
+   },
+   "tail": 500
+  }
+ },
+ "music": [
+  {
+   "id": "m1",
+   "ref": "media/fond.mp3",
+   "name": "fond.mp3",
+   "from": "s256",
+   "to": "s258",
+   "volume": 0.5,
+   "duck": 12,
+   "loop": true
+  }
+ ],
+ "dict": [],
+ "captions": {
+  "on": true
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "format": "eapsilon.quiz",
+ "version": 1,
+ "id": "fin",
+ "title": "Soumission globale",
+ "lang": "fr",
+ "kind": "graded",
+ "intro": {
+  "show": false,
+  "title": "",
+  "text": ""
+ },
+ "settings": {
+  "submit": "end",
+  "passing": {
+   "kind": "percent",
+   "value": 80
+  },
+  "attempts": 1,
+  "attemptReduction": 0,
+  "penalty": 0,
+  "noAnswerPenalty": 0,
+  "points": 10,
+  "shuffleQuestions": false,
+  "shuffleAnswers": false,
+  "allowNegative": false,
+  "reveal": true,
+  "showList": true,
+  "showPoints": true,
+  "allowSkip": true,
+  "retakes": 0,
+  "showCorrect": true,
+  "allowPrint": true,
+  "end": {
+   "kind": "continue"
+  },
+  "pass": {
+   "show": "full"
+  },
+  "fail": {
+   "show": "full"
+  }
+ },
+ "groups": [
+  {
+   "id": "g1",
+   "title": "Groupe",
+   "mode": "all",
+   "questions": [
+    {
+     "id": "f1",
+     "type": "single",
+     "prompt": "Un ?",
+     "points": 10,
+     "choices": [
+      {
+       "id": "a",
+       "text": "Bonne",
+       "correct": true
+      },
+      {
+       "id": "b",
+       "text": "Mauvaise",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "type": "single",
+     "prompt": "Deux ?",
+     "points": 10,
+     "choices": [
+      {
+       "id": "a",
+       "text": "Bonne",
+       "correct": true
+      },
+      {
+       "id": "b",
+       "text": "Mauvaise",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "f3",
+     "type": "single",
+     "prompt": "Trois ?",
+     "points": 10,
+     "choices": [
+      {
+       "id": "a",
+       "text": "Bonne",
+       "correct": true
+      },
+      {
+       "id": "b",
+       "text": "Mauvaise",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

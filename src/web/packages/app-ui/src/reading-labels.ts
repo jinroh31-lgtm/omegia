@@ -1,0 +1,18 @@
+// Textes de la fenêtre « Ordre de lecture » (français, anglais).
+const FR = {
+  title: 'Ordre de lecture', help: 'Une personne qui utilise un lecteur d’écran entend les objets dans cet ordre. PowerPoint n’est pas modifié : le réglage est gardé dans le projet.', undo: 'Annuler', redo: 'Rétablir', prev: 'Diapositive précédente', next: 'Diapositive suivante', slide: 'Diapositive', untitled: 'Sans titre', refresh: 'Relire la présentation', loading: 'Lecture de la présentation…', failed: 'La présentation n’a pas pu être lue. Enregistrez-la, puis relisez-la.', noPic: 'L’image de la diapositive n’a pas pu être préparée : seules les places des objets sont montrées.', saved: 'Enregistré.',
+  pick: 'Numéroter en cliquant', picking: 'Cliquez sur les objets dans l’ordre de lecture ({i} sur {n}). Un second clic retire le numéro.', done: 'Terminer', cancel: 'Abandonner', visual: 'Ordre visuel', reset: 'Ordre de PowerPoint', listen: 'Écouter', hush: 'Arrêter',
+  list: 'Ce qui est lu', host: 'Ordre de PowerPoint. Glissez une ligne, ou Alt + flèche haut ou bas.', own: 'Ordre choisi ici. Glissez une ligne, ou Alt + flèche haut ou bas.', nothing: 'Rien n’est lu sur cette diapositive.', up: 'Monter', down: 'Descendre', of: '{a} : {t}', moved: '« {t} » passe en position {i} sur {n}.', theme: 'du thème', noAlt: 'Sans description : seul son nom est lu.', describe: 'Décrire…',
+  quiet: 'Non lus ({n})', quietHelp: 'Ces objets sont ignorés par les lecteurs d’écran.', q_decorative: 'décoratif', q_empty: 'sans texte ni description',
+  r_title: 'Titre', r_shape: 'Texte ou dessin', r_connector: 'Trait', r_picture: 'Image', r_chart: 'Graphique', r_table: 'Tableau', r_group: 'Groupe', r_diagram: 'Schéma', r_media: 'Son ou vidéo', r_math: 'Formule', r_static: 'Objet', r_button: 'Bouton',
+};
+const EN: Record<keyof typeof FR, string> = {
+  title: 'Reading order', help: 'People who use a screen reader hear the objects in this order. PowerPoint is not changed: the setting is kept in the project.', undo: 'Undo', redo: 'Redo', prev: 'Previous slide', next: 'Next slide', slide: 'Slide', untitled: 'Untitled', refresh: 'Read the presentation again', loading: 'Reading the presentation…', failed: 'The presentation could not be read. Save it, then read it again.', noPic: 'The picture of the slide could not be prepared: only the places of the objects are shown.', saved: 'Saved.',
+  pick: 'Number by clicking', picking: 'Click the objects in reading order ({i} of {n}). A second click removes the number.', done: 'Finish', cancel: 'Cancel', visual: 'Visual order', reset: 'PowerPoint order', listen: 'Listen', hush: 'Stop',
+  list: 'What is read', host: 'PowerPoint order. Drag a row, or press Alt + up or down arrow.', own: 'Order chosen here. Drag a row, or press Alt + up or down arrow.', nothing: 'Nothing is read on this slide.', up: 'Move up', down: 'Move down', of: '{a}: {t}', moved: '“{t}” is now number {i} of {n}.', theme: 'from the theme', noAlt: 'No description: only its name is read.', describe: 'Describe…',
+  quiet: 'Not read ({n})', quietHelp: 'Screen readers skip these objects.', q_decorative: 'decorative', q_empty: 'no text or description',
+  r_title: 'Title', r_shape: 'Text or drawing', r_connector: 'Line', r_picture: 'Picture', r_chart: 'Chart', r_table: 'Table', r_group: 'Group', r_diagram: 'Diagram', r_media: 'Sound or video', r_math: 'Formula', r_static: 'Object', r_button: 'Button',
+};
+export type RKey = keyof typeof FR;
+const D = typeof document !== 'undefined' && document.documentElement.lang.startsWith('en') ? EN : FR;
+export const R = (k: RKey, a: Record<string, string | number> = {}) => D[k].replace(/\{(\w+)\}/g, (m, x) => (x in a ? String(a[x]) : m));

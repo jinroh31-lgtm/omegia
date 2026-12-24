@@ -1,0 +1,24 @@
+{
+  "name": "loriot-web",
+  "private": true,
+  "description": "Eapsilon — lecteur du module et outils web. Espaces de travail : packages/*.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "e2e": "node e2e/run-e2e.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.24.2",
+    "pdfjs-dist": "6.5.438",
+    "playwright-core": "^1.57.0",
+    "ts-json-schema-generator": "^3.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

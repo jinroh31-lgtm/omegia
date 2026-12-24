@@ -1,0 +1,58 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-accordion",
+ "title": "Préparer un voyage à vélo",
+ "lang": "fr",
+ "model": "accordion",
+ "showTitle": true,
+ "intro": "Ouvrez chaque volet pour préparer la suite.",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "**Freins**, pneus et éclairage : tout se vérifie *avant* le départ.\n- pression des pneus\n- usure des patins",
+   "title": "Le vélo"
+  },
+  {
+   "id": "e1",
+   "text": "Deux sacoches équilibrées valent mieux qu’un gros sac à dos.",
+   "title": "Les bagages",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Trois formes colorées"
+   }
+  },
+  {
+   "id": "e2",
+   "text": "Prévoyez une étape courte le premier jour.",
+   "title": "L’itinéraire"
+  },
+  {
+   "id": "e3",
+   "text": "Un coupe-vent tient dans une poche.",
+   "title": "La météo"
+  },
+  {
+   "id": "e4",
+   "text": "Emportez de quoi tenir deux heures.",
+   "title": "Les repas"
+  }
+ ],
+ "def": {
+  "id": "accordion",
+  "view": "toggle",
+  "icon": "rows",
+  "label": {
+   "fr": "Volets à déplier",
+   "en": "Expanding panels"
+  },
+  "help": {
+   "fr": "révéler à la demande",
+   "en": "reveal on demand"
+  },
+  "searchFrom": 8
+ }
+}

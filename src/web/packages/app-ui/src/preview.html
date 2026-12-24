@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'none'">
+<title>Aperçu — Eapsilon</title>
+<link rel="stylesheet" href="%CSS%">
+<script id="labels" type="application/json">{"converting":"Conversion en cours…","stale":"La présentation a changé. Actualisez l'aperçu.","ready":"Aperçu à jour : {n} diapositive(s) reconvertie(s).","error":"L'aperçu n'a pas pu être préparé ({e}). Enregistrez la présentation dans PowerPoint, puis actualisez.","frame":"Aperçu du module"}</script>
+<script src="%JS%" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><h1>Aperçu</h1>
+    <div role="radiogroup" aria-label="Appareil" class="segments" id="devices">
+      <button type="button" role="radio" data-w="1280" data-h="800" data-d="desktop" aria-checked="true">Ordinateur</button>
+      <button type="button" role="radio" data-w="1024" data-h="768" data-d="tablet" aria-checked="false" tabindex="-1">Tablette</button>
+      <button type="button" role="radio" data-w="390" data-h="844" data-d="phone" aria-checked="false" tabindex="-1">Téléphone</button>
+    </div>
+    <div class="tools">
+      <button type="button" id="rotate">Pivoter</button>
+      <button type="button" id="replay">Rejouer</button>
+      <button type="button" id="edit">Modifier dans PowerPoint</button>
+      <button type="button" id="fidelity">Fidélité</button>
+      <button type="button" id="refresh" class="primary">Actualiser l'aperçu</button>
+    </div>
+  </header>
+  <div id="status" role="status" class="notices"></div>
+  <main class="stage" id="stage"></main>
+</div>
+</body>
+</html>

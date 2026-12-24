@@ -1,0 +1,15 @@
+import { describe, expect, it } from 'vitest';
+import { blockedBy, downloads, sandboxFor, videoOf, webPath, weight, type WebItem } from '../src/attach';
+import { initials } from '../src/speaker';
+const i = (x: Partial<WebItem>): WebItem => ({ id: 'a', title: '', show: 'frame', x: 0, y: 0, w: 10, h: 10, ...x });
+describe('F-060, F-062 documents et contenus web', () => {
+  it('seule une page d’un autre site garde son origine', () => { expect(sandboxFor(i({ url: 'https://a.fr/x' }), 'https://lms.fr')).toContain('allow-same-origin'); expect(sandboxFor(i({ url: 'https://lms.fr/x' }), 'https://lms.fr')).not.toContain('allow-same-origin'); expect(sandboxFor(i({ src: 'web/a/index.html' }), 'https://lms.fr')).not.toContain('same-origin'); expect(sandboxFor(i({ src: 'web/a/index.html' }), 'null', true)).toContain('allow-same-origin'); expect(sandboxFor(i({ src: 'web/c1/index.html', code: true }), 'null', true)).not.toContain('allow-same-origin'); expect(sandboxFor(i({ url: 'https://a.fr' }), 'null')).not.toContain('top-navigation'); });
+  it('raisons de ne pas afficher', () => { expect(blockedBy(i({ url: 'https://a.fr' }), 'https:', false)).toBe('offline'); expect(blockedBy(i({ url: 'http://a.fr' }), 'https:', true)).toBe('http'); expect(blockedBy(i({ url: 'http://a.fr' }), 'file:', true)).toBeNull(); expect(blockedBy(i({ src: 'web/a' }), 'https:', false)).toBeNull(); });
+  it('F-063 adresses de vidéos publiques', () => {
+    const e = (u: string) => videoOf(u)?.embed ?? null; for (const u of ['https://www.youtube.com/watch?v=AbCd_123-xy', 'https://youtu.be/AbCd_123-xy', 'https://m.youtube.com/shorts/AbCd_123-xy', 'https://www.youtube.com/embed/AbCd_123-xy?feature=oembed']) expect(e(u)).toBe('https://www.youtube-nocookie.com/embed/AbCd_123-xy?rel=0&enablejsapi=1'); expect(e('https://youtu.be/AbCd_123-xy?t=1m5s')).toMatch(/start=65$/);
+    expect(e('https://vimeo.com/123456789')).toBe('https://player.vimeo.com/video/123456789?dnt=1'); expect(e('https://vimeo.com/123456789/abcdef0123')).toMatch(/h=abcdef0123$/); expect(e('https://www.dailymotion.com/video/x8abcd_un-titre')).toMatch(/video=x8abcd$/); expect(e('https://dai.ly/x8abcd')).toMatch(/video=x8abcd$/); expect(e('https://tube.exemple.org/w/9c9de5e8ab1a4e0fb3e2x1')).toBe('https://tube.exemple.org/videos/embed/9c9de5e8ab1a4e0fb3e2x1');
+    for (const u of ['https://www.youtube.com/', 'https://exemple.fr/video/12', 'https://faux-youtube.com/watch?v=AbCd_123-xy', 'javascript:alert(1)', '', 'https://www.dailymotion.com/fr']) expect(videoOf(u)).toBeNull(); expect(blockedBy(i({ url: 'https://youtu.be/AbCd_123-xy' }), 'file:', true)).toBe('disk');
+  });
+  it('F-061 initiales', () => { expect(['Marie-Claire de la Tour', 'élise', '  ', 'Zoé (IDE) Martin', '李 小龙'].map(initials)).toEqual(['MT', 'É', '?', 'ZM', '李小']); });
+  it('noms et poids', () => { expect(webPath('web/a/été 1.html')).toBe('web/a/%C3%A9t%C3%A9%201.html'); expect(downloads('a.HTML') && downloads('b.svg') && !downloads('c.pdf')).toBe(true); expect([weight(12, 'fr'), weight(2_540_000, 'fr'), weight(3200, 'en')]).toEqual(['12 o', '2,5 Mo', '3 KB']); });
+});

@@ -1,0 +1,46 @@
+/* Feuille du rendu de diapositive (Eapsilon). Aucune URL distante, aucune police à URL. */
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+#lrt-root { position: relative; }
+.lrt-slide { position: relative; overflow: hidden; contain: layout paint; transform-origin: 0 0; }
+/* pendant une transition, les deux diapositives se superposent exactement */
+.lrt-slide + .lrt-slide { position: absolute; left: 0; top: 0; }
+.lrt-bg { position: absolute; left: 0; top: 0; }
+.lo { position: absolute; pointer-events: none; transform-origin: 50% 50%; }
+.lo.is-int { pointer-events: auto; cursor: pointer; }
+.lm, .lr, .ls, .lc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.lsvg { position: absolute; left: 0; top: 0; overflow: visible; }
+.lt { position: absolute; left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box; }
+.lt-m { position: absolute; inset: 0; transform: scaleX(-1); }
+.lt-flow { display: flex; flex-direction: column; overflow: visible; }
+.lt-fixed .lpar { position: absolute; }
+.lt-fixed .ll { position: absolute; white-space: pre; }
+.lt-fixed .lb { position: absolute; white-space: pre; }
+.lpar { transform-origin: 50% 50%; }
+.lt-warp .lpar { position: absolute; inset: 0; box-sizing: border-box; white-space: pre; } .lt-warp .lr-run { color: transparent !important; background: none !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; text-decoration: none !important; } .lwarp { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.lt-flow .lpar { white-space: pre-wrap; } .lb-flow { display: inline-block; text-indent: 0; white-space: pre; } .lt-cols { width: 100%; height: 100%; column-fill: auto; }
+.lr-run { pointer-events: auto; }
+.lrt-link { pointer-events: auto; color: inherit; }
+.tu { display: inline-block; white-space: pre; transform-origin: 50% 50%; }
+.lrt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lpic, .lpw { position: absolute; inset: 0; } .lpic { overflow: hidden; }
+/* Effets (F-003) */
+.lfx, .lfx-b, .lfx-r, .lfx-3d { position: absolute; inset: 0; } .lfx-b { isolation: isolate; } .lfx-d { position: absolute; } .lfx-sh, .lfx-f { position: absolute; left: 0; top: 0; overflow: visible; } .lfx-dk, .lfx-sp { position: absolute; pointer-events: none; } .lfx-sp { mix-blend-mode: plus-lighter; } .lfx-r { transform-origin: 0 0; pointer-events: none; user-select: none; } .lfx-3d { transform-origin: 50% 50%; }
+.lpic img { position: absolute; max-width: none; }
+.lpic-tint { position: absolute; inset: 0; mix-blend-mode: color; }
+.lpic-missing { outline: 1px dashed currentColor; }
+.ltabx { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ltab { position: absolute; left: 0; top: 0; border-collapse: collapse; border-spacing: 0; table-layout: fixed; }
+.ltab td, .ltab th { padding: 0; vertical-align: top; font-weight: inherit; text-align: inherit; }
+.lcell { position: relative; }
+.lmedia { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: auto; }
+.lstatic { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lrt-hit { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; }
+.lrt-hit:focus-visible, .lrt-trigger:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+.lrt-trigger { pointer-events: auto; cursor: pointer; }
+.lrt-stage { position: relative; overflow: hidden; }
+.lrt-layer { position: absolute; left: 0; top: 0; }
+.lrt-black { position: absolute; inset: 0; background: #000; }
+.lrt-media-prompt { position: absolute; inset: 0; z-index: 2; font: inherit; background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; cursor: pointer; pointer-events: auto; }
+
+.lmedia-cc { position: absolute; right: 8px; top: 8px; min-height: 28px; max-width: 60%; padding: 2px 6px; border: 1px solid #fff; border-radius: 4px; background: #172428; color: #fff; font: 14px/1.4 system-ui, sans-serif; pointer-events: auto; }
+.lmedia-cc:focus-visible { outline: 3px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 6px #172428; }

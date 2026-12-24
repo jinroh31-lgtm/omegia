@@ -1,0 +1,2763 @@
+{
+  "format": "loriot.model",
+  "schemaVersion": "1.0.0",
+  "converterVersion": "0.1.0-fixture",
+  "slideSize": {
+    "cx": 12192000,
+    "cy": 6858000
+  },
+  "theme": {
+    "colors": {
+      "accent1": "2E6FD8FF"
+    },
+    "fonts": {
+      "major": {
+        "latin": "DejaVu Sans"
+      },
+      "minor": {
+        "latin": "DejaVu Sans"
+      }
+    }
+  },
+  "fonts": [
+    {
+      "name": "DejaVu Sans",
+      "embeddable": true,
+      "present": true,
+      "embeddedInPptx": false
+    }
+  ],
+  "media": [
+    {
+      "id": "aud-beep",
+      "type": "audio",
+      "source": {
+        "embeddedHash": "fixture"
+      },
+      "mime": "audio/wav",
+      "durationMs": 500,
+      "browserPlayable": true
+    }
+  ],
+  "slides": [
+    {
+      "key": "s256",
+      "index": 0,
+      "fingerprint": "fp-s256",
+      "hidden": false,
+      "title": {
+        "auto": "Formes et texte",
+        "source": "title"
+      },
+      "background": {
+        "type": "solid",
+        "color": "F7F5F0FF"
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "id": "s256/o2",
+          "name": "Titre",
+          "origin": "slide",
+          "xfrm": {
+            "x": 571500,
+            "y": 285750,
+            "cx": 6667500,
+            "cy": 571500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "none"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "text": {
+            "bodyPr": {
+              "insets": [
+                95250,
+                47625,
+                95250,
+                47625
+              ],
+              "anchor": "t",
+              "wrap": true
+            },
+            "paragraphs": [
+              {
+                "level": 0,
+                "align": "l",
+                "indent": 0,
+                "marL": 0,
+                "spcBef": 0,
+                "spcAft": 0,
+                "lnSpc": {
+                  "pct": 100000
+                },
+                "runs": [
+                  {
+                    "text": "Des formes qui bougent bien",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 3200,
+                    "fill": {
+                      "type": "solid",
+                      "color": "1F2A44FF"
+                    },
+                    "b": true
+                  }
+                ]
+              }
+            ],
+            "layout": {
+              "source": "host",
+              "lines": [
+                {
+                  "paragraph": 0,
+                  "start": 0,
+                  "length": 27,
+                  "box": {
+                    "x": 95250,
+                    "y": 47625,
+                    "cx": 6477000,
+                    "cy": 419100
+                  },
+                  "baseline": 342900
+                }
+              ]
+            }
+          },
+          "placeholder": {
+            "type": "title"
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s256/o3",
+          "name": "Liste",
+          "origin": "slide",
+          "xfrm": {
+            "x": 571500,
+            "y": 1143000,
+            "cx": 4953000,
+            "cy": 1333500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "none"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "text": {
+            "bodyPr": {
+              "insets": [
+                95250,
+                47625,
+                95250,
+                47625
+              ],
+              "anchor": "t",
+              "wrap": true
+            },
+            "paragraphs": [
+              {
+                "level": 0,
+                "align": "l",
+                "indent": -228600,
+                "marL": 285750,
+                "spcBef": 0,
+                "spcAft": 0,
+                "lnSpc": {
+                  "pct": 100000
+                },
+                "runs": [
+                  {
+                    "text": "Apparition en fondu au clic",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 2400,
+                    "fill": {
+                      "type": "solid",
+                      "color": "1F2A44FF"
+                    }
+                  }
+                ],
+                "bullet": {
+                  "kind": "char",
+                  "char": "•"
+                }
+              },
+              {
+                "level": 0,
+                "align": "l",
+                "indent": -228600,
+                "marL": 285750,
+                "spcBef": 0,
+                "spcAft": 0,
+                "lnSpc": {
+                  "pct": 100000
+                },
+                "runs": [
+                  {
+                    "text": "Une phrase assez longue qui se ",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 2400,
+                    "fill": {
+                      "type": "solid",
+                      "color": "1F2A44FF"
+                    }
+                  },
+                  {
+                    "text": "coupe ici.",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 2400,
+                    "fill": {
+                      "type": "solid",
+                      "color": "1F2A44FF"
+                    },
+                    "i": true
+                  }
+                ],
+                "bullet": {
+                  "kind": "char",
+                  "char": "•"
+                }
+              }
+            ],
+            "layout": {
+              "source": "host",
+              "lines": [
+                {
+                  "paragraph": 0,
+                  "start": 0,
+                  "length": 27,
+                  "box": {
+                    "x": 381000,
+                    "y": 47625,
+                    "cx": 4000500,
+                    "cy": 342900
+                  },
+                  "baseline": 266700
+                },
+                {
+                  "paragraph": 1,
+                  "start": 0,
+                  "length": 30,
+                  "box": {
+                    "x": 381000,
+                    "y": 428625,
+                    "cx": 4000500,
+                    "cy": 342900
+                  },
+                  "baseline": 266700
+                },
+                {
+                  "paragraph": 1,
+                  "start": 30,
+                  "length": 12,
+                  "box": {
+                    "x": 381000,
+                    "y": 771525,
+                    "cx": 1905000,
+                    "cy": 342900
+                  },
+                  "baseline": 266700
+                }
+              ]
+            }
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s256/o4",
+          "name": "Carré bleu",
+          "origin": "slide",
+          "xfrm": {
+            "x": 6667500,
+            "y": 1333500,
+            "cx": 1524000,
+            "cy": 1143000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "roundRect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "2E6FD8FF"
+          },
+          "line": {
+            "fill": {
+              "type": "solid",
+              "color": "163A7AFF"
+            },
+            "w": 28575
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "effects": {
+            "outerShadow": {
+              "color": "00000066",
+              "blur": 76200,
+              "dist": 57150,
+              "dir": 2700000
+            }
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s256/o5",
+          "name": "Étoile",
+          "origin": "slide",
+          "xfrm": {
+            "x": 8953500,
+            "y": 1333500,
+            "cx": 1333500,
+            "cy": 1333500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "star5",
+            "adj": {}
+          },
+          "fill": {
+            "type": "grad",
+            "kind": "linear",
+            "angle": 5400000,
+            "stops": [
+              {
+                "pos": 0,
+                "color": "FFC83DFF"
+              },
+              {
+                "pos": 100000,
+                "color": "E86A17FF"
+              }
+            ]
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s256/o6",
+          "name": "Disque",
+          "origin": "slide",
+          "xfrm": {
+            "x": 1143000,
+            "y": 4000500,
+            "cx": 857250,
+            "cy": 857250,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "ellipse",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "1BA37AFF"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s256/o7",
+          "name": "Flèche",
+          "origin": "slide",
+          "xfrm": {
+            "x": 6667500,
+            "y": 4000500,
+            "cx": 2095500,
+            "cy": 857250,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rightArrow",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "8A4FD0FF"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s256/o8",
+          "name": "Texte décoratif",
+          "origin": "slide",
+          "xfrm": {
+            "x": 6667500,
+            "y": 5334000,
+            "cx": 4572000,
+            "cy": 762000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "none"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "text": {
+            "bodyPr": {
+              "insets": [
+                95250,
+                47625,
+                95250,
+                47625
+              ],
+              "anchor": "t",
+              "wrap": true
+            },
+            "paragraphs": [
+              {
+                "level": 0,
+                "align": "l",
+                "indent": 0,
+                "marL": 0,
+                "spcBef": 0,
+                "spcAft": 0,
+                "lnSpc": {
+                  "pct": 100000
+                },
+                "runs": [
+                  {
+                    "text": "Texte décoratif lié",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 3600,
+                    "fill": {
+                      "type": "grad",
+                      "kind": "linear",
+                      "angle": 0,
+                      "stops": [
+                        {
+                          "pos": 0,
+                          "color": "D62F5BFF"
+                        },
+                        {
+                          "pos": 100000,
+                          "color": "2E6FD8FF"
+                        }
+                      ]
+                    },
+                    "b": true,
+                    "effects": {
+                      "outerShadow": {
+                        "color": "00000055",
+                        "blur": 28575,
+                        "dist": 19050,
+                        "dir": 2700000
+                      }
+                    },
+                    "link": {
+                      "kind": "url",
+                      "url": "files/a-propos.html"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "readingOrder": [
+        "s256/o2",
+        "s256/o3",
+        "s256/o4",
+        "s256/o5",
+        "s256/o6",
+        "s256/o7",
+        "s256/o8"
+      ],
+      "timing": {
+        "main": [
+          {
+            "index": 0,
+            "effects": [
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {},
+                "id": "s256/e10",
+                "kind": "entr.fade",
+                "cls": "entr",
+                "target": {
+                  "node": "s256/o3",
+                  "text": {
+                    "paragraphs": [
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "start": "onClick",
+                "durMs": 500,
+                "source": {
+                  "presetClass": "entr"
+                }
+              },
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 100000,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "direction": "l"
+                },
+                "id": "s256/e11",
+                "kind": "entr.fly",
+                "cls": "entr",
+                "target": {
+                  "node": "s256/o4"
+                },
+                "start": "withPrevious",
+                "durMs": 600,
+                "source": {
+                  "presetClass": "entr"
+                }
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "effects": [
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {},
+                "id": "s256/e12",
+                "kind": "entr.fade",
+                "cls": "entr",
+                "target": {
+                  "node": "s256/o3",
+                  "text": {
+                    "paragraphs": [
+                      1,
+                      1
+                    ]
+                  }
+                },
+                "start": "onClick",
+                "durMs": 500,
+                "source": {
+                  "presetClass": "entr"
+                }
+              },
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "amount": 360
+                },
+                "id": "s256/e13",
+                "kind": "emph.spin",
+                "cls": "emph",
+                "target": {
+                  "node": "s256/o5"
+                },
+                "start": "afterPrevious",
+                "durMs": 1000,
+                "source": {
+                  "presetClass": "emph"
+                }
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "effects": [
+              {
+                "restart": "always",
+                "accel": 50000,
+                "decel": 50000,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "path": "M 0 0 C 0.1 -0.3 0.2 -0.3 0.3 0 E"
+                },
+                "id": "s256/e14",
+                "kind": "path.custom",
+                "cls": "path",
+                "target": {
+                  "node": "s256/o6"
+                },
+                "start": "onClick",
+                "durMs": 1500,
+                "source": {
+                  "presetClass": "path"
+                }
+              },
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "scale": 150000
+                },
+                "id": "s256/e15",
+                "kind": "emph.growShrink",
+                "cls": "emph",
+                "target": {
+                  "node": "s256/o7"
+                },
+                "start": "withPrevious",
+                "durMs": 800,
+                "source": {
+                  "presetClass": "emph"
+                },
+                "autoReverse": true
+              },
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "color": "D62F5BFF"
+                },
+                "id": "s256/e16",
+                "kind": "emph.fillColor",
+                "cls": "emph",
+                "target": {
+                  "node": "s256/o4"
+                },
+                "start": "afterPrevious",
+                "durMs": 500,
+                "source": {
+                  "presetClass": "emph"
+                },
+                "after": {
+                  "kind": "none"
+                }
+              }
+            ]
+          }
+        ],
+        "interactive": [],
+        "firstStepAutomatic": false
+      }
+    },
+    {
+      "key": "s257",
+      "index": 1,
+      "fingerprint": "fp-s257",
+      "hidden": false,
+      "title": {
+        "auto": "Texte par lettre",
+        "source": "title"
+      },
+      "background": {
+        "type": "solid",
+        "color": "F7F5F0FF"
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "id": "s257/o2",
+          "name": "Phrase",
+          "origin": "slide",
+          "xfrm": {
+            "x": 952500,
+            "y": 1428750,
+            "cx": 8572500,
+            "cy": 762000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "none"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "text": {
+            "bodyPr": {
+              "insets": [
+                95250,
+                47625,
+                95250,
+                47625
+              ],
+              "anchor": "t",
+              "wrap": true
+            },
+            "paragraphs": [
+              {
+                "level": 0,
+                "align": "l",
+                "indent": 0,
+                "marL": 0,
+                "spcBef": 0,
+                "spcAft": 0,
+                "lnSpc": {
+                  "pct": 100000
+                },
+                "runs": [
+                  {
+                    "text": "Éléphant, ça ira !",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 4000,
+                    "fill": {
+                      "type": "solid",
+                      "color": "1F2A44FF"
+                    }
+                  }
+                ]
+              }
+            ],
+            "layout": {
+              "source": "host",
+              "lines": [
+                {
+                  "paragraph": 0,
+                  "start": 0,
+                  "length": 18,
+                  "box": {
+                    "x": 95250,
+                    "y": 47625,
+                    "cx": 5715000,
+                    "cy": 609600
+                  },
+                  "baseline": 476250
+                }
+              ]
+            }
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s257/o3",
+          "name": "Note",
+          "origin": "slide",
+          "xfrm": {
+            "x": 952500,
+            "y": 2857500,
+            "cx": 5715000,
+            "cy": 571500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "FFF3C4FF"
+          },
+          "line": {
+            "fill": {
+              "type": "solid",
+              "color": "C9A227FF"
+            },
+            "w": 9525
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "text": {
+            "bodyPr": {
+              "insets": [
+                95250,
+                47625,
+                95250,
+                47625
+              ],
+              "anchor": "t",
+              "wrap": true
+            },
+            "paragraphs": [
+              {
+                "level": 0,
+                "align": "l",
+                "indent": 0,
+                "marL": 0,
+                "spcBef": 0,
+                "spcAft": 0,
+                "lnSpc": {
+                  "pct": 100000
+                },
+                "runs": [
+                  {
+                    "text": "Cette note sera estompée.",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 2400,
+                    "fill": {
+                      "type": "solid",
+                      "color": "1F2A44FF"
+                    }
+                  }
+                ]
+              }
+            ],
+            "layout": {
+              "source": "host",
+              "lines": [
+                {
+                  "paragraph": 0,
+                  "start": 0,
+                  "length": 25,
+                  "box": {
+                    "x": 95250,
+                    "y": 76200,
+                    "cx": 4762500,
+                    "cy": 381000
+                  },
+                  "baseline": 285750
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "readingOrder": [
+        "s257/o2",
+        "s257/o3"
+      ],
+      "timing": {
+        "main": [
+          {
+            "index": 0,
+            "effects": [
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {},
+                "id": "s257/e10",
+                "kind": "entr.fade",
+                "cls": "entr",
+                "target": {
+                  "node": "s257/o2"
+                },
+                "start": "afterPrevious",
+                "durMs": 300,
+                "source": {
+                  "presetClass": "entr"
+                },
+                "iterate": {
+                  "unit": "lt",
+                  "delay": {
+                    "ms": 60
+                  },
+                  "backwards": false
+                }
+              },
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "direction": "l"
+                },
+                "id": "s257/e11",
+                "kind": "entr.wipe",
+                "cls": "entr",
+                "target": {
+                  "node": "s257/o3"
+                },
+                "start": "afterPrevious",
+                "durMs": 500,
+                "source": {
+                  "presetClass": "entr"
+                },
+                "after": {
+                  "kind": "dim",
+                  "color": "A0A0A0FF"
+                }
+              }
+            ]
+          }
+        ],
+        "interactive": [],
+        "firstStepAutomatic": true
+      },
+      "transition": {
+        "kind": "fade",
+        "options": {},
+        "durMs": 600,
+        "advance": {
+          "onClick": true
+        },
+        "fidelity": {
+          "status": "exact"
+        },
+        "source": {
+          "element": "p:fade"
+        }
+      }
+    },
+    {
+      "key": "s258",
+      "index": 2,
+      "fingerprint": "fp-s258",
+      "hidden": false,
+      "title": {
+        "auto": "Déclencheurs",
+        "source": "title"
+      },
+      "background": {
+        "type": "solid",
+        "color": "F7F5F0FF"
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "id": "s258/o2",
+          "name": "Bouton Afficher",
+          "origin": "slide",
+          "xfrm": {
+            "x": 762000,
+            "y": 1143000,
+            "cx": 2095500,
+            "cy": 666750,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "roundRect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "2E6FD8FF"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "altText": "Afficher la bulle",
+          "text": {
+            "bodyPr": {
+              "insets": [
+                95250,
+                47625,
+                95250,
+                47625
+              ],
+              "anchor": "t",
+              "wrap": true
+            },
+            "paragraphs": [
+              {
+                "level": 0,
+                "align": "ctr",
+                "indent": 0,
+                "marL": 0,
+                "spcBef": 0,
+                "spcAft": 0,
+                "lnSpc": {
+                  "pct": 100000
+                },
+                "runs": [
+                  {
+                    "text": "Afficher",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 2400,
+                    "fill": {
+                      "type": "solid",
+                      "color": "FFFFFFFF"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s258/o3",
+          "name": "Bulle",
+          "origin": "slide",
+          "xfrm": {
+            "x": 3619500,
+            "y": 1047750,
+            "cx": 4000500,
+            "cy": 1524000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "roundRect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "FFF3C4FF"
+          },
+          "line": {
+            "fill": {
+              "type": "solid",
+              "color": "C9A227FF"
+            },
+            "w": 19050
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "text": {
+            "bodyPr": {
+              "insets": [
+                95250,
+                47625,
+                95250,
+                47625
+              ],
+              "anchor": "t",
+              "wrap": true
+            },
+            "paragraphs": [
+              {
+                "level": 0,
+                "align": "l",
+                "indent": 0,
+                "marL": 0,
+                "spcBef": 0,
+                "spcAft": 0,
+                "lnSpc": {
+                  "pct": 100000
+                },
+                "runs": [
+                  {
+                    "text": "Bulle révélée par le bouton.",
+                    "font": {
+                      "latin": "DejaVu Sans"
+                    },
+                    "size": 2400,
+                    "fill": {
+                      "type": "solid",
+                      "color": "1F2A44FF"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s258/o4",
+          "name": "Lien vers diapositive 1",
+          "origin": "slide",
+          "xfrm": {
+            "x": 762000,
+            "y": 4000500,
+            "cx": 2857500,
+            "cy": 571500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "1BA37AFF"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "action": {
+            "click": {
+              "kind": "slide",
+              "slide": "s256"
+            }
+          },
+          "altText": "Revenir à la première diapositive"
+        },
+        {
+          "kind": "shape",
+          "id": "s258/o5",
+          "name": "Voile transparent",
+          "origin": "slide",
+          "xfrm": {
+            "x": 571500,
+            "y": 3810000,
+            "cx": 3429000,
+            "cy": 952500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "FFFFFF33"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          },
+          "decorative": true
+        }
+      ],
+      "readingOrder": [
+        "s258/o2",
+        "s258/o3",
+        "s258/o4",
+        "s258/o5"
+      ],
+      "timing": {
+        "main": [],
+        "interactive": [
+          {
+            "id": "seq1",
+            "trigger": {
+              "kind": "shapeClick",
+              "shape": "s258/o2"
+            },
+            "effects": [
+              {
+                "restart": "never",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "direction": "b"
+                },
+                "id": "s258/e20",
+                "kind": "entr.wipe",
+                "cls": "entr",
+                "target": {
+                  "node": "s258/o3"
+                },
+                "start": "onClick",
+                "durMs": 500,
+                "source": {
+                  "presetClass": "entr"
+                }
+              }
+            ]
+          }
+        ],
+        "firstStepAutomatic": false
+      },
+      "transition": {
+        "kind": "push",
+        "options": {
+          "dir": "l"
+        },
+        "durMs": 700,
+        "advance": {
+          "onClick": true
+        },
+        "fidelity": {
+          "status": "exact"
+        },
+        "source": {
+          "element": "p:push"
+        }
+      }
+    },
+    {
+      "key": "s259",
+      "index": 3,
+      "fingerprint": "fp-s259",
+      "hidden": false,
+      "title": {
+        "auto": "Tableau, images et équation",
+        "source": "title"
+      },
+      "background": {
+        "type": "solid",
+        "color": "F7F5F0FF"
+      },
+      "layers": [
+        {
+          "kind": "table",
+          "id": "s259/o2",
+          "name": "Tableau",
+          "origin": "slide",
+          "xfrm": {
+            "x": 571500,
+            "y": 571500,
+            "cx": 4572000,
+            "cy": 1524000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "fidelity": {
+            "status": "exact"
+          },
+          "firstRowHeader": true,
+          "cols": [
+            1524000,
+            1524000,
+            1524000
+          ],
+          "rows": [
+            {
+              "h": 381000,
+              "cells": [
+                {
+                  "text": {
+                    "bodyPr": {
+                      "insets": [
+                        95250,
+                        47625,
+                        95250,
+                        47625
+                      ],
+                      "anchor": "t",
+                      "wrap": true
+                    },
+                    "paragraphs": [
+                      {
+                        "level": 0,
+                        "align": "l",
+                        "indent": 0,
+                        "marL": 0,
+                        "spcBef": 0,
+                        "spcAft": 0,
+                        "lnSpc": {
+                          "pct": 100000
+                        },
+                        "runs": [
+                          {
+                            "text": "Mois",
+                            "font": {
+                              "latin": "DejaVu Sans"
+                            },
+                            "size": 1600,
+                            "fill": {
+                              "type": "solid",
+                              "color": "1F2A44FF"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "fill": {
+                    "type": "solid",
+                    "color": "DCE6F7FF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  }
+                },
+                {
+                  "text": {
+                    "bodyPr": {
+                      "insets": [
+                        95250,
+                        47625,
+                        95250,
+                        47625
+                      ],
+                      "anchor": "t",
+                      "wrap": true
+                    },
+                    "paragraphs": [
+                      {
+                        "level": 0,
+                        "align": "l",
+                        "indent": 0,
+                        "marL": 0,
+                        "spcBef": 0,
+                        "spcAft": 0,
+                        "lnSpc": {
+                          "pct": 100000
+                        },
+                        "runs": [
+                          {
+                            "text": "Ventes",
+                            "font": {
+                              "latin": "DejaVu Sans"
+                            },
+                            "size": 1600,
+                            "fill": {
+                              "type": "solid",
+                              "color": "1F2A44FF"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "fill": {
+                    "type": "solid",
+                    "color": "DCE6F7FF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  }
+                },
+                {
+                  "text": {
+                    "bodyPr": {
+                      "insets": [
+                        95250,
+                        47625,
+                        95250,
+                        47625
+                      ],
+                      "anchor": "t",
+                      "wrap": true
+                    },
+                    "paragraphs": [
+                      {
+                        "level": 0,
+                        "align": "l",
+                        "indent": 0,
+                        "marL": 0,
+                        "spcBef": 0,
+                        "spcAft": 0,
+                        "lnSpc": {
+                          "pct": 100000
+                        },
+                        "runs": [
+                          {
+                            "text": "Écart",
+                            "font": {
+                              "latin": "DejaVu Sans"
+                            },
+                            "size": 1600,
+                            "fill": {
+                              "type": "solid",
+                              "color": "1F2A44FF"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "fill": {
+                    "type": "solid",
+                    "color": "DCE6F7FF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "h": 381000,
+              "cells": [
+                {
+                  "text": {
+                    "bodyPr": {
+                      "insets": [
+                        95250,
+                        47625,
+                        95250,
+                        47625
+                      ],
+                      "anchor": "t",
+                      "wrap": true
+                    },
+                    "paragraphs": [
+                      {
+                        "level": 0,
+                        "align": "l",
+                        "indent": 0,
+                        "marL": 0,
+                        "spcBef": 0,
+                        "spcAft": 0,
+                        "lnSpc": {
+                          "pct": 100000
+                        },
+                        "runs": [
+                          {
+                            "text": "Janvier",
+                            "font": {
+                              "latin": "DejaVu Sans"
+                            },
+                            "size": 1600,
+                            "fill": {
+                              "type": "solid",
+                              "color": "1F2A44FF"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "fill": {
+                    "type": "solid",
+                    "color": "FFFFFFFF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  }
+                },
+                {
+                  "text": {
+                    "bodyPr": {
+                      "insets": [
+                        95250,
+                        47625,
+                        95250,
+                        47625
+                      ],
+                      "anchor": "t",
+                      "wrap": true
+                    },
+                    "paragraphs": [
+                      {
+                        "level": 0,
+                        "align": "l",
+                        "indent": 0,
+                        "marL": 0,
+                        "spcBef": 0,
+                        "spcAft": 0,
+                        "lnSpc": {
+                          "pct": 100000
+                        },
+                        "runs": [
+                          {
+                            "text": "120",
+                            "font": {
+                              "latin": "DejaVu Sans"
+                            },
+                            "size": 1600,
+                            "fill": {
+                              "type": "solid",
+                              "color": "1F2A44FF"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "fill": {
+                    "type": "solid",
+                    "color": "FFFFFFFF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  },
+                  "gridSpan": 2
+                },
+                {
+                  "fill": {
+                    "type": "solid",
+                    "color": "FFFFFFFF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  },
+                  "hMerge": true
+                }
+              ]
+            },
+            {
+              "h": 381000,
+              "cells": [
+                {
+                  "text": {
+                    "bodyPr": {
+                      "insets": [
+                        95250,
+                        47625,
+                        95250,
+                        47625
+                      ],
+                      "anchor": "t",
+                      "wrap": true
+                    },
+                    "paragraphs": [
+                      {
+                        "level": 0,
+                        "align": "l",
+                        "indent": 0,
+                        "marL": 0,
+                        "spcBef": 0,
+                        "spcAft": 0,
+                        "lnSpc": {
+                          "pct": 100000
+                        },
+                        "runs": [
+                          {
+                            "text": "Février",
+                            "font": {
+                              "latin": "DejaVu Sans"
+                            },
+                            "size": 1600,
+                            "fill": {
+                              "type": "solid",
+                              "color": "1F2A44FF"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "fill": {
+                    "type": "solid",
+                    "color": "FFFFFFFF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  }
+                },
+                {
+                  "text": {
+                    "bodyPr": {
+                      "insets": [
+                        95250,
+                        47625,
+                        95250,
+                        47625
+                      ],
+                      "anchor": "t",
+                      "wrap": true
+                    },
+                    "paragraphs": [
+                      {
+                        "level": 0,
+                        "align": "l",
+                        "indent": 0,
+                        "marL": 0,
+                        "spcBef": 0,
+                        "spcAft": 0,
+                        "lnSpc": {
+                          "pct": 100000
+                        },
+                        "runs": [
+                          {
+                            "text": "95",
+                            "font": {
+                              "latin": "DejaVu Sans"
+                            },
+                            "size": 1600,
+                            "fill": {
+                              "type": "solid",
+                              "color": "1F2A44FF"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "fill": {
+                    "type": "solid",
+                    "color": "FFFFFFFF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  }
+                },
+                {
+                  "text": {
+                    "bodyPr": {
+                      "insets": [
+                        95250,
+                        47625,
+                        95250,
+                        47625
+                      ],
+                      "anchor": "t",
+                      "wrap": true
+                    },
+                    "paragraphs": [
+                      {
+                        "level": 0,
+                        "align": "l",
+                        "indent": 0,
+                        "marL": 0,
+                        "spcBef": 0,
+                        "spcAft": 0,
+                        "lnSpc": {
+                          "pct": 100000
+                        },
+                        "runs": [
+                          {
+                            "text": "−21 %",
+                            "font": {
+                              "latin": "DejaVu Sans"
+                            },
+                            "size": 1600,
+                            "fill": {
+                              "type": "solid",
+                              "color": "1F2A44FF"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "fill": {
+                    "type": "solid",
+                    "color": "FFFFFFFF"
+                  },
+                  "borders": {
+                    "l": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "r": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "t": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    },
+                    "b": {
+                      "fill": {
+                        "type": "solid",
+                        "color": "7A7A7AFF"
+                      },
+                      "w": 9525
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "picture",
+          "id": "s259/o3",
+          "name": "Photo recolorée",
+          "origin": "slide",
+          "xfrm": {
+            "x": 5715000,
+            "y": 571500,
+            "cx": 2286000,
+            "cy": 1524000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "fidelity": {
+            "status": "exact"
+          },
+          "image": "img-photo",
+          "altText": "Dégradé de démonstration",
+          "srcRect": {
+            "l": 10000,
+            "t": 0,
+            "r": 10000,
+            "b": 0
+          },
+          "geometry": {
+            "preset": "ellipse",
+            "adj": {}
+          },
+          "adjust": {
+            "recolor": "2E6FD8FF"
+          }
+        },
+        {
+          "kind": "picture",
+          "id": "s259/o4",
+          "name": "Icône vectorielle",
+          "origin": "slide",
+          "xfrm": {
+            "x": 8572500,
+            "y": 571500,
+            "cx": 1143000,
+            "cy": 1143000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "fidelity": {
+            "status": "exact"
+          },
+          "image": "img-icon",
+          "vector": true,
+          "altText": "Icône de coche"
+        },
+        {
+          "kind": "math",
+          "id": "s259/o5",
+          "name": "Équation",
+          "origin": "slide",
+          "xfrm": {
+            "x": 571500,
+            "y": 2667000,
+            "cx": 2857500,
+            "cy": 571500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "fidelity": {
+            "status": "exact"
+          },
+          "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></math>",
+          "linear": "a au carré plus b au carré égale c au carré"
+        },
+        {
+          "kind": "static",
+          "id": "s259/o6",
+          "name": "Contrôle actif",
+          "origin": "slide",
+          "xfrm": {
+            "x": 3810000,
+            "y": 2667000,
+            "cx": 1905000,
+            "cy": 571500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "fidelity": {
+            "status": "unsupported",
+            "reason": "Contrôle actif : image statique, aucun code exécuté"
+          },
+          "objectKind": "activeX",
+          "image": "img-activex",
+          "altText": "Bouton de formulaire (image statique)"
+        },
+        {
+          "kind": "chart",
+          "id": "s259/o7",
+          "name": "Histogramme",
+          "origin": "slide",
+          "xfrm": {
+            "x": 6286500,
+            "y": 2667000,
+            "cx": 4000500,
+            "cy": 2476500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "fidelity": {
+            "status": "exact"
+          },
+          "groups": [
+            {
+              "type": "bar",
+              "grouping": "clustered",
+              "gap": 60,
+              "overlap": 0,
+              "catAxis": "c",
+              "valAxis": "v",
+              "series": [
+                {
+                  "idx": 0,
+                  "name": "Nord",
+                  "cats": [
+                    "T1",
+                    "T2"
+                  ],
+                  "values": [
+                    40,
+                    70
+                  ],
+                  "fill": {
+                    "type": "solid",
+                    "color": "2E6FD8FF"
+                  }
+                },
+                {
+                  "idx": 1,
+                  "name": "Sud",
+                  "cats": [
+                    "T1",
+                    "T2"
+                  ],
+                  "values": [
+                    55,
+                    90
+                  ],
+                  "fill": {
+                    "type": "solid",
+                    "color": "1BA37AFF"
+                  }
+                },
+                {
+                  "idx": 2,
+                  "name": "Est",
+                  "cats": [
+                    "T1",
+                    "T2"
+                  ],
+                  "values": [
+                    30,
+                    60
+                  ],
+                  "fill": {
+                    "type": "solid",
+                    "color": "E86A17FF"
+                  }
+                }
+              ]
+            }
+          ],
+          "axes": [
+            {
+              "id": "c",
+              "kind": "cat",
+              "pos": "b",
+              "cross": "v",
+              "line": {
+                "fill": {
+                  "type": "solid",
+                  "color": "BFC5D2FF"
+                },
+                "w": 9525
+              },
+              "tick": "none",
+              "minorTick": "none",
+              "labels": "nextTo",
+              "style": {
+                "bodyPr": {
+                  "insets": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "anchor": "t",
+                  "wrap": true
+                },
+                "paragraphs": [
+                  {
+                    "level": 0,
+                    "align": "l",
+                    "indent": 0,
+                    "marL": 0,
+                    "spcBef": 0,
+                    "spcAft": 0,
+                    "lnSpc": {
+                      "pct": 100000
+                    },
+                    "runs": [
+                      {
+                        "text": "x",
+                        "font": {
+                          "latin": "DejaVu Sans"
+                        },
+                        "size": 1000,
+                        "fill": {
+                          "type": "solid",
+                          "color": "1F2A44FF"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "crosses": "autoZero"
+            },
+            {
+              "id": "v",
+              "kind": "val",
+              "pos": "l",
+              "cross": "c",
+              "grid": {
+                "fill": {
+                  "type": "solid",
+                  "color": "BFC5D2FF"
+                },
+                "w": 9525
+              },
+              "tick": "none",
+              "minorTick": "none",
+              "labels": "nextTo",
+              "style": {
+                "bodyPr": {
+                  "insets": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "anchor": "t",
+                  "wrap": true
+                },
+                "paragraphs": [
+                  {
+                    "level": 0,
+                    "align": "l",
+                    "indent": 0,
+                    "marL": 0,
+                    "spcBef": 0,
+                    "spcAft": 0,
+                    "lnSpc": {
+                      "pct": 100000
+                    },
+                    "runs": [
+                      {
+                        "text": "x",
+                        "font": {
+                          "latin": "DejaVu Sans"
+                        },
+                        "size": 1000,
+                        "fill": {
+                          "type": "solid",
+                          "color": "1F2A44FF"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "crosses": "autoZero",
+              "between": true
+            }
+          ],
+          "legend": {
+            "pos": "b",
+            "style": {
+              "bodyPr": {
+                "insets": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "t",
+                "wrap": true
+              },
+              "paragraphs": [
+                {
+                  "level": 0,
+                  "align": "l",
+                  "indent": 0,
+                  "marL": 0,
+                  "spcBef": 0,
+                  "spcAft": 0,
+                  "lnSpc": {
+                    "pct": 100000
+                  },
+                  "runs": [
+                    {
+                      "text": "x",
+                      "font": {
+                        "latin": "DejaVu Sans"
+                      },
+                      "size": 1000,
+                      "fill": {
+                        "type": "solid",
+                        "color": "1F2A44FF"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "readingOrder": [
+        "s259/o2",
+        "s259/o3",
+        "s259/o4",
+        "s259/o5",
+        "s259/o6",
+        "s259/o7"
+      ],
+      "timing": {
+        "main": [],
+        "interactive": [],
+        "firstStepAutomatic": false
+      },
+      "transition": {
+        "kind": "wipe",
+        "options": {
+          "dir": "d"
+        },
+        "durMs": 500,
+        "advance": {
+          "onClick": true
+        },
+        "fidelity": {
+          "status": "exact"
+        },
+        "source": {
+          "element": "p:wipe"
+        }
+      }
+    },
+    {
+      "key": "s260",
+      "index": 4,
+      "fingerprint": "fp-s260",
+      "hidden": false,
+      "title": {
+        "auto": "Minutage",
+        "source": "title"
+      },
+      "background": {
+        "type": "solid",
+        "color": "F7F5F0FF"
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "id": "s260/o2",
+          "name": "Barres",
+          "origin": "slide",
+          "xfrm": {
+            "x": 762000,
+            "y": 952500,
+            "cx": 2857500,
+            "cy": 1905000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "2E6FD8FF"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s260/o3",
+          "name": "Dissolution",
+          "origin": "slide",
+          "xfrm": {
+            "x": 4381500,
+            "y": 952500,
+            "cx": 2857500,
+            "cy": 1905000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "rect",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "E86A17FF"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s260/o4",
+          "name": "Toupie",
+          "origin": "slide",
+          "xfrm": {
+            "x": 8191500,
+            "y": 1333500,
+            "cx": 1333500,
+            "cy": 1333500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "diamond",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "8A4FD0FF"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          }
+        },
+        {
+          "kind": "shape",
+          "id": "s260/o5",
+          "name": "Partante",
+          "origin": "slide",
+          "xfrm": {
+            "x": 762000,
+            "y": 3810000,
+            "cx": 2476500,
+            "cy": 1143000,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "geometry": {
+            "preset": "hexagon",
+            "adj": {}
+          },
+          "fill": {
+            "type": "solid",
+            "color": "1BA37AFF"
+          },
+          "line": {
+            "fill": {
+              "type": "none"
+            },
+            "w": 0
+          },
+          "fidelity": {
+            "status": "exact"
+          }
+        }
+      ],
+      "readingOrder": [
+        "s260/o2",
+        "s260/o3",
+        "s260/o4",
+        "s260/o5"
+      ],
+      "timing": {
+        "main": [
+          {
+            "index": 0,
+            "effects": [
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "direction": "horizontal"
+                },
+                "id": "s260/e10",
+                "kind": "entr.randomBars",
+                "cls": "entr",
+                "target": {
+                  "node": "s260/o2"
+                },
+                "start": "afterPrevious",
+                "durMs": 800,
+                "source": {
+                  "presetClass": "entr"
+                }
+              },
+              {
+                "restart": "always",
+                "accel": 0,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 200,
+                "options": {},
+                "id": "s260/e11",
+                "kind": "entr.dissolve",
+                "cls": "entr",
+                "target": {
+                  "node": "s260/o3"
+                },
+                "start": "withPrevious",
+                "durMs": 800,
+                "source": {
+                  "presetClass": "entr"
+                }
+              },
+              {
+                "restart": "always",
+                "accel": 30000,
+                "decel": 30000,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "amount": 90
+                },
+                "id": "s260/e12",
+                "kind": "emph.spin",
+                "cls": "emph",
+                "target": {
+                  "node": "s260/o4"
+                },
+                "start": "afterPrevious",
+                "durMs": 400,
+                "source": {
+                  "presetClass": "emph"
+                },
+                "repeat": {
+                  "count": 2000
+                },
+                "autoReverse": true
+              },
+              {
+                "restart": "always",
+                "accel": 100000,
+                "decel": 0,
+                "speed": 100000,
+                "behaviors": [],
+                "fidelity": {
+                  "status": "exact"
+                },
+                "delayMs": 0,
+                "options": {
+                  "direction": "b"
+                },
+                "id": "s260/e13",
+                "kind": "exit.fly",
+                "cls": "exit",
+                "target": {
+                  "node": "s260/o5"
+                },
+                "start": "afterPrevious",
+                "durMs": 600,
+                "source": {
+                  "presetClass": "exit"
+                }
+              }
+            ]
+          }
+        ],
+        "interactive": [],
+        "firstStepAutomatic": true
+      },
+      "transition": {
+        "kind": "split",
+        "options": {
+          "orient": "vert",
+          "dir": "out"
+        },
+        "durMs": 600,
+        "advance": {
+          "onClick": true,
+          "afterMs": 4000
+        },
+        "fidelity": {
+          "status": "exact"
+        },
+        "source": {
+          "element": "p:split"
+        }
+      }
+    },
+    {
+      "key": "s261",
+      "index": 5,
+      "fingerprint": "fp-s261",
+      "hidden": false,
+      "title": {
+        "auto": "Média",
+        "source": "title"
+      },
+      "background": {
+        "type": "solid",
+        "color": "F7F5F0FF"
+      },
+      "layers": [
+        {
+          "kind": "media",
+          "id": "s261/o2",
+          "name": "Son de démonstration",
+          "origin": "slide",
+          "xfrm": {
+            "x": 952500,
+            "y": 952500,
+            "cx": 2857500,
+            "cy": 571500,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "hidden": false,
+          "fidelity": {
+            "status": "exact"
+          },
+          "media": "aud-beep",
+          "trim": {
+            "startMs": 0,
+            "endMs": 0
+          },
+          "fade": {
+            "inMs": 0,
+            "outMs": 0
+          },
+          "volume": 80000,
+          "muted": false,
+          "bookmarks": [],
+          "playback": {
+            "start": "auto",
+            "fullScreen": false,
+            "hideWhileNotPlaying": false,
+            "loop": false,
+            "rewind": false,
+            "pauseSlideshow": false,
+            "showControls": true
+          },
+          "captions": []
+        }
+      ],
+      "readingOrder": [
+        "s261/o2"
+      ],
+      "timing": {
+        "main": [],
+        "interactive": [],
+        "firstStepAutomatic": false
+      },
+      "transition": {
+        "kind": "cover",
+        "options": {
+          "dir": "u"
+        },
+        "durMs": 500,
+        "advance": {
+          "onClick": true
+        },
+        "fidelity": {
+          "status": "exact"
+        },
+        "source": {
+          "element": "p:cover"
+        }
+      }
+    }
+  ],
+  "customShows": [],
+  "diagnostics": []
+}

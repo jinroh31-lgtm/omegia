@@ -1,0 +1,64 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-steps",
+ "title": "Réussir une pâte brisée",
+ "lang": "fr",
+ "model": "steps",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "Mélangez farine et beurre du bout des doigts.",
+   "title": "Sabler",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Formes"
+   }
+  },
+  {
+   "id": "e1",
+   "text": "Versez l’eau froide en une fois.",
+   "title": "Mouiller"
+  },
+  {
+   "id": "e2",
+   "text": "Écrasez la pâte une seule fois.",
+   "title": "Fraiser"
+  },
+  {
+   "id": "e3",
+   "text": "Une heure au frais.",
+   "title": "Reposer"
+  },
+  {
+   "id": "e4",
+   "text": "Farinez le plan de travail.",
+   "title": "Étaler"
+  },
+  {
+   "id": "e5",
+   "text": "180 °C, 25 minutes.",
+   "title": "Cuire"
+  }
+ ],
+ "def": {
+  "id": "steps",
+  "view": "guided",
+  "shape": "line",
+  "icon": "steps",
+  "label": {
+   "fr": "Étapes",
+   "en": "Steps"
+  },
+  "help": {
+   "fr": "suite ordonnée",
+   "en": "ordered sequence"
+  },
+  "drive": true
+ }
+}

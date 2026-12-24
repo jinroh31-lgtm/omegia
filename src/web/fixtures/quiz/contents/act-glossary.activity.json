@@ -1,0 +1,64 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-glossary",
+ "title": "Mots de la typographie",
+ "lang": "fr",
+ "model": "glossary",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "Espace entre deux lignes.",
+   "title": "Interligne"
+  },
+  {
+   "id": "e1",
+   "text": "Partie visible de la lettre.",
+   "title": "Œil"
+  },
+  {
+   "id": "e2",
+   "text": "Réduction de la largeur des lettres.",
+   "title": "Étroitisation"
+  },
+  {
+   "id": "e3",
+   "text": "Version d’un fichier.",
+   "title": "État"
+  },
+  {
+   "id": "e4",
+   "text": "Petit trait en bout de lettre.",
+   "title": "Empattement"
+  },
+  {
+   "id": "e5",
+   "text": "Majuscule ou minuscule.",
+   "title": "Casse"
+  },
+  {
+   "id": "e6",
+   "text": "Deux pages par feuille.",
+   "title": "2 en 1"
+  }
+ ],
+ "def": {
+  "id": "glossary",
+  "view": "toggle",
+  "icon": "az",
+  "sort": true,
+  "label": {
+   "fr": "Lexique",
+   "en": "Glossary"
+  },
+  "help": {
+   "fr": "termes et définitions",
+   "en": "terms and definitions"
+  },
+  "searchFrom": 1
+ }
+}

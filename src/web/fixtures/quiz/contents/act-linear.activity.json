@@ -1,0 +1,43 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-linear",
+ "title": "Dans l’ordre",
+ "lang": "fr",
+ "model": "accordion",
+ "showTitle": true,
+ "intro": "",
+ "nav": "linear",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "a",
+   "title": "Un"
+  },
+  {
+   "id": "e1",
+   "text": "b",
+   "title": "Deux"
+  },
+  {
+   "id": "e2",
+   "text": "c",
+   "title": "Trois"
+  }
+ ],
+ "def": {
+  "id": "accordion",
+  "view": "toggle",
+  "icon": "rows",
+  "label": {
+   "fr": "Volets à déplier",
+   "en": "Expanding panels"
+  },
+  "help": {
+   "fr": "révéler à la demande",
+   "en": "reveal on demand"
+  },
+  "searchFrom": 8
+ }
+}

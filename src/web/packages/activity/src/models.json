@@ -1,0 +1,12 @@
+[
+ { "id": "accordion", "view": "toggle", "icon": "rows", "label": { "fr": "Volets à déplier", "en": "Expanding panels" }, "help": { "fr": "révéler à la demande", "en": "reveal on demand" }, "searchFrom": 8 },
+ { "id": "tabs", "view": "tabs", "icon": "tabs", "label": { "fr": "Onglets", "en": "Tabs" }, "help": { "fr": "comparer des points de vue", "en": "compare viewpoints" } },
+ { "id": "cards", "view": "cards", "icon": "cards", "label": { "fr": "Cartes à retourner", "en": "Flip cards" }, "help": { "fr": "deviner puis vérifier", "en": "guess, then check" } },
+ { "id": "steps", "view": "guided", "shape": "line", "icon": "steps", "label": { "fr": "Étapes", "en": "Steps" }, "help": { "fr": "suite ordonnée", "en": "ordered sequence" }, "drive": true },
+ { "id": "cycle", "view": "guided", "shape": "ring", "icon": "cycle", "label": { "fr": "Cycle", "en": "Cycle" }, "help": { "fr": "étapes qui bouclent", "en": "steps that loop" }, "drive": true },
+ { "id": "image", "view": "guided", "shape": "image", "icon": "image", "needs": ["image", "position"], "label": { "fr": "Image commentée", "en": "Annotated image" }, "help": { "fr": "repères sur image", "en": "markers on a picture" }, "drive": true },
+ { "id": "timeline", "view": "guided", "shape": "axis", "icon": "axis", "needs": ["when", "group"], "label": { "fr": "Frise chronologique", "en": "Timeline" }, "help": { "fr": "périodes, événements", "en": "periods, events" }, "drive": true },
+ { "id": "gallery", "view": "gallery", "icon": "grid", "label": { "fr": "Galerie", "en": "Gallery" }, "help": { "fr": "collection de médias", "en": "media collection" }, "searchFrom": 6 },
+ { "id": "glossary", "view": "toggle", "icon": "az", "sort": true, "label": { "fr": "Lexique", "en": "Glossary" }, "help": { "fr": "termes et définitions", "en": "terms and definitions" }, "searchFrom": 1 },
+ { "id": "levels", "view": "toggle", "icon": "tree", "tree": true, "needs": ["level"], "label": { "fr": "Niveaux", "en": "Levels" }, "help": { "fr": "structure imbriquée", "en": "nested structure" } }
+]

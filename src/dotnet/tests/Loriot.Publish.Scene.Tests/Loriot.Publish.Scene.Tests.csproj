@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests Dev A de Loriot.Publish/Scene + Fonts (F-002, F-004, F-005, IF-4). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <PackageReference Include="JsonSchema.Net" Version="7.3.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Loriot.Publish\Loriot.Publish.csproj" />
+    <ProjectReference Include="..\..\Loriot.Convert\Loriot.Convert.csproj" />
+    <Compile Include="..\Loriot.Ooxml.Tests\PptxBuilder.cs" Link="PptxBuilder.cs" />
+    <None Include="..\..\..\schema\loriot-slide-payload.schema.json" CopyToOutputDirectory="PreserveNewest" Link="loriot-slide-payload.schema.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Application de bureau Eapsilon : WPF (ossature, écrans simples) + WebView2 (écrans riches, aperçu, LMS simulé).
+       Publication autonome win-x64 ; interface écrite en code (aucun XAML compilé) ; jetons XAML générés chargés à l'exécution. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 19041 : voix de synthèse de Windows (Windows.Media.SpeechSynthesis) -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Eapsilon</AssemblyName>
+    <RootNamespace>Loriot.App</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\..\design\logo\eapsilon.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <ProjectReference Include="..\Loriot.App.Core\Loriot.App.Core.csproj" />
+    <ProjectReference Include="..\Loriot.HostBridge\Loriot.HostBridge.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Ressources livrées à côté de l'exécutable (aucune URL distante) -->
+    <Content Include="..\..\..\design\out\xaml\*.xaml" Link="theme\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\design\out\fonts\*.*" Link="fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\web\dist\app-ui\**\*.*" Link="web\app-ui\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\web\dist\player-runtime\**\*.*" Link="web\player-runtime\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\web\dist\lms-sim\**\*.*" Link="web\lms-sim\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\tables\provisional\presets.csv" Link="tables\presets.csv" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\design\logo\eapsilon.ico;..\..\..\design\logo\eapsilon-144.png" Link="theme\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="host-theme.json;THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

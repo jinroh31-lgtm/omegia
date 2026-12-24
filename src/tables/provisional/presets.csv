@@ -1,0 +1,48 @@
+# Table PROVISOIRE (hypothèses de Dev A, aucune extraction de l'hôte) : presetClass;presetId;presetSubtype;kind;options
+# À remplacer par tables/host-<build>/presets.csv produite par `loriot-bench extract` (décision I-01, tâche à exécuter sur le poste).
+# Les effets sont joués à partir de leurs comportements du fichier : cette table ne sert qu'à nommer l'effet et à fixer le statut « exact ».
+# Une ligne absente ⇒ voie générique, statut « approché » (F-014). presetSubtype « * » = toute variante.
+entr;1;*;entr.appear;
+entr;2;4;entr.fly;direction=b
+entr;2;8;entr.fly;direction=l
+entr;2;1;entr.fly;direction=t
+entr;2;2;entr.fly;direction=r
+entr;2;12;entr.fly;direction=bl
+entr;2;9;entr.fly;direction=tl
+entr;2;3;entr.fly;direction=tr
+entr;2;6;entr.fly;direction=br
+entr;3;*;entr.blinds;
+entr;4;*;entr.box;
+entr;5;*;entr.checkerboard;
+entr;6;*;entr.circle;
+entr;8;*;entr.diamond;
+entr;9;*;entr.dissolve;
+entr;10;*;entr.fade;
+entr;13;*;entr.plus;
+entr;14;*;entr.randomBars;
+entr;16;*;entr.split;
+entr;18;*;entr.strips;
+entr;20;*;entr.wedge;
+entr;21;*;entr.wheel;
+entr;22;*;entr.wipe;
+entr;23;*;entr.basicZoom;
+entr;31;*;entr.growTurn;
+entr;34;*;entr.riseUp;
+entr;53;*;entr.zoom;
+exit;1;*;exit.appear;
+exit;2;*;exit.fly;
+exit;10;*;exit.fade;
+exit;22;*;exit.wipe;
+exit;16;*;exit.split;
+exit;53;*;exit.zoom;
+emph;6;*;emph.growShrink;
+emph;8;*;emph.spin;
+emph;9;*;emph.transparency;
+emph;1;*;emph.fillColor;
+emph;3;*;emph.fontColor;
+emph;7;*;emph.lineColor;
+emph;32;*;emph.teeter;
+path;0;*;path.custom;
+mediacall;1;*;media.play;cmd=play
+mediacall;2;*;media.pause;cmd=pause
+mediacall;3;*;media.stop;cmd=stop

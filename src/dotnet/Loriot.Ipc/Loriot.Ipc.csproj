@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- IF-2 : contrats du canal complément ↔ application. Aucune dépendance : les fichiers sont aussi
+       compilés en source dans le complément net48 (architecture §1.1, règle 1). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>Loriot.Ipc</RootNamespace>
+  </PropertyGroup>
+</Project>

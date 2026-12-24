@@ -1,0 +1,5 @@
+{
+  "comment": "Table PROVISOIRE (architecture §1.11) : nom et valeurs de la valeur de registre du thème Office à confirmer par le relevé P-01 sur le poste.",
+  "valueName": "UI Theme",
+  "map": { "0": "system", "3": "dark", "4": "dark", "5": "light", "6": "system" }
+}

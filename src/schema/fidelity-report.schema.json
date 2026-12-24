@@ -1,0 +1,204 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schema.invalid/loriot/fidelity-report/1",
+  "title": "Eapsilon — FidelityReport",
+  "$ref": "#/definitions/FidelityReport",
+  "definitions": {
+    "FidelityReport": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "loriot.fidelity-report"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "product": {
+          "type": "string"
+        },
+        "converterVersion": {
+          "type": "string"
+        },
+        "hostBuild": {
+          "type": "string"
+        },
+        "presentationFingerprint": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "exact": {
+              "type": "number"
+            },
+            "approx": {
+              "type": "number"
+            },
+            "fallback": {
+              "type": "number"
+            },
+            "unsupported": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "exact",
+            "approx",
+            "fallback",
+            "unsupported"
+          ],
+          "additionalProperties": false
+        },
+        "slides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slide": {
+                "$ref": "#/definitions/SlideKey"
+              },
+              "index": {
+                "type": "number"
+              },
+              "title": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/FidelityItem"
+                }
+              }
+            },
+            "required": [
+              "slide",
+              "index",
+              "title",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "product",
+        "converterVersion",
+        "presentationFingerprint",
+        "summary",
+        "slides"
+      ],
+      "additionalProperties": false
+    },
+    "SlideKey": {
+      "type": "string"
+    },
+    "FidelityItem": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "object",
+            "effect",
+            "transition"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/FidelityLevel"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "selectRef": {
+          "type": "object",
+          "properties": {
+            "slideId": {
+              "type": "number"
+            },
+            "shapeId": {
+              "type": "number"
+            },
+            "effectId": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "slideId"
+          ],
+          "additionalProperties": false,
+          "description": "de quoi sélectionner l'élément dans l'hôte (F-032, IF-3 IHostCommands.SelectShape)"
+        },
+        "benchRef": {
+          "$ref": "#/definitions/BenchRef"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "status",
+        "selectRef"
+      ],
+      "additionalProperties": false
+    },
+    "FidelityLevel": {
+      "type": "string",
+      "enum": [
+        "exact",
+        "approx",
+        "fallback",
+        "unsupported"
+      ]
+    },
+    "BenchRef": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "caseKind": {
+          "type": "string"
+        },
+        "runId": {
+          "type": "string"
+        },
+        "benchVersion": {
+          "type": "string"
+        },
+        "hostBuild": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "family",
+        "caseKind",
+        "runId",
+        "benchVersion",
+        "hostBuild",
+        "metric",
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

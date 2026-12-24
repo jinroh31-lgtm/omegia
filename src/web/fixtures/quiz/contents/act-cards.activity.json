@@ -1,0 +1,47 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-cards",
+ "title": "Vrai ou faux ?",
+ "lang": "fr",
+ "model": "cards",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "**Faux.** Elles voient, et s’orientent aussi par écho.",
+   "title": "Les chauves-souris sont aveugles"
+  },
+  {
+   "id": "e1",
+   "text": "**Faux** en hiver pour les espèces caduques.",
+   "title": "Un arbre meurt sans ses feuilles"
+  },
+  {
+   "id": "e2",
+   "text": "**Vrai**, sans perte de qualité.",
+   "title": "Le verre se recycle à l’infini",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Formes"
+   }
+  }
+ ],
+ "def": {
+  "id": "cards",
+  "view": "cards",
+  "icon": "cards",
+  "label": {
+   "fr": "Cartes à retourner",
+   "en": "Flip cards"
+  },
+  "help": {
+   "fr": "deviner puis vérifier",
+   "en": "guess, then check"
+  }
+ }
+}

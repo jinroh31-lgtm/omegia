@@ -1,0 +1,71 @@
+{
+ "description": "Palettes de rastérisation des icônes du ruban (PNG pré-rendus)",
+ "clair": {
+  "trait": [
+   0.3,
+   0.015,
+   220
+  ],
+  "second": [
+   0.62,
+   0.13,
+   72
+  ]
+ },
+ "sombre": {
+  "trait": [
+   0.92,
+   0.008,
+   200
+  ],
+  "second": [
+   0.83,
+   0.14,
+   84
+  ]
+ },
+ "echelles": [
+  100,
+  125,
+  150,
+  175,
+  200,
+  250
+ ],
+ "tailles": [
+  16,
+  32
+ ],
+ "fidelite_formes": "exact ●, approche ◐, remplace (en repli) ◆, nonpris ⊘ — en monochrome, distinction par la forme seule",
+ "themes": [
+  "clair",
+  "sombre",
+  "monochrome-clair",
+  "monochrome-sombre"
+ ],
+ "monochrome-clair": {
+  "trait": [
+   0,
+   0,
+   0
+  ],
+  "second": [
+   0,
+   0,
+   0
+  ]
+ },
+ "monochrome-sombre": {
+  "trait": [
+   1,
+   0,
+   0
+  ],
+  "second": [
+   1,
+   0,
+   0
+  ]
+ },
+ "$description": "Source de la palette des icônes du ruban (architecture §5.3). Rastérisation : maquettes/_build/gen_ruban.js (référence I0), puis @loriot/design-core."
+}

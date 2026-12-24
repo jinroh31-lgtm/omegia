@@ -1,0 +1,108 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-gallery",
+ "title": "Reconnaître les feuilles",
+ "lang": "fr",
+ "model": "gallery",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "Bords lobés.",
+   "title": "Chêne",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Feuille de Chêne"
+   }
+  },
+  {
+   "id": "e1",
+   "text": "Bord cilié.",
+   "title": "Hêtre",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Feuille de Hêtre"
+   }
+  },
+  {
+   "id": "e2",
+   "text": "Cinq lobes pointus.",
+   "title": "Érable",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Feuille de Érable"
+   }
+  },
+  {
+   "id": "e3",
+   "text": "Triangulaire et dentée.",
+   "title": "Bouleau",
+   "media": {
+    "kind": "video",
+    "ref": "media/video.mp4",
+    "alt": "Mire animée"
+   }
+  },
+  {
+   "id": "e4",
+   "text": "En cœur, dentée.",
+   "title": "Tilleul",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Feuille de Tilleul"
+   }
+  },
+  {
+   "id": "e5",
+   "text": "Folioles opposées.",
+   "title": "Frêne",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Feuille de Frêne"
+   }
+  },
+  {
+   "id": "e6",
+   "text": "Longue et étroite.",
+   "title": "Saule",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Feuille de Saule"
+   }
+  },
+  {
+   "id": "e7",
+   "text": "Piquante.",
+   "title": "Houx",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Feuille de Houx"
+   }
+  }
+ ],
+ "def": {
+  "id": "gallery",
+  "view": "gallery",
+  "icon": "grid",
+  "label": {
+   "fr": "Galerie",
+   "en": "Gallery"
+  },
+  "help": {
+   "fr": "collection de médias",
+   "en": "media collection"
+  },
+  "searchFrom": 6
+ }
+}

@@ -1,0 +1,131 @@
+// Affichage d'une activité : cinq présentations, un seul suivi. Tout est en nœuds ; aucun HTML d'auteur n'est interprété.
+import { captions, plain, rich, themeVars, type MediaRef } from '@loriot/quiz';
+import { label } from './labels';
+import { initial, matches, numberOf, ordered, tree, type Node } from './logic';
+import { modelOf, normalize, type ActivityFile, type ActivitySaved, type Item, type ModelDef } from './types';
+
+export interface ActivityOptions { lang?: string; mediaUrl?: (ref: string) => string; saved?: ActivitySaved; onChange?: (s: ActivitySaved) => void; onDone?: () => void }
+type A = Record<string, string>;
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', attrs: A = {}, text?: string) { const e = document.createElement(tag); if (cls) e.className = cls; for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text; return e; }
+let uid = 0;
+
+export class ActivityView {
+  readonly root: HTMLElement; readonly file: ActivityFile; readonly model: ModelDef; readonly items: Item[];
+  private t; private id = 'ac' + ++uid; private seen = new Set<string>(); cur = -1; private count = h('p', 'ac-count'); private live = h('p', 'ac-sr', { 'aria-live': 'polite' });
+  private body = h('div', 'ac-body'); private show: (i: number, focus: boolean) => void = () => undefined; private refresh: () => void = () => undefined; private finished = false;
+
+  constructor(file: ActivityFile, private o: ActivityOptions = {}) {
+    this.file = normalize(file); this.model = modelOf(this.file); this.items = ordered(this.file, this.model); this.t = label(o.lang ?? this.file.lang);
+    for (const s of o.saved?.seen ?? []) if (this.items.some(i => i.id === s)) this.seen.add(s); this.cur = Math.min(this.items.length - 1, o.saved?.cur ?? -1); this.finished = this.done;
+    const r = this.root = h('section', `qz ac av-${this.model.view}${this.model.shape ? ' is-' + this.model.shape : ''}`, { 'aria-label': this.file.title || this.model.label[this.file.lang], lang: this.file.lang });
+    for (const [k, v] of Object.entries(themeVars(this.file.theme ?? {}))) r.style.setProperty(k, v); const bg = this.file.theme?.image; if (bg?.ref) r.style.backgroundImage = `url("${encodeURI(this.url(bg.ref))}")`;
+    const w = h('div', 'ac-wrap'), head = h('header', 'ac-head'); if (this.file.showTitle && this.file.title) head.appendChild(h('h2', '', {}, this.file.title)); head.appendChild(this.count); w.appendChild(head); if (this.file.intro.trim()) w.appendChild(rich(h('div', 'ac-intro'), this.file.intro)); w.append(this.body, this.live); r.appendChild(w);
+  }
+  private url(ref: string) { return (this.o.mediaUrl ?? (x => x))(ref); }
+  get done() { return this.items.every(i => this.seen.has(i.id)); }
+  /** Ordre imposé : seul l'élément suivant du dernier vu s'ouvre. */
+  private open(i: number) { return this.file.nav === 'free' || i <= 0 || this.seen.has(this.items[i].id) || this.seen.has(this.items[i - 1].id); }
+  private size = new ResizeObserver(() => this.root.classList.toggle('is-narrow', this.root.offsetWidth < 680));
+  start() {
+    this.size.observe(this.root);
+    ({ toggle: () => this.toggles(), tabs: () => this.tabs(), cards: () => this.cards(), guided: () => this.guided(), gallery: () => this.gallery() })[this.model.view]();
+    if (this.cur >= 0 && this.model.view !== 'gallery') this.go(this.cur, false); else if (this.items.length && ['tabs', 'guided'].includes(this.model.view)) this.go(0, false); this.progress();
+  }
+  dispose() { this.size.disconnect(); for (const m of Array.from(this.root.querySelectorAll('audio, video')) as HTMLMediaElement[]) { m.pause(); m.removeAttribute('src'); } this.root.remove(); }
+  /** Ouvre un élément ; vrai si l'activité l'a pris en charge. */
+  go(i: number, focus = true) { if (i < 0 || i >= this.items.length || !this.open(i)) return false; this.show(i, focus); this.mark(i); return true; }
+  /** Précédent et Suivant du module (I-45). */
+  advance(d: 1 | -1) { return this.go(this.cur + d); }
+  private mark(i: number) { this.cur = i; this.seen.add(this.items[i].id); this.progress(); this.o.onChange?.({ cur: this.cur, seen: [...this.seen] }); if (this.done && !this.finished) { this.finished = true; this.live.textContent = this.t('all'); this.o.onDone?.(); } }
+  private progress() { const n = this.items.length, k = this.items.filter(i => this.seen.has(i.id)).length; this.count.textContent = k === n && n ? '✓ ' + this.t('all') : this.t('seen', { k, n }); this.count.classList.toggle('is-done', k === n && n > 0); this.refresh(); }
+  private lock(b: HTMLElement, i: number) { const ok = this.open(i); if (ok) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); b.classList.toggle('is-seen', this.seen.has(this.items[i].id)); b.title = ok ? '' : this.t('later'); }
+
+  // ------------------------------------------------------------------ contenu d'un élément (F-098)
+  private media(m: MediaRef) {
+    const f = h('figure', `ac-m is-${m.kind}`);
+    if (m.kind === 'image') f.appendChild(h('img', '', { src: this.url(m.ref), alt: m.alt ?? '' })); else { f.appendChild(h(m.kind, '', { src: this.url(m.ref), controls: '', preload: 'metadata', ...(m.kind === 'video' ? { playsinline: '' } : {}) })); if (m.cues?.length) f.append(...captions(f.lastElementChild as HTMLMediaElement, m.cues, this.t('captions'))); if (m.alt?.trim()) { const d = h('details'); d.append(h('summary', '', {}, this.t('transcript')), rich(h('div'), m.alt)); f.appendChild(d); } }
+    return f;
+  }
+  private content(i: Item, media = true) { const c = h('div', 'ac-c'); if (media && i.media) c.appendChild(this.media(i.media)); if (i.text.trim()) c.appendChild(rich(h('div', 'ac-t'), i.text)); c.classList.toggle('has-m', !!(media && i.media) && !!i.text.trim() && i.media!.kind !== 'audio'); return c; }
+  private title(i: Item) { return i.title.trim() ? plain(i.title) : '…'; }
+  private stop(host: Element) { for (const m of Array.from(host.querySelectorAll('audio, video')) as HTMLMediaElement[]) m.pause(); }
+  private searchBox(apply: (q: string) => number) {
+    if (!this.model.searchFrom || this.items.length < this.model.searchFrom) return null; const w = h('div', 'ac-search', { role: 'search' }), i = h('input', 'qz-input', { type: 'search', id: this.id + 'q', autocomplete: 'off' }), s = h('p', 'ac-res', { role: 'status' });
+    i.addEventListener('input', () => { const q = i.value.trim(), n = apply(q); s.textContent = !q ? '' : n ? this.t('results', { n }) : this.t('none', { q }); }); i.addEventListener('keydown', e => e.stopPropagation()); w.append(h('label', '', { for: i.id }, this.t('search')), i, s); return w;
+  }
+
+  // ------------------------------------------------------------------ volets, lexique, niveaux
+  private toggles() {
+    const btns: HTMLButtonElement[] = [], regs: HTMLElement[] = [], lines: HTMLElement[] = [], heads = new Map<string, HTMLElement>(), m = this.model;
+    const line = (i: number, host: HTMLElement, node?: Node) => {
+      const it = this.items[i], b = h('button', 'ac-b', { type: 'button', 'aria-expanded': 'false', 'aria-controls': `${this.id}r${i}`, id: `${this.id}b${i}` }), r = h('div', 'ac-r', { id: `${this.id}r${i}`, role: 'region', 'aria-labelledby': b.id }), w = h('div', 'ac-i'), H = h(node?.depth ? 'h4' : 'h3');
+      if (!m.sort && !m.tree && this.file.numbering !== 'none') b.appendChild(h('span', 'ac-n', {}, numberOf(i, this.file.numbering))); b.appendChild(h('span', 'ac-l', {}, this.title(it))); if (node) b.appendChild(h('span', 'ac-sr', {}, ', ' + this.t('level', { l: node.depth + 1, k: node.pos, n: node.size }))); b.appendChild(h('span', 'ac-chev', { 'aria-hidden': 'true' }));
+      r.hidden = true; r.appendChild(this.content(it)); H.appendChild(b); w.append(H, r); host.appendChild(w); btns[i] = b; regs[i] = r; lines[i] = w;
+      b.addEventListener('click', () => { if (r.hidden) this.go(i); else { r.hidden = true; b.setAttribute('aria-expanded', 'false'); this.stop(r); } });
+    };
+    const box = h('div', 'ac-list');
+    if (m.tree) { const put = (l: Node[], host: HTMLElement) => { const u = h('ul', 'ac-tree'); for (const n of l) { const li = h('li'); line(n.index, li, n); if (n.children.length) put(n.children, li); u.appendChild(li); } host.appendChild(u); }; put(tree(this.items), box); }
+    else this.items.forEach((it, i) => { if (m.sort) { const k = initial(it.title); if (!heads.has(k)) { const g = h('p', 'ac-init', { tabindex: '-1' }, k === '#' ? this.t('other') : k); heads.set(k, g); box.appendChild(g); } } line(i, box); });
+    const s = this.searchBox(q => { let n = 0; this.items.forEach((it, i) => { const ok = !q || matches(it, q); lines[i].hidden = !ok; if (m.tree) lines[i].parentElement!.classList.toggle('is-off', !ok); if (ok) n++; }); for (const [k, g] of heads) g.hidden = !this.items.some((it, i) => initial(it.title) === k && !lines[i].hidden); return n; }); if (s) this.body.appendChild(s);
+    if (heads.size > 3) { const nav = h('nav', 'ac-az', { 'aria-label': this.t('initials') }); for (const [k, g] of heads) { const b = h('button', '', { type: 'button', ...(k === '#' ? { 'aria-label': this.t('other') } : {}) }, k); b.addEventListener('click', () => { if (g.hidden) return; g.focus(); g.scrollIntoView({ block: 'start' }); }); nav.appendChild(b); } this.body.appendChild(nav); }
+    this.body.appendChild(box); this.refresh = () => btns.forEach((b, i) => this.lock(b, i));
+    this.show = (i, focus) => { regs[i].hidden = false; btns[i].setAttribute('aria-expanded', 'true'); if (focus) btns[i].focus(); };
+  }
+
+  // ------------------------------------------------------------------ onglets
+  private tabs() {
+    const list = h('div', 'ac-tabs', { role: 'tablist', 'aria-label': this.file.title || this.t('list') }), panel = h('div', 'ac-p', { role: 'tabpanel', tabindex: '0', id: this.id + 'p' });
+    const b = this.items.map((it, i) => { const x = h('button', '', { type: 'button', role: 'tab', id: `${this.id}t${i}`, 'aria-controls': panel.id, 'aria-selected': 'false', tabindex: '-1' }, this.title(it)); x.addEventListener('click', () => this.go(i)); x.addEventListener('keydown', e => { const n = this.items.length, k = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); e.stopPropagation(); this.go((k + n) % n); }); list.appendChild(x); return x; });
+    this.body.append(list, panel); this.refresh = () => b.forEach((x, i) => this.lock(x, i));
+    this.show = (i, focus) => { b.forEach((x, k) => { x.setAttribute('aria-selected', String(k === i)); x.tabIndex = k === i ? 0 : -1; }); panel.setAttribute('aria-labelledby', b[i].id); panel.replaceChildren(this.content(this.items[i])); if (focus) b[i].focus(); b[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+  }
+
+  // ------------------------------------------------------------------ cartes à retourner
+  private cards() {
+    const g = h('ul', 'ac-cards'), turn: ((on: boolean, focus: boolean) => void)[] = [], fronts: HTMLElement[] = [];
+    this.items.forEach((it, i) => {
+      const li = h('li', 'ac-card'), f = h('button', 'ac-front', { type: 'button', 'aria-expanded': 'false', 'aria-controls': `${this.id}k${i}` }), back = h('div', 'ac-back', { id: `${this.id}k${i}`, role: 'group', 'aria-label': this.title(it) }), again = h('button', 'qz-btn', { type: 'button' }, this.t('back'));
+      if (it.media?.kind === 'image') f.appendChild(h('img', '', { src: this.url(it.media.ref), alt: it.media.alt ?? '' })); f.appendChild(h('span', 'ac-l', {}, this.title(it))); back.hidden = true; back.append(h('p', 'ac-mini', {}, this.title(it)), this.content(it, it.media?.kind !== 'image'), again);
+      turn[i] = (on, focus) => { f.hidden = on; back.hidden = !on; f.setAttribute('aria-expanded', String(on)); li.classList.toggle('is-on', on); if (!on) this.stop(back); if (focus) (on ? again : f).focus(); }; f.addEventListener('click', () => this.go(i)); again.addEventListener('click', () => turn[i](false, true)); fronts[i] = f; li.append(f, back); g.appendChild(li);
+    });
+    this.body.appendChild(g); this.refresh = () => fronts.forEach((b, i) => this.lock(b, i)); this.show = (i, focus) => turn[i](true, focus);
+  }
+
+  // ------------------------------------------------------------------ parcours guidé : étapes, cycle, image commentée, frise
+  private guided() {
+    const shape = this.model.shape!, n = this.items.length, word = ({ line: 'step', ring: 'step', image: 'mark', axis: 'event' } as const)[shape], map = h('div', 'ac-map'), panel = h('div', 'ac-p', { role: 'group' }), btns: HTMLButtonElement[] = [];
+    const list = h(shape === 'image' ? 'ul' : 'ol', 'ac-dots', { 'aria-label': this.t('list') });
+    this.items.forEach((it, i) => {
+      const li = h('li'), num = numberOf(i, shape === 'image' && this.file.numbering === 'none' ? 'num' : this.file.numbering), b = h('button', 'ac-d', { type: 'button' }), name = h('span', 'ac-sr', {}, this.t(word, { k: i + 1, n }) + (it.group?.trim() && shape === 'axis' ? `, ${it.group.trim()}` : '') + ' : '), dot = h('span', shape === 'axis' ? 'ac-when' : 'ac-n', shape === 'axis' && it.when?.trim() ? {} : { 'aria-hidden': 'true' }, shape === 'axis' ? it.when?.trim() || num || '•' : num || '•');
+      if (shape === 'axis' && it.group?.trim() && it.group.trim() !== this.items[i - 1]?.group?.trim()) li.appendChild(h('p', 'ac-per', { 'aria-hidden': 'true' }, it.group.trim()));
+      b.append(name, dot, h('span', shape === 'image' ? 'ac-sr' : 'ac-l', {}, this.title(it)));
+      if (shape === 'ring') { const a = (2 * Math.PI * i) / n - Math.PI / 2; li.style.setProperty('--x', `${50 + 40 * Math.cos(a)}%`); li.style.setProperty('--y', `${50 + 40 * Math.sin(a)}%`); }
+      if (shape === 'image') { li.style.left = `${100 * (it.x ?? 0.5)}%`; li.style.top = `${100 * (it.y ?? 0.5)}%`; }
+      b.addEventListener('click', () => this.go(i)); li.appendChild(b); list.appendChild(li); btns.push(b);
+    });
+    if (shape === 'image') { const f = h('div', 'ac-img'); if (this.file.image) f.appendChild(h('img', '', { src: this.url(this.file.image.ref), alt: this.file.image.alt ?? '' })); f.appendChild(list); map.appendChild(f); } else map.appendChild(list);
+    this.body.append(map, panel); this.refresh = () => { btns.forEach((b, i) => this.lock(b, i)); const nx = panel.querySelector<HTMLElement>('.ac-next'); if (nx) nx.hidden = shape !== 'ring' && this.cur >= n - 1; };
+    this.show = (i, focus) => {
+      const it = this.items[i], H = h('h3', '', { tabindex: '-1' }), foot = h('div', 'ac-foot'), pos = h('p', 'ac-pos', {}, this.t(word, { k: i + 1, n })); btns.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      H.append(h('span', 'ac-sr', {}, this.t(word, { k: i + 1, n }) + (it.group?.trim() && shape === 'axis' ? `, ${it.group.trim()}` : '') + ' : '), this.title(it)); const p = h('button', 'qz-btn', { type: 'button' }, this.t('prev')), x = h('button', 'qz-btn is-main ac-next', { type: 'button' }, this.t('next')), wrap = shape === 'ring' && n > 1;
+      p.disabled = i === 0 && !(wrap && this.done); x.hidden = !wrap && i === n - 1; p.addEventListener('click', () => this.go((i - 1 + n) % n)); x.addEventListener('click', () => this.go((i + 1) % n)); foot.append(p, pos, x);
+      panel.replaceChildren(...(shape === 'axis' && (it.when?.trim() || it.group?.trim()) ? [h('p', 'ac-mini', {}, [it.group?.trim(), it.when?.trim()].filter(Boolean).join(' · '))] : []), H, this.content(it), ...(n > 1 ? [foot] : [])); panel.setAttribute('aria-label', this.title(it));
+      if (focus) H.focus({ preventScroll: true }); if (shape === 'axis' || shape === 'line') { const d = btns[i].parentElement!; map.scrollTo({ left: d.offsetLeft - map.clientWidth / 2 + d.offsetWidth / 2 }); }
+    };
+  }
+
+  // ------------------------------------------------------------------ galerie
+  private gallery() {
+    const g = h('ul', 'ac-grid'), list = h('div', 'ac-glist'), one = h('div', 'ac-p'), cells: HTMLElement[] = [], btns: HTMLButtonElement[] = []; one.hidden = true;
+    this.items.forEach((it, i) => {
+      const li = h('li'), b = h('button', 'ac-cell', { type: 'button' }), th = h('span', 'ac-th'); if (it.media?.kind === 'image') th.appendChild(h('img', '', { src: this.url(it.media.ref), alt: it.media.alt ?? '', loading: 'lazy' })); else if (it.media?.kind === 'video') { const v = h('video', '', { src: this.url(it.media.ref) + '#t=0.1', preload: 'metadata', muted: '', playsinline: '', tabindex: '-1', 'aria-hidden': 'true' }); v.muted = true; th.appendChild(v); } if (it.media && it.media.kind !== 'image') th.classList.add('is-play');
+      b.append(th, h('span', 'ac-l', {}, this.title(it))); b.addEventListener('click', () => this.go(i)); li.appendChild(b); g.appendChild(li); cells.push(li); btns.push(b);
+    });
+    const s = this.searchBox(q => { let n = 0; this.items.forEach((it, i) => { const ok = !q || matches(it, q); cells[i].hidden = !ok; if (ok) n++; }); return n; }); if (s) list.appendChild(s); list.appendChild(g); this.body.append(list, one); this.refresh = () => btns.forEach((b, i) => this.lock(b, i));
+    const near = (i: number, d: 1 | -1) => { for (let k = i + d; k >= 0 && k < cells.length; k += d) if (!cells[k].hidden) return k; return -1; };
+    this.show = (i, focus) => {
+      const it = this.items[i], H = h('h3', '', { tabindex: '-1' }, this.title(it)), foot = h('div', 'ac-foot'), a = near(i, -1), z = near(i, 1), back = h('button', 'qz-btn', { type: 'button' }, '← ' + this.t('gallery')), p = h('button', 'qz-btn', { type: 'button' }, this.t('prev')), x = h('button', 'qz-btn is-main', { type: 'button' }, this.t('next')); p.disabled = a < 0; x.disabled = z < 0; p.addEventListener('click', () => this.go(a)); x.addEventListener('click', () => this.go(z));
+      back.addEventListener('click', () => { this.stop(one); one.hidden = true; list.hidden = false; btns[i].focus(); }); foot.append(p, h('p', 'ac-pos', {}, this.t('item', { k: i + 1, n: this.items.length })), x); this.stop(one); one.replaceChildren(back, H, this.content(it), foot); list.hidden = true; one.hidden = false; if (focus) H.focus();
+    };
+  }
+}

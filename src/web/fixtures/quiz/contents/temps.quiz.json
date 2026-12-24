@@ -1,0 +1,65 @@
+{
+ "format": "eapsilon.quiz",
+ "version": 1,
+ "id": "temps",
+ "title": "Chronomètre",
+ "lang": "fr",
+ "kind": "graded",
+ "intro": {
+  "show": false,
+  "title": "",
+  "text": ""
+ },
+ "settings": {
+  "submit": "each",
+  "passing": {
+   "kind": "percent",
+   "value": 80
+  },
+  "attempts": 1,
+  "attemptReduction": 0,
+  "penalty": 0,
+  "noAnswerPenalty": 0,
+  "points": 10,
+  "shuffleQuestions": false,
+  "shuffleAnswers": true,
+  "allowNegative": false,
+  "reveal": true,
+  "showList": true,
+  "showPoints": true,
+  "allowSkip": true,
+  "retakes": -1,
+  "showCorrect": true,
+  "allowPrint": true,
+  "end": {
+   "kind": "url",
+   "url": "https://exemple.test/fin",
+   "newWindow": true
+  },
+  "pass": {
+   "show": "full"
+  },
+  "fail": {
+   "show": "full"
+  }
+ },
+ "groups": [
+  {
+   "id": "g1",
+   "title": "Groupe",
+   "mode": "all",
+   "questions": [
+    {
+     "id": "t1",
+     "type": "short",
+     "prompt": "Vite ?",
+     "points": 10,
+     "accept": [
+      "oui"
+     ],
+     "timeLimit": 2
+    }
+   ]
+  }
+ ]
+}

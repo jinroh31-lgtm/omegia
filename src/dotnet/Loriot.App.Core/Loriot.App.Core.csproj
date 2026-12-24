@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Logique portable de l'application (testée sous Linux) : canal côté serveur, état du ruban, préférences,
+       annuler/rétablir, réglages des diapositives, suivi de l'hôte, catalogue d'éditeurs, chaînes FR/EN. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Loriot.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- transcription locale (F-169) : whisper.cpp, MIT -->
+    <!-- création d'images locale (F-163) : stable-diffusion.cpp, MIT ; carte graphique seulement -->
+    <PackageReference Include="StableDiffusion.NET" Version="7.0.0" />
+    <PackageReference Include="StableDiffusion.NET.Backend.Vulkan" Version="7.0.0" />
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+    <!-- même moteur sur la carte graphique (Vulkan) quand il y en a une ; sinon le processeur -->
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Loriot.Ipc\Loriot.Ipc.csproj" />
+    <ProjectReference Include="..\Loriot.Project\Loriot.Project.csproj" />
+    <ProjectReference Include="..\Loriot.Publish\Loriot.Publish.csproj" />
+    <ProjectReference Include="..\Loriot.HostBridge.Core\Loriot.HostBridge.Core.csproj" />
+    <ProjectReference Include="..\Loriot.Convert\Loriot.Convert.csproj" />
+    <EmbeddedResource Include="Strings\*.json" LogicalName="strings.%(Filename).json" />
+    <Compile Include="..\Loriot.AddIn\RibbonModel.cs" Link="Ribbon\RibbonModel.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- IF-3, couche Windows : liaison tardive IDispatch, filtre de messages COM, table des objets actifs, garde Win32, thème Office. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Loriot.HostBridge</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\Loriot.HostBridge.Core\Loriot.HostBridge.Core.csproj" />
+    <ProjectReference Include="..\Loriot.Ipc\Loriot.Ipc.csproj" /></ItemGroup>
+</Project>

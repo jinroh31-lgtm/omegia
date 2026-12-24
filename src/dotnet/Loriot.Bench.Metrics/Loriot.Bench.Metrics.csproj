@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Mesures du banc (SSIM, ΔE2000, repères, opacité, instants) — portable, Dev A. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Loriot.Bench.Metrics</RootNamespace>
+  </PropertyGroup>
+</Project>

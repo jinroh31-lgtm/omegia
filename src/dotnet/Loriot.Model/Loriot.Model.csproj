@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- IF-1 : types du modèle interne, sérialisation déterministe (Dev A). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Loriot.Model</RootNamespace>
+  </PropertyGroup>
+</Project>

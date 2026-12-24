@@ -1,0 +1,204 @@
+{
+ "format": "eapsilon.dialogue",
+ "version": 1,
+ "id": "client",
+ "title": "Un client mécontent",
+ "lang": "fr",
+ "showTitle": true,
+ "intro": "Vous tenez une boutique. Un client revient avec un article cassé.",
+ "start": "a",
+ "mood": true,
+ "restart": true,
+ "history": true,
+ "cast": [
+  {
+   "id": "c",
+   "name": "Paul",
+   "look": {
+    "skin": "#F3D0B2",
+    "hair": "short",
+    "hairColor": "#B9B4AC",
+    "top": "#7B5A4A",
+    "collar": "jacket",
+    "glasses": true
+   }
+  }
+ ],
+ "score": {
+  "on": true,
+  "mode": "sum",
+  "unit": "percent",
+  "pass": 70,
+  "show": true
+ },
+ "bands": [
+  {
+   "from": 0,
+   "text": "Relisez l’échange."
+  },
+  {
+   "from": 50,
+   "text": "Bon début."
+  },
+  {
+   "from": 90,
+   "text": "Bravo, client conservé."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "a",
+   "title": "Arrivée",
+   "who": "c",
+   "expr": "negative",
+   "backdrop": {
+    "kind": "drawn",
+    "id": "shop"
+   },
+   "line": "Cette lampe est tombée en panne au bout de **deux jours** !",
+   "replies": [
+    {
+     "id": "ar0",
+     "text": "Je comprends votre déception. Que s’est-il passé ?",
+     "to": "b",
+     "points": 2,
+     "feedback": "Vous reconnaissez son problème."
+    },
+    {
+     "id": "ar1",
+     "text": "Vous avez le ticket ?",
+     "to": "c",
+     "points": 0
+    },
+    {
+     "id": "ar2",
+     "text": "Vous l’avez sûrement mal branchée.",
+     "to": "d",
+     "points": -2
+    }
+   ],
+   "x": 0,
+   "y": 0,
+   "aside": "Il pose la boîte sur le comptoir."
+  },
+  {
+   "id": "b",
+   "title": "Écoute",
+   "who": "c",
+   "expr": "question",
+   "backdrop": {
+    "kind": "drawn",
+    "id": "shop"
+   },
+   "line": "Elle s’est éteinte d’un coup hier soir.",
+   "replies": [
+    {
+     "id": "br0",
+     "text": "Je vous propose un échange tout de suite.",
+     "to": "ok",
+     "points": 2
+    },
+    {
+     "id": "br1",
+     "text": "Revenez avec le ticket.",
+     "to": "c",
+     "points": -1
+    }
+   ],
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "c",
+   "title": "Ticket",
+   "who": "c",
+   "expr": "worried",
+   "backdrop": {
+    "kind": "drawn",
+    "id": "shop"
+   },
+   "line": "Je ne l’ai plus… Et maintenant ?",
+   "replies": [
+    {
+     "id": "cr0",
+     "text": "Je retrouve votre achat avec votre carte.",
+     "to": "ok",
+     "points": 1
+    },
+    {
+     "id": "cr1",
+     "text": "Sans ticket, je ne peux rien faire.",
+     "to": "ko",
+     "points": -1
+    },
+    {
+     "id": "cr2",
+     "text": "Reprenons depuis le début.",
+     "to": "a",
+     "points": 0
+    }
+   ],
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "d",
+   "title": "Tension",
+   "who": "c",
+   "expr": "surprised",
+   "backdrop": {
+    "kind": "drawn",
+    "id": "shop"
+   },
+   "line": "Pardon ? Vous insinuez que c’est ma faute ?",
+   "replies": [
+    {
+     "id": "dr0",
+     "text": "Excusez-moi, reprenons calmement.",
+     "to": "c",
+     "points": 1
+    },
+    {
+     "id": "dr1",
+     "text": "C’est ce que je dis.",
+     "to": "ko",
+     "points": -2
+    }
+   ],
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "ok",
+   "title": "Client satisfait",
+   "who": "c",
+   "expr": "positive",
+   "backdrop": {
+    "kind": "drawn",
+    "id": "shop"
+   },
+   "line": "Merci, c’est très aimable.",
+   "replies": [],
+   "end": true,
+   "outcome": "auto",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "ko",
+   "title": "Client perdu",
+   "who": "c",
+   "expr": "negative",
+   "backdrop": {
+    "kind": "drawn",
+    "id": "shop"
+   },
+   "line": "Je ne reviendrai pas.",
+   "replies": [],
+   "end": true,
+   "outcome": "auto",
+   "x": 0,
+   "y": 0
+  }
+ ]
+}

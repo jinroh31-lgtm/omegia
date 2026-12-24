@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Complément COM partagé d'Eapsilon : net48 AnyCPU, zéro dépendance, contrats IF-2 inclus en source. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>Loriot.AddIn</AssemblyName>
+    <RootNamespace>Loriot.AddIn</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ComVisible>false</ComVisible>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Compile Include="..\Loriot.Ipc\*.cs" Link="Ipc\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- Images pré-rendues du ruban (design/out/ribbon, propriété de la Designer) : 4 thèmes × 2 tailles × 6 échelles. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\design\out\ribbon\**\*.png" LogicalName="img.%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="NormaliserNomsImages" BeforeTargets="PrepareResourceNames">
+    <ItemGroup>
+      <EmbeddedResource Update="@(EmbeddedResource)" Condition="'%(Extension)' == '.png'">
+        <LogicalName>$([System.String]::Copy('%(LogicalName)').Replace('\','.').Replace('/','.'))</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+</Project>

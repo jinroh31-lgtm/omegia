@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schema.invalid/loriot/course/1",
+  "title": "Eapsilon — CoursePayload",
+  "$ref": "#/definitions/CoursePayload",
+  "definitions": {
+    "CoursePayload": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "loriot.course"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "product": {
+          "type": "string"
+        },
+        "slideSize": {
+          "type": "object",
+          "properties": {
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "cx",
+            "cy"
+          ],
+          "additionalProperties": false
+        },
+        "slides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "$ref": "#/definitions/SlideKey"
+              },
+              "title": {
+                "type": "string"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "file": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "title",
+              "hidden",
+              "file"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "title",
+        "lang",
+        "product",
+        "slideSize",
+        "slides",
+        "capabilities"
+      ],
+      "additionalProperties": false,
+      "description": "data/course.js : LRT.put(\"course\", \"<json CoursePayload>\")"
+    },
+    "SlideKey": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,826 @@
+[
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "fond",
+  "rapport": 14.72,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "surface",
+  "rapport": 15.72,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "surface-2",
+  "rapport": 13.7,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte-2",
+  "fond": "fond",
+  "rapport": 6.24,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte-2",
+  "fond": "surface",
+  "rapport": 6.66,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte-2",
+  "fond": "surface-2",
+  "rapport": 5.8,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte-2",
+  "fond": "enfonce",
+  "rapport": 5.52,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "enfonce",
+  "rapport": 13.03,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "sur-marque",
+  "fond": "marque",
+  "rapport": 6.87,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "sur-marque",
+  "fond": "marque-survol",
+  "rapport": 8.5,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "sur-marque",
+  "fond": "marque-actif",
+  "rapport": 10.51,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "marque-texte",
+  "fond": "surface",
+  "rapport": 7.94,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "marque-texte",
+  "fond": "fond",
+  "rapport": 7.43,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "marque-doux",
+  "rapport": 13.28,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "marque-texte",
+  "fond": "marque-doux",
+  "rapport": 6.7,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "bordure-forte",
+  "fond": "surface",
+  "rapport": 3.85,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "bordure-forte",
+  "fond": "fond",
+  "rapport": 3.61,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "progression-vide",
+  "fond": "surface",
+  "rapport": 3.59,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "or",
+  "fond": "surface",
+  "rapport": 3.68,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "or",
+  "fond": "fond",
+  "rapport": 3.45,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "or",
+  "fond": "enfonce",
+  "rapport": 3.05,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "sur-or-doux",
+  "fond": "or-doux",
+  "rapport": 12.76,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "succes",
+  "fond": "surface",
+  "rapport": 6.16,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "avertissement",
+  "fond": "surface",
+  "rapport": 5.48,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "erreur",
+  "fond": "surface",
+  "rapport": 6.52,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "info",
+  "fond": "surface",
+  "rapport": 6.42,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "succes",
+  "fond": "succes-doux",
+  "rapport": 5.29,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "avertissement",
+  "fond": "avertissement-doux",
+  "rapport": 4.71,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "erreur",
+  "fond": "erreur-doux",
+  "rapport": 5.6,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "info",
+  "fond": "info-doux",
+  "rapport": 5.64,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "sur-enregistrer",
+  "fond": "enregistrer",
+  "rapport": 6.41,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "nature-video-doux",
+  "rapport": 13.38,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "nature-audio-doux",
+  "rapport": 13.5,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "nature-texte-doux",
+  "rapport": 13.61,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "nature-fond-doux",
+  "rapport": 13.4,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "texte",
+  "fond": "nature-neutre-doux",
+  "rapport": 13.82,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "nature-video",
+  "fond": "surface",
+  "rapport": 5.35,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "nature-audio",
+  "fond": "surface",
+  "rapport": 5.68,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "nature-texte",
+  "fond": "surface",
+  "rapport": 6.37,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "nature-fond",
+  "fond": "surface",
+  "rapport": 5.81,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "nature-neutre",
+  "fond": "surface",
+  "rapport": 4.74,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "fond",
+  "rapport": 14.72,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "surface",
+  "rapport": 15.72,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "surface-2",
+  "rapport": 13.7,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "enfonce",
+  "rapport": 13.03,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "marque",
+  "rapport": 3.74,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "clair",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "marque-doux",
+  "rapport": 13.28,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "fond",
+  "rapport": 14.97,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "surface",
+  "rapport": 13.59,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "surface-2",
+  "rapport": 12.04,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte-2",
+  "fond": "fond",
+  "rapport": 8.29,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte-2",
+  "fond": "surface",
+  "rapport": 7.52,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte-2",
+  "fond": "surface-2",
+  "rapport": 6.67,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte-2",
+  "fond": "enfonce",
+  "rapport": 8.7,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "enfonce",
+  "rapport": 15.72,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "sur-marque",
+  "fond": "marque",
+  "rapport": 8.43,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "sur-marque",
+  "fond": "marque-survol",
+  "rapport": 10.01,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "sur-marque",
+  "fond": "marque-actif",
+  "rapport": 11.82,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "marque-texte",
+  "fond": "surface",
+  "rapport": 8.6,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "marque-texte",
+  "fond": "fond",
+  "rapport": 9.48,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "marque-doux",
+  "rapport": 10.54,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "marque-texte",
+  "fond": "marque-doux",
+  "rapport": 6.67,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "bordure-forte",
+  "fond": "surface",
+  "rapport": 3.91,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "bordure-forte",
+  "fond": "fond",
+  "rapport": 4.3,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "progression-vide",
+  "fond": "surface",
+  "rapport": 3.44,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "or",
+  "fond": "surface",
+  "rapport": 9.75,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "or",
+  "fond": "fond",
+  "rapport": 10.74,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "or",
+  "fond": "enfonce",
+  "rapport": 11.28,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "sur-or-doux",
+  "fond": "or-doux",
+  "rapport": 9.44,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "succes",
+  "fond": "surface",
+  "rapport": 8.14,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "avertissement",
+  "fond": "surface",
+  "rapport": 8.04,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "erreur",
+  "fond": "surface",
+  "rapport": 6.81,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "info",
+  "fond": "surface",
+  "rapport": 7.84,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "succes",
+  "fond": "succes-doux",
+  "rapport": 6.82,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "avertissement",
+  "fond": "avertissement-doux",
+  "rapport": 6.64,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "erreur",
+  "fond": "erreur-doux",
+  "rapport": 5.71,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "info",
+  "fond": "info-doux",
+  "rapport": 6.62,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "sur-enregistrer",
+  "fond": "enregistrer",
+  "rapport": 6.41,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "nature-video-doux",
+  "rapport": 11.09,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "nature-audio-doux",
+  "rapport": 11.38,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "nature-texte-doux",
+  "rapport": 11.36,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "nature-fond-doux",
+  "rapport": 11.09,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "texte",
+  "fond": "nature-neutre-doux",
+  "rapport": 11.48,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "nature-video",
+  "fond": "surface",
+  "rapport": 7.31,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "nature-audio",
+  "fond": "surface",
+  "rapport": 7.49,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "nature-texte",
+  "fond": "surface",
+  "rapport": 7.38,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "nature-fond",
+  "fond": "surface",
+  "rapport": 7.85,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "nature-neutre",
+  "fond": "surface",
+  "rapport": 5.37,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "fond",
+  "rapport": 10.74,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "surface",
+  "rapport": 9.75,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "surface-2",
+  "rapport": 8.64,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "enfonce",
+  "rapport": 11.28,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "marque",
+  "rapport": 8.74,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "sombre",
+  "avant": "anneau de focus (meilleur des deux)",
+  "fond": "marque-doux",
+  "rapport": 7.56,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "fixe",
+  "avant": "sur-surlignage-contenu",
+  "fond": "surlignage-contenu",
+  "rapport": 12.76,
+  "seuil": 4.5,
+  "verdict": "OK"
+ },
+ {
+  "theme": "ruban-clair",
+  "avant": "pastille exact",
+  "fond": "fond du ruban",
+  "rapport": 5.72,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "ruban-clair",
+  "avant": "pastille approche",
+  "fond": "fond du ruban",
+  "rapport": 5.09,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "ruban-clair",
+  "avant": "pastille remplace",
+  "fond": "fond du ruban",
+  "rapport": 5.96,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "ruban-clair",
+  "avant": "pastille nonpris",
+  "fond": "fond du ruban",
+  "rapport": 6.06,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "ruban-sombre",
+  "avant": "pastille exact",
+  "fond": "fond du ruban",
+  "rapport": 6.85,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "ruban-sombre",
+  "avant": "pastille approche",
+  "fond": "fond du ruban",
+  "rapport": 6.76,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "ruban-sombre",
+  "avant": "pastille remplace",
+  "fond": "fond du ruban",
+  "rapport": 6.59,
+  "seuil": 3,
+  "verdict": "OK"
+ },
+ {
+  "theme": "ruban-sombre",
+  "avant": "pastille nonpris",
+  "fond": "fond du ruban",
+  "rapport": 5.73,
+  "seuil": 3,
+  "verdict": "OK"
+ }
+]

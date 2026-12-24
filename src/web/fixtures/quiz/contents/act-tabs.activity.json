@@ -1,0 +1,47 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-tabs",
+ "title": "Trois façons de négocier",
+ "lang": "fr",
+ "model": "tabs",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "Il défend son prix et sa marge.",
+   "title": "Vendeur"
+  },
+  {
+   "id": "e1",
+   "text": "Il cherche une preuve de la valeur.",
+   "title": "Acheteur",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Formes"
+   }
+  },
+  {
+   "id": "e2",
+   "text": "Il reformule les deux positions.",
+   "title": "Médiateur"
+  }
+ ],
+ "def": {
+  "id": "tabs",
+  "view": "tabs",
+  "icon": "tabs",
+  "label": {
+   "fr": "Onglets",
+   "en": "Tabs"
+  },
+  "help": {
+   "fr": "comparer des points de vue",
+   "en": "compare viewpoints"
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-image",
+ "title": "Lire un tableau de bord",
+ "lang": "fr",
+ "model": "image",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "La vitesse, en **km/h**.",
+   "title": "Compteur",
+   "x": 0.2,
+   "y": 0.3
+  },
+  {
+   "id": "e1",
+   "text": "Allumé en rouge : arrêtez-vous.",
+   "title": "Témoin",
+   "x": 0.55,
+   "y": 0.25
+  },
+  {
+   "id": "e2",
+   "text": "Une réserve de 50 km environ.",
+   "title": "Jauge",
+   "x": 0.8,
+   "y": 0.7
+  }
+ ],
+ "image": {
+  "kind": "image",
+  "ref": "media/formes.png",
+  "alt": "Tableau de bord simplifié : trois formes colorées"
+ },
+ "def": {
+  "id": "image",
+  "view": "guided",
+  "shape": "image",
+  "icon": "image",
+  "needs": [
+   "image",
+   "position"
+  ],
+  "label": {
+   "fr": "Image commentée",
+   "en": "Annotated image"
+  },
+  "help": {
+   "fr": "repères sur image",
+   "en": "markers on a picture"
+  },
+  "drive": true
+ }
+}

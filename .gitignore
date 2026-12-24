@@ -1,0 +1,10 @@
+node_modules/
+bin/
+obj/
+out/deploy/
+out/bench-win-x64/
+TestResults/
+*.user
+.vs/
+/dist/
+/src/web/dist/

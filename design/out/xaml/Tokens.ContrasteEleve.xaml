@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <!-- GÉNÉRÉ par build-tokens.ts — ne pas modifier -->
+  <SolidColorBrush x:Key="C.Fond" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.Surface" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.Surface2" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.Enfonce" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.Texte" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.Texte2" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.Bordure" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.BordureForte" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.Marque" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+  <SolidColorBrush x:Key="C.MarqueSurvol" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+  <SolidColorBrush x:Key="C.MarqueActif" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+  <SolidColorBrush x:Key="C.SurMarque" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.MarqueDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.MarqueTexte" Color="{DynamicResource {x:Static SystemColors.HotTrackColorKey}}"/>
+  <SolidColorBrush x:Key="C.Or" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+  <SolidColorBrush x:Key="C.OrDoux" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+  <SolidColorBrush x:Key="C.SurOrDoux" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.Succes" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.SuccesDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.Avertissement" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.AvertissementDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.Erreur" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.ErreurDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.Info" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.InfoDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.FocusInt" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.FocusExt" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+  <SolidColorBrush x:Key="C.Enregistrer" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+  <SolidColorBrush x:Key="C.SurEnregistrer" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureVideo" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureVideoDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureAudio" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureAudioDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureTexte" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureTexteDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureFond" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureFondDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureNeutre" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.NatureNeutreDoux" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+  <SolidColorBrush x:Key="C.ProgressionVide" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}"/>
+  <SolidColorBrush x:Key="C.SurlignageContenu" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+  <SolidColorBrush x:Key="C.SurSurlignageContenu" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}"/>
+  <CornerRadius x:Key="C.R1">4</CornerRadius>
+  <CornerRadius x:Key="C.R2">8</CornerRadius>
+  <CornerRadius x:Key="C.RPilule">999</CornerRadius>
+  <Thickness x:Key="C.E1">4</Thickness>
+  <Thickness x:Key="C.E2">8</Thickness>
+  <Thickness x:Key="C.E3">12</Thickness>
+  <Thickness x:Key="C.E4">16</Thickness>
+  <Thickness x:Key="C.E5">24</Thickness>
+  <Thickness x:Key="C.E6">32</Thickness>
+  <Thickness x:Key="C.E7">48</Thickness>
+  <sys:Double x:Key="C.T1">12</sys:Double>
+  <sys:Double x:Key="C.T2">14</sys:Double>
+  <sys:Double x:Key="C.T3">16</sys:Double>
+  <sys:Double x:Key="C.T4">19</sys:Double>
+  <sys:Double x:Key="C.T5">23</sys:Double>
+  <sys:Double x:Key="C.T6">28</sys:Double>
+  <sys:Double x:Key="C.Tl1">14</sys:Double>
+  <sys:Double x:Key="C.Tl2">17</sys:Double>
+  <sys:Double x:Key="C.Tl3">21</sys:Double>
+  <sys:Double x:Key="C.Tl4">26</sys:Double>
+  <sys:Double x:Key="C.Tl5">33</sys:Double>
+  <FontFamily x:Key="C.FTitre">pack://application:,,,/Fonts/#Bricolage Grotesque</FontFamily>
+  <FontFamily x:Key="C.FTexte">pack://application:,,,/Fonts/#Atkinson Hyperlegible Next</FontFamily>
+  <FontFamily x:Key="C.FChiffres">pack://application:,,,/Fonts/#Atkinson Hyperlegible Mono</FontFamily>
+  <sys:Double x:Key="C.Interligne">1.45</sys:Double>
+  <sys:Double x:Key="C.InterligneSerre">1.2</sys:Double>
+  <FontWeight x:Key="C.GNormale">Normal</FontWeight>
+  <FontWeight x:Key="C.GDemiGrasse">SemiBold</FontWeight>
+  <FontWeight x:Key="C.GGrasse">Bold</FontWeight>
+</ResourceDictionary>

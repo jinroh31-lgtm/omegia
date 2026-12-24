@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Rapprochement I-01, préréglages, rapport de fidélité (IF-6), repli (partie hors hôte) — Dev A. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Loriot.Convert</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Loriot.Model\Loriot.Model.csproj" />
+    <ProjectReference Include="..\Loriot.Ooxml\Loriot.Ooxml.csproj" />
+    <EmbeddedResource Include="..\..\tables\mesures.csv" LogicalName="mesures.csv" />
+    <None Include="..\..\tables\provisional\presets.csv" Link="tables\provisional\presets.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

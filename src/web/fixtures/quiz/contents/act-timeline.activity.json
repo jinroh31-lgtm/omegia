@@ -1,0 +1,80 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-timeline",
+ "title": "La conquête de l’espace",
+ "lang": "fr",
+ "model": "timeline",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "Premier satellite artificiel.",
+   "title": "Spoutnik 1",
+   "when": "1957",
+   "group": "Les débuts"
+  },
+  {
+   "id": "e1",
+   "text": "Premier humain en orbite.",
+   "title": "Gagarine",
+   "when": "1961",
+   "group": "Les débuts"
+  },
+  {
+   "id": "e2",
+   "text": "Premiers pas sur la Lune.",
+   "title": "Apollo 11",
+   "when": "1969",
+   "group": "La Lune",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Formes"
+   }
+  },
+  {
+   "id": "e3",
+   "text": "Dernier vol habité lunaire.",
+   "title": "Apollo 17",
+   "when": "1972",
+   "group": "La Lune"
+  },
+  {
+   "id": "e4",
+   "text": "Station modulaire.",
+   "title": "Mir",
+   "when": "1986",
+   "group": "Vivre là-haut"
+  },
+  {
+   "id": "e5",
+   "text": "Occupée en continu depuis 2000.",
+   "title": "ISS",
+   "when": "1998",
+   "group": "Vivre là-haut"
+  }
+ ],
+ "def": {
+  "id": "timeline",
+  "view": "guided",
+  "shape": "axis",
+  "icon": "axis",
+  "needs": [
+   "when",
+   "group"
+  ],
+  "label": {
+   "fr": "Frise chronologique",
+   "en": "Timeline"
+  },
+  "help": {
+   "fr": "périodes, événements",
+   "en": "periods, events"
+  },
+  "drive": true
+ }
+}

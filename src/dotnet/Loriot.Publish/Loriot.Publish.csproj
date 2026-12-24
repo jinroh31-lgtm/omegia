@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Publication du module. Dossiers Module/, Scorm/, Checks/ : Dev B. Dossiers Scene/, Assets/, Fonts/ : Dev A (§7.1). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Loriot.Publish</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Loriot.Project\Loriot.Project.csproj" />
+    <!-- Schémas XSD exigés à la racine de chaque paquet SCORM (et utilisés par le validateur). -->
+    <EmbeddedResource Include="Scorm\schemas\**\*.xsd;Scorm\schemas\**\*.dtd" LogicalName="schemas/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="NormaliserSchemas" BeforeTargets="PrepareResourceNames">
+    <ItemGroup>
+      <EmbeddedResource Update="@(EmbeddedResource)" Condition="'%(Extension)' == '.xsd' Or '%(Extension)' == '.dtd'">
+        <LogicalName>$([System.String]::Copy('%(LogicalName)').Replace('\','/'))</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+</Project>

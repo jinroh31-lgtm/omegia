@@ -1,0 +1,59 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-cycle",
+ "title": "Le cycle de l’eau",
+ "lang": "fr",
+ "model": "cycle",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "Le soleil chauffe les océans.",
+   "title": "Évaporation"
+  },
+  {
+   "id": "e1",
+   "text": "La vapeur forme des nuages.",
+   "title": "Condensation"
+  },
+  {
+   "id": "e2",
+   "text": "Pluie, neige ou grêle.",
+   "title": "Précipitations",
+   "media": {
+    "kind": "image",
+    "ref": "media/formes.png",
+    "alt": "Formes"
+   }
+  },
+  {
+   "id": "e3",
+   "text": "L’eau rejoint les rivières.",
+   "title": "Ruissellement"
+  },
+  {
+   "id": "e4",
+   "text": "Une partie recharge les nappes.",
+   "title": "Infiltration"
+  }
+ ],
+ "def": {
+  "id": "cycle",
+  "view": "guided",
+  "shape": "ring",
+  "icon": "cycle",
+  "label": {
+   "fr": "Cycle",
+   "en": "Cycle"
+  },
+  "help": {
+   "fr": "étapes qui bouclent",
+   "en": "steps that loop"
+  },
+  "drive": true
+ }
+}

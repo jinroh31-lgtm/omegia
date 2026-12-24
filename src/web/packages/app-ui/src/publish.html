@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<title>Publier — Eapsilon</title>
+<link rel="stylesheet" href="%CSS%">
+<script id="labels" type="application/json">{"error":"Erreur bloquante","warning":"Avertissement","info":"Information","none":"Aucun problème détecté : la présentation est prête à être publiée.","ready":"Publication possible. Les points ci-dessous méritent un coup d'œil.","blocked":"Publication impossible tant que les erreurs bloquantes ne sont pas corrigées.","publishing":"Publication en cours…","done":"Publication terminée en {s} s — {mb} Mo ({w} fichiers écrits, {u} inchangés).","refused.targetNotEmpty":"Le dossier choisi n'est pas vide. Confirmez pour publier à côté de son contenu (rien n'est supprimé hors du module).","refused.pathTooLong":"Chemin trop long pour Windows : choisissez un dossier plus court.","cancelled":"Publication annulée : le dossier temporaire a été nettoyé.","slideAt":"Diapositive {s}","refused.sameLanguage":"Deux versions du cours sont dans la même langue : décochez l'une des deux.","v.missing":"Présentation introuvable : elle a été déplacée ou renommée.","v.noProject":"Cette présentation n'a pas de projet Eapsilon : ouvrez-la dans PowerPoint, puis réglez-y son cours et sa langue.","v.sameLang":"Même langue qu'une autre version du module : une seule peut être publiée.","pw.on":"Un mot de passe est enregistré : il sera demandé à l'ouverture du module.","pw.off":"Aucun mot de passe : toute personne qui a le fichier peut ouvrir le module.","pw.short":"Choisissez au moins 8 caractères : un mot de passe court se devine vite.","p.order":"La date de fermeture précède la date d'ouverture : personne ne pourrait ouvrir le module.","p.domain":"Adresse de site non reconnue : {s}","m.none":"Aucun filigrane.","m.on":"Image : {s}","v.none":"Aucune autre version trouvée dans le dossier de la présentation."}</script>
+<script src="%JS%" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><h1>Publier</h1></header>
+  <div id="status" role="status" class="notices"></div>
+  <main class="form">
+    <section id="issues-box" hidden><h2>Contrôle avant publication</h2>
+    <ul id="issues" class="issues"></ul></section>
+    <fieldset><legend>Destination</legend>
+      <div role="radiogroup" aria-label="Destination" class="segments" id="targets">
+        <button type="button" role="radio" data-target="none" aria-checked="true">Dossier (HTML5)</button>
+        <button type="button" role="radio" data-target="scorm2004-4" aria-checked="false" tabindex="-1">SCORM 2004 4e édition</button>
+        <button type="button" role="radio" data-target="scorm2004-3" aria-checked="false" tabindex="-1">SCORM 2004 3e édition</button>
+        <button type="button" role="radio" data-target="scorm2004-2" aria-checked="false" tabindex="-1">SCORM 2004 2e édition</button>
+        <button type="button" role="radio" data-target="scorm12" aria-checked="false" tabindex="-1">SCORM 1.2</button>
+        <button type="button" role="radio" data-target="cmi5" aria-checked="false" tabindex="-1">cmi5</button>
+        <button type="button" role="radio" data-target="xapi" aria-checked="false" tabindex="-1">xAPI</button>
+      </div>
+      <p id="scorm12-note" class="muted" hidden>SCORM 1.2 ne transmet qu'un statut unique combinant achèvement et réussite.</p>
+      <p id="xapi-note" class="muted" hidden>Le module envoie ses relevés à la base de suivi (LRS) indiquée par la plateforme qui le lance. Moodle seul lit plutôt SCORM 1.2.</p>
+    </fieldset>
+    <label for="title">Nom du module</label><input id="title" type="text">
+    <label for="out">Dossier de destination</label><input id="out" type="text">
+    <fieldset><legend>Langues du module</legend>
+      <p class="muted">Cochez les versions à réunir dans un seul module. L'apprenant choisit sa langue au départ et peut en changer en cours de route ; le suivi est commun.</p>
+      <p id="mainlang"></p>
+      <ul id="versions" class="vers"></ul>
+      <button type="button" id="addversion">Ajouter une autre présentation…</button>
+    </fieldset>
+    <fieldset><legend>Protection et filigrane</legend>
+      <p class="muted" id="pw-state"></p>
+      <div class="pw"><label for="pw">Mot de passe pour ouvrir le module</label><input id="pw" type="password" autocomplete="new-password"><label class="ver"><input type="checkbox" id="pw-see"><span>Afficher</span></label>
+        <button type="button" id="pw-set">Enregistrer ce mot de passe</button><button type="button" id="pw-off" hidden>Retirer le mot de passe</button></div>
+      <p class="muted">Avec un mot de passe, tout le contenu est chiffré. Notez-le : personne ne peut le retrouver, pas même Eapsilon.</p>
+      <div class="two"><div><label for="p-from">Ouvert à partir du</label><input id="p-from" type="datetime-local"></div><div><label for="p-until">Fermé après le</label><input id="p-until" type="datetime-local"></div></div>
+      <label for="p-dom">Sites autorisés, séparés par des virgules</label><input id="p-dom" type="text" placeholder="exemple.fr, formation.exemple.org">
+      <p class="muted" id="p-limits">Les dates suivent l'horloge de l'appareil et les sites sont vérifiés par le navigateur : ces deux limites freinent, elles n'empêchent pas une personne décidée. Seul le mot de passe rend le contenu illisible.</p>
+      <h3>Filigrane</h3>
+      <p id="m-name" class="muted"></p>
+      <button type="button" id="m-pick">Choisir une image…</button> <button type="button" id="m-off" hidden>Retirer le filigrane</button>
+      <div id="m-set" hidden><div class="two"><div><label for="m-pos">Position</label><select id="m-pos"><option value="br">En bas à droite</option><option value="bl">En bas à gauche</option><option value="tr">En haut à droite</option><option value="tl">En haut à gauche</option><option value="c">Au centre</option></select></div><div><label for="m-op">Opacité (%)</label><input id="m-op" type="number" min="5" max="100" step="5"></div></div>
+        <label for="m-alt">Description de l'image</label><input id="m-alt" type="text"><label for="m-link">Adresse ouverte au clic (facultatif)</label><input id="m-link" type="url" placeholder="https://"></div>
+    </fieldset>
+  </main>
+  <footer class="footer">
+    <button type="button" id="check">Contrôler</button>
+    <button type="button" id="publish" class="primary">Publier</button>
+    <span id="result-actions" hidden>
+      <button type="button" id="open-folder">Ouvrir le dossier</button>
+      <button type="button" id="launch">Lancer le module</button>
+      <button type="button" id="zip">Compresser (ZIP)</button>
+      <button type="button" id="sim">Essayer dans la plateforme simulée</button>
+    </span>
+  </footer>
+</div>
+</body>
+</html>

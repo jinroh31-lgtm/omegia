@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<title>Réglages des diapositives — Eapsilon</title>
+<link rel="stylesheet" href="%CSS%">
+<script id="labels" type="application/json">{"yes":"Oui","slide":"Diapositive","mixed":"Valeurs mixtes : {values} valeurs différentes","mixedShort":"Valeurs mixtes","autoTitle":"Titre de la diapositive","oneSelected":"1 diapositive sélectionnée","manySelected":"{n} diapositives sélectionnées","navDefault":"Comportement standard","navDisabled":"Commande désactivée","undoNone":"Rien à annuler (Ctrl+Z)","redoNone":"Rien à rétablir (Ctrl+Y)","mode.click":"Au clic","mode.auto":"Automatique","mode.both":"Les deux","mode.none":"Aucun"}</script>
+<script src="%JS%" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><h1>Réglages des diapositives</h1>
+    <p id="count" class="muted"></p><p id="duration" class="muted"></p>
+    <div class="tools"><button type="button" id="undo" class="icon">↶</button><button type="button" id="redo" class="icon">↷</button></div>
+  </header>
+  <div id="notices" role="status" class="notices"></div>
+  <main class="split">
+    <div class="table-wrap">
+      <table role="grid" aria-multiselectable="true" aria-label="Diapositives">
+        <thead><tr><th scope="col">N°</th><th scope="col">Titre</th><th scope="col">Masquée</th><th scope="col">Avancement</th><th scope="col">Durée</th><th scope="col">Verrouillée</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <aside class="inspector" aria-labelledby="insp-title">
+      <p id="empty" class="muted">Sélectionnez une ou plusieurs diapositives.</p>
+      <div id="inspector" hidden>
+        <h2 id="insp-title"></h2>
+        <label for="f-title">Titre dans le plan</label><input id="f-title" type="text"><p id="m-title" class="mixed"></p>
+        <p class="label" id="l-mode">Mode d'avancement</p>
+        <div id="modes" role="radiogroup" aria-labelledby="l-mode" class="segments">
+          <button type="button" role="radio" id="mode-click">Au clic</button><button type="button" role="radio" id="mode-auto" tabindex="-1">Automatique</button>
+          <button type="button" role="radio" id="mode-both" tabindex="-1">Les deux</button><button type="button" role="radio" id="mode-none" tabindex="-1">Aucun</button>
+        </div><p id="m-mode" class="mixed"></p>
+        <label for="f-duration">Durée avant passage automatique (secondes)</label><input id="f-duration" type="text" inputmode="decimal"><p id="m-duration" class="mixed"></p>
+        <p><button type="button" role="switch" id="f-hidden" aria-checked="false">Diapositive masquée</button></p>
+        <p><button type="button" role="switch" id="f-locked" aria-checked="false">Verrouiller la navigation jusqu'à la fin</button></p>
+        <label for="f-next">Destination de « Suivant »</label><select id="f-next"></select><p id="m-next" class="mixed"></p>
+      </div>
+    </aside>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Lecture OOXML (voie « fichier » de F-001) — Dev A. Aucune dépendance tierce. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Loriot.Ooxml</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Loriot.Model\Loriot.Model.csproj" />
+    <InternalsVisibleTo Include="Loriot.Ooxml.Tests" />
+  </ItemGroup>
+</Project>

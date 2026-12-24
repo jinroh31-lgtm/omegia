@@ -1,0 +1,61 @@
+{
+ "format": "eapsilon.activity",
+ "version": 1,
+ "id": "act-levels",
+ "title": "L’adresse d’un livre à la bibliothèque",
+ "lang": "fr",
+ "model": "levels",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "e0",
+   "text": "Premier chiffre : 5.",
+   "title": "Sciences",
+   "level": 0
+  },
+  {
+   "id": "e1",
+   "text": "520",
+   "title": "Astronomie",
+   "level": 1
+  },
+  {
+   "id": "e2",
+   "text": "523.4",
+   "title": "Planètes",
+   "level": 2
+  },
+  {
+   "id": "e3",
+   "text": "510",
+   "title": "Mathématiques",
+   "level": 1
+  },
+  {
+   "id": "e4",
+   "text": "Premier chiffre : 7.",
+   "title": "Arts",
+   "level": 0
+  }
+ ],
+ "def": {
+  "id": "levels",
+  "view": "toggle",
+  "icon": "tree",
+  "tree": true,
+  "needs": [
+   "level"
+  ],
+  "label": {
+   "fr": "Niveaux",
+   "en": "Levels"
+  },
+  "help": {
+   "fr": "structure imbriquée",
+   "en": "nested structure"
+  }
+ }
+}

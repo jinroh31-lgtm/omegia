@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- loriot-bench (Dev A). Cible net8.0 (et non net8.0-windows) pour que « measure » et « candidate » tournent aussi dans le nuage ;
+       les commandes COM (extract, corpus, oracle) vérifient la plateforme à l'exécution. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>loriot-bench</AssemblyName>
+    <RootNamespace>Loriot.Bench</RootNamespace>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Loriot.Bench.Metrics\Loriot.Bench.Metrics.csproj" />
+    <ProjectReference Include="..\Loriot.App.Core\Loriot.App.Core.csproj" />
+    <ProjectReference Include="..\Loriot.Ooxml\Loriot.Ooxml.csproj" />
+  </ItemGroup>
+  <ItemGroup><None Include="..\..\tables\provisional\presets.csv" Link="presets.csv" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>

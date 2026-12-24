@@ -1,0 +1,82 @@
+{
+ "format": "eapsilon.quiz",
+ "version": 1,
+ "id": "deux",
+ "title": "Deux questions",
+ "lang": "fr",
+ "kind": "graded",
+ "intro": {
+  "show": false,
+  "title": "",
+  "text": ""
+ },
+ "settings": {
+  "submit": "each",
+  "passing": {
+   "kind": "percent",
+   "value": 80
+  },
+  "attempts": 1,
+  "attemptReduction": 0,
+  "penalty": 0,
+  "noAnswerPenalty": 0,
+  "points": 10,
+  "shuffleQuestions": false,
+  "shuffleAnswers": false,
+  "allowNegative": false,
+  "reveal": true,
+  "showList": true,
+  "showPoints": true,
+  "allowSkip": true,
+  "retakes": -1,
+  "showCorrect": true,
+  "allowPrint": true,
+  "end": {
+   "kind": "continue"
+  },
+  "pass": {
+   "show": "full"
+  },
+  "fail": {
+   "show": "full"
+  }
+ },
+ "groups": [
+  {
+   "id": "g1",
+   "title": "Groupe",
+   "mode": "all",
+   "questions": [
+    {
+     "id": "a1",
+     "type": "single",
+     "prompt": "Première ?",
+     "points": 10,
+     "choices": [
+      {
+       "id": "a",
+       "text": "Bonne",
+       "correct": true
+      },
+      {
+       "id": "b",
+       "text": "Mauvaise",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "type": "cloze",
+     "prompt": "Placez.",
+     "points": 10,
+     "text": "Le [[ciel]] est [[bleu]].",
+     "clozeMode": "bank",
+     "decoys": [
+      "vert"
+     ]
+    }
+   ]
+  }
+ ]
+}

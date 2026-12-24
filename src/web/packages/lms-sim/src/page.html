@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; frame-src 'self'; connect-src 'none'">
+<title>Plateforme simulée — Eapsilon</title>
+<link rel="stylesheet" href="%CSS%">
+<script src="%JS%" defer></script>
+</head>
+<body>
+<div class="sim">
+  <header class="sim-head"><h1>Plateforme simulée</h1><p id="sim-norme" class="sim-norme"></p>
+    <div class="sim-actions">
+      <button type="button" id="sim-close">Fermer la session</button>
+      <button type="button" id="sim-reopen">Rouvrir (reprise)</button>
+      <button type="button" id="sim-export">Exporter le journal</button>
+    </div>
+  </header>
+  <main class="sim-main">
+    <iframe id="sim-frame" title="Module en cours d'essai"></iframe>
+    <section class="sim-side" aria-labelledby="sim-etat-t">
+      <h2 id="sim-etat-t">État final transmis</h2>
+      <dl id="sim-etat"></dl>
+      <h2 id="sim-journal-t">Journal des appels</h2>
+      <p id="sim-oos" role="status"></p>
+      <div class="sim-journal" tabindex="0" role="region" aria-labelledby="sim-journal-t">
+        <table><thead><tr><th scope="col">N°</th><th scope="col">Appel</th><th scope="col">Arguments</th><th scope="col">Résultat</th><th scope="col">Erreur</th></tr></thead><tbody id="sim-log"></tbody></table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

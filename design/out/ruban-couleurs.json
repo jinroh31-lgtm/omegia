@@ -1,0 +1,55 @@
+{
+ "source": "design/ruban-palette.json",
+ "echelles": [
+  100,
+  125,
+  150,
+  175,
+  200,
+  250
+ ],
+ "tailles": [
+  16,
+  32
+ ],
+ "themes": [
+  "clair",
+  "sombre",
+  "monochrome-clair",
+  "monochrome-sombre"
+ ],
+ "fond_ruban": {
+  "clair": "#F5F5F5",
+  "sombre": "#2C2C2C"
+ },
+ "clair": {
+  "trait": "#263033",
+  "second": "#B6770B",
+  "fidelite": {
+   "exact": "#246E3A",
+   "approche": "#A55115",
+   "remplace": "#236292",
+   "nonpris": "#B32322"
+  }
+ },
+ "sombre": {
+  "trait": "#DFE6E7",
+  "second": "#F2BF4E",
+  "fidelite": {
+   "exact": "#76C788",
+   "approche": "#EFA464",
+   "remplace": "#7BB9E5",
+   "nonpris": "#F28881"
+  }
+ },
+ "monochrome-clair": {
+  "trait": "#000000",
+  "second": "#000000",
+  "fidelite": null
+ },
+ "monochrome-sombre": {
+  "trait": "#FFFFFF",
+  "second": "#FFFFFF",
+  "fidelite": null
+ }
+}
