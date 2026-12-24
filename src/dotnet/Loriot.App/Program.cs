@@ -10,6 +10,7 @@ internal static class Program
     public static int Main(string[] args)
     {
         if (args is ["--peindre"]) return AppHost.PaintWorker();   // processus de calcul d'images : ni fenêtre, ni verrou
+        if (args is ["--diagnostic-images", var pics]) { AppHost.DiagnoseImages(pics); return 0; }
         using var mutex = new Mutex(true, @"Local\loriot-app", out var first);
         if (!first) return 0;
         Directory.CreateDirectory(AppPaths.Root);

@@ -63,6 +63,7 @@ export interface PlayerConfig {
   /** filigrane (F-144) */ mark?: { src: string; pos: 'tl' | 'tr' | 'bl' | 'br' | 'c'; opacity: number; alt: string; link?: string };
   /** fiches d'intervenants (F-061) */ speakers?: Record<string, Speaker>;
   /** documents et liens d'accompagnement (F-060) */ docs?: DocItem[];
+  /** version à relire (F-214) : panneau de commentaires, gardés sur l'appareil puis exportés dans un fichier */ review?: { course: string };
   /** glossaire du cours (F-216) */ glossary?: { term: string; text: string }[];
   /** habillage (F-136) ; absent : celui d'origine, clair ou sombre selon le poste */ look?: Look;
   /** variables, états et conditions (F-200) */ logic?: LogicFile;

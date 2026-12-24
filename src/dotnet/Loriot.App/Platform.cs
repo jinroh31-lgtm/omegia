@@ -23,6 +23,8 @@ internal static class Native
         long best = 0; try { using var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}"); foreach (var n in k?.GetSubKeyNames() ?? Array.Empty<string>()) try { using var a = k!.OpenSubKey(n); if (a?.GetValue("HardwareInformation.qwMemorySize") is long v) best = Math.Max(best, v); } catch (Exception e) when (e is System.Security.SecurityException or UnauthorizedAccessException) { } } catch (Exception e) when (e is System.Security.SecurityException or IOException or UnauthorizedAccessException) { }
         return best;
     }
+    /// <summary>Montre un fichier dans l'Explorateur.</summary>
+    internal static void Show(string file) { if (File.Exists(file)) Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + file + "\"") { UseShellExecute = false }); }
     internal static void Open(string target) => Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
 }
 

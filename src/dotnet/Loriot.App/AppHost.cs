@@ -215,7 +215,7 @@ internal sealed partial class AppHost : IAppHandlers
     {
         if (_session == null) return;
         SaveQuizDrafts(); SaveNarrationDraft();
-        foreach (var k in new[] { "settings", "publish", "preview", "logic", "look", "fidelity", "module", "history", "docs", "web", "people", "alt" }) if (_windows.TryGetValue(k, out var w)) w.Close();
+        foreach (var k in new[] { "comments", "settings", "publish", "preview", "logic", "look", "fidelity", "module", "history", "docs", "web", "people", "alt" }) if (_windows.TryGetValue(k, out var w)) w.Close();
         Guard("fermeture du projet", () => _session.Dispose());
         _session = null; _settings = null; _conv = null; _pipe = null; _fallback = null;
     }
@@ -333,6 +333,8 @@ internal sealed partial class AppHost : IAppHandlers
                     case "cmdFidelity": await ShowFidelity(); break;
                     case "cmdSkin": await ShowLook(); break;
                     case "cmdAltText": await ShowAlt(c.ActiveSlideId); break;
+                    case "cmdReview": ShowComments(); break;
+                    case "cmdResources": ShowResources(); break;
                     case "cmdReading": await ShowReading(c.ActiveSlideId); break;
                     case "cmdSpeakers": await ShowPeople(); break;
                     case "cmdDocuments": ShowDocs(); break;
@@ -465,6 +467,12 @@ internal sealed partial class AppHost : IAppHandlers
                 var zip = r.ModuleDir + ".zip";
                 await Task.Run(() => { File.Delete(zip); System.IO.Compression.ZipFile.CreateFromDirectory(r.ModuleDir, zip); });
                 w.Post(new JsonObject { ["type"] = "notice", ["text"] = _s["zip.done", ("file", zip)] }); break;
+            case "exe":
+                {
+                    var exe = r.ModuleDir + ".exe"; w.Post(new JsonObject { ["type"] = "notice", ["text"] = _s["exe.busy"] });
+                    try { await Task.Run(() => ExePackage.Build(Path.Combine(AppPaths.Bin, "lanceur", "module.exe"), r.ModuleDir, exe)); w.Post(new JsonObject { ["type"] = "notice", ["text"] = _s["exe.done", ("file", exe)] }); Native.Show(exe); }
+                    catch (InvalidDataException) { w.Post(new JsonObject { ["type"] = "notice", ["text"] = _s["exe.big"] }); } break;
+                }
             case "sim":
                 var std = File.ReadAllText(Path.Combine(r.ModuleDir, "imsmanifest.xml")).Contains("<schemaversion>1.2<", StringComparison.Ordinal) ? "scorm12" : "scorm2004";
                 if (_windows.TryGetValue("sim", out var old)) old.Close();
@@ -477,14 +485,14 @@ internal sealed partial class AppHost : IAppHandlers
     private void ShowHelp() => Window("help", () =>
     {
         var w = new WebWindow(_s, _s["help.title"], Page("help"), null, 1100, 780);
-        w.Message += m => Guard("aide", () => { switch ((string?)m["type"]) { case "tutorial": ShowTutorial(); break; case "pdf": Native.Open(Path.Combine(AppPaths.Web("app-ui"), "help", "Guide-Omegia.pdf")); break; case "log": if (File.Exists(Log.File)) Native.Open(Log.File); else w.Say(_s["help.noLog"]); break; } });
+        w.Message += m => Guard("aide", () => { switch ((string?)m["type"]) { case "tutorial": ShowTutorial(); break; case "pdf": Native.Open(Path.Combine(AppPaths.Web("app-ui"), "help", _s.Lang == "fr" ? "Guide-Omegia.pdf" : "Omegia-Guide.pdf")); break; case "news": Native.Open("https://github.com/jinroh31-lgtm/omegia/releases"); break; case "log": if (File.Exists(Log.File)) Native.Open(Log.File); else w.Say(_s["help.noLog"]); break; } });
         return w;
     });
 
     /// <summary>Cours d'accueil fait avec Omegia : ouvert au démarrage tant qu'il n'est ni fini ni décoché.</summary>
     private void ShowTutorial() => Window("tutorial", () =>
     {
-        var w = new WebWindow(_s, _s["tutorial.title"], Page("tutorial"), AppPaths.Web("tutoriel"), 1180, 820); w.Post(new JsonObject { ["type"] = "init", ["again"] = _prefs.Tutorial });
+        var w = new WebWindow(_s, _s["tutorial.title"], Page("tutorial"), AppPaths.Web(_s.Lang == "fr" ? "tutoriel" : "tutorial"), 1180, 820); w.Post(new JsonObject { ["type"] = "init", ["again"] = _prefs.Tutorial });
         w.Message += m => Guard("cours d'accueil", () => { switch ((string?)m["type"]) { case "again": _prefs.Tutorial = (bool?)m["on"] ?? false; _prefs.Save(AppPaths.Root); break; case "help": ShowHelp(); break; case "close": w.Close(); break; } });
         return w;
     });

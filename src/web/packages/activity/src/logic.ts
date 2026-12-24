@@ -37,7 +37,7 @@ export function check(f: ActivityFile, m: ModelDef): Problem[] {
   if (!f.items.length) add('error', 'empty'); if (m.needs?.includes('image') && !f.image) add('error', 'noImage'); if (f.image && m.needs?.includes('image') && !f.image.alt?.trim()) add('warning', 'imageAlt');
   const names = new Map<string, number>(); f.items.forEach(i => names.set(fold(i.title.trim()), (names.get(fold(i.title.trim())) ?? 0) + 1));
   f.items.forEach((i, k) => {
-    if (!i.title.trim()) add('error', 'noTitle', i.id); else if (m.sort && names.get(fold(i.title.trim()))! > 1) add('warning', 'twice', i.id);
+    if (!i.title.trim()) { if (m.view !== 'page') add('error', 'noTitle', i.id); } else if (m.sort && names.get(fold(i.title.trim()))! > 1) add('warning', 'twice', i.id);
     if (m.needs?.includes('bin') && !i.group?.trim()) add('error', 'noBin', i.id);
     if (m.view === 'sim') { if (i.media?.kind !== 'image') add('error', 'noShot', i.id); else if (!i.zone) add('error', 'noZone', i.id); }
     if (!['sort', 'sim'].includes(m.view) && !i.text.trim() && !i.media) add('warning', 'noText', i.id); if (i.media?.kind === 'image' && !i.media.alt?.trim()) add('warning', 'mediaAlt', i.id); if (i.media && i.media.kind !== 'image' && !i.media.alt?.trim()) add('warning', 'transcript', i.id);

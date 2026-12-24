@@ -93,6 +93,7 @@ namespace Loriot.AddIn
             C("cmdBook", "grpActivities", "book-open", "Livre", "Book", "2", large: true, lot: 7, tipFr: "Transformer un PDF, un document Word ou une présentation en livre à feuilleter, dans la diapositive", tipEn: "Turn a PDF, a Word document or a presentation into a flip book, in the slide"),
             C("cmdCapture", "grpActivities", "record", "Capture vidéo", "Video capture", "K", lot: 6, tipFr: "Filmer l'écran ou la caméra, puis placer la vidéo dans la diapositive", tipEn: "Film the screen or the camera, then place the video in the slide"),
             C("cmdWebPage", "grpActivities", "globe-simple", "Page web", "Web page", "W", lot: 8, tipFr: "Adresse, fichier HTML ou code d'intégration, dans la diapositive ou dans une fenêtre", tipEn: "Address, HTML file or embed code, in the slide or in a window"),
+            C("cmdResources", "grpActivities", "images", "Ressources", "Resources", "5", lot: 8, tipFr: "Icônes libres et vos propres images, à insérer dans la diapositive", tipEn: "Free icons and your own pictures, to insert in the slide"),
             C("cmdAttach", "grpActivities", "link", "Joindre un contenu…", "Attach content…", "L", lot: 3),
 
             C("cmdPreview", "grpVerify", "play-circle", "Aperçu", "Preview", "U", large: true, kind: RibbonKind.SplitButton, tipFr: "Lancer l'aperçu", tipEn: "Start the preview"),
@@ -107,6 +108,7 @@ namespace Loriot.AddIn
             C("cmdCheck", "grpVerify", "list-checks", "Contrôler", "Check", "X"),
             C("cmdAltText", "grpVerify", "image", "Descriptions", "Descriptions", "8", lot: 8, tipFr: "Décrire les images pour les personnes qui ne les voient pas", tipEn: "Describe pictures for people who cannot see them"),
             C("cmdReading", "grpVerify", "list-numbers", "Ordre de lecture", "Reading order", "9", lot: 8, tipFr: "Choisir l'ordre dans lequel un lecteur d'écran annonce les objets", tipEn: "Choose the order in which a screen reader announces the objects"),
+            C("cmdReview", "grpVerify", "chat-text", "Relecture", "Remarks", "4", lot: 8, tipFr: "Envoyer une version à relire et rassembler les remarques, sans serveur", tipEn: "Send a review copy and gather the remarks, without a server"),
             C("cmdSkin", "grpVerify", "paint-brush-broad", "Habillage", "Player skin", "B", lot: 8, tipFr: "Couleurs, logo et disposition du lecteur autour des diapositives", tipEn: "Colours, logo and layout of the player around the slides"),
 
             C("cmdPublish", "grpPublish", "paper-plane-tilt", "Publier", "Publish", "P", large: true),

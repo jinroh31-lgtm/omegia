@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<title>Relecture — Omegia</title>
+<link rel="stylesheet" href="%CSS%">
+<script id="labels" type="application/json">{"none":"Aucune remarque pour l'instant. Envoyez une version à relire, puis importez le fichier que vous renvoie chaque relecteur.","slide":"Diapositive {n}","gone":"Diapositive supprimée depuis","from":"{by}, le {d}","anon":"sans nom","done":"Traitée","go":"Voir dans PowerPoint","left":"{n} remarque(s) à traiter sur {t}.","del":"Supprimer cette remarque"}</script>
+<script src="%JS%" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><h1>Relecture</h1><div class="tools"><button type="button" id="make" class="primary">Créer une version à relire</button><button type="button" id="import">Importer des remarques…</button></div></header>
+  <div id="status" role="status" class="notices"></div>
+  <main class="form cm"><p class="muted">La version à relire est un fichier ZIP. Le relecteur l'extrait, ouvre index.html dans son navigateur, écrit ses remarques et vous renvoie un petit fichier. Rien ne passe par internet.</p>
+    <label class="ver"><input type="checkbox" id="only"><span>Montrer seulement les remarques à traiter</span></label><p id="left"></p><div id="list"></div></main>
+</div>
+</body>
+</html>

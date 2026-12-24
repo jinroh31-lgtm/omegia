@@ -33,6 +33,8 @@ public sealed class PublishOptions
     /// <summary>Applique mot de passe, dates et domaines du projet (F-144) : publication seulement, jamais l'aperçu ni la vidéo.</summary>
     public bool Protect { get; init; }
     public bool ConfirmNonEmpty { get; init; }
+    /// <summary>Version à relire (F-214) : le lecteur offre un panneau de remarques.</summary>
+    public bool Review { get; init; }
     /// <summary>Allège une image (F-143) : nom, octets → octets plus légers dans le même format, ou null pour garder l'original.</summary>
     public Func<string, byte[], byte[]?>? Shrink { get; init; }
     public bool IndexNotes { get; init; }
@@ -196,6 +198,7 @@ public sealed class ModulePublisher
         NarrationContent.AddTo(files, v.ContentDir, NarrationContent.Load(v.ContentDir), slides.Select(s => (string)s["key"]!).ToList(), notes);
         files["data/course.js"] = Put("course", course);
         var cfg = PlayerConfigBuilder.Build(v.Project, slides, std, lang, v.ContentDir); var owner = o.Mark ?? (v.Project, v.ContentDir); if (Protection.Mark(owner.Project, owner.ContentDir, files, notes) is { } mark) cfg["mark"] = mark; if (LookContent.Config(owner.Project, owner.ContentDir, LookContent.Deck(v.Model), files, notes) is { } look) cfg["look"] = look;
+        if (o.Review) cfg["review"] = new JsonObject { ["course"] = v.Project.ProjectId };
         if (docs.Count > 0) cfg["docs"] = docs; if (GlossaryContent.Clean(v.Project.Course["glossary"] as JsonArray, true) is { Count: > 0 } gloss) cfg["glossary"] = gloss;
         SpeakerContent.Config(v.Project, slides.Select(s => (string)s["key"]!), v.ContentDir, cfg, files, notes);
         foreach (var sl in slides) if (WebContent.Config(v.Project, (string)sl["key"]!, v.ContentDir, files, notes, v.Model, sl) is { Count: > 0 } web) { var key = (string)sl["key"]!; var at = (JsonObject)cfg["slides"]!; if (at[key] is not JsonObject one) at[key] = one = new JsonObject(); one["web"] = web; }

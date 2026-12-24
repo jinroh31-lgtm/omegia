@@ -30,7 +30,7 @@ var scene = conv != null ? new Loriot.Publish.Scene.SceneCompiler(id => conv.Ass
 if (a.TryGetValue("password", out var secret)) Protection.SetPassword(project, secret);
 // --versions liste.json : [{ "model": …, "project": …, "content": … }], une entrée par autre langue (F-156)
 var versions = a.TryGetValue("versions", out var vf) ? JsonNode.Parse(File.ReadAllText(vf))!.AsArray().Select(v => new CourseVersion(JsonNode.Parse(File.ReadAllText((string)v!["model"]!))!.AsObject(), ProjectDocument.Parse(File.ReadAllBytes((string)v["project"]!)), scene, (string?)v["content"], assetsDir)).ToList() : new List<CourseVersion>();
-var r = new ModulePublisher(scene).Publish(model, project, new PublishOptions { Protect = true, Versions = versions, OutputDir = Need("out"), RuntimeDir = Need("runtime"), Lms = lms, PresentationDir = assetsDir, ContentDir = a.TryGetValue("content", out var cd) ? cd : null, ConfirmNonEmpty = a.ContainsKey("force") });
+var r = new ModulePublisher(scene).Publish(model, project, new PublishOptions { Protect = true, Review = a.ContainsKey("review"), Versions = versions, OutputDir = Need("out"), RuntimeDir = Need("runtime"), Lms = lms, PresentationDir = assetsDir, ContentDir = a.TryGetValue("content", out var cd) ? cd : null, ConfirmNonEmpty = a.ContainsKey("force") });
 Console.WriteLine($"{r.ModuleDir}\t{r.ZipPath}\t{r.Written} écrits\t{r.Unchanged} inchangés\t{r.Bytes} octets\t{r.Duration.TotalMilliseconds:0} ms");
 if (a.ContainsKey("validate") && lms is not (LmsTarget.None or LmsTarget.Aicc) && !ActivityPackage.Is(lms))
 {

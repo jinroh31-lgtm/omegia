@@ -357,5 +357,17 @@
   "server.err.server": "Le serveur a signalé une erreur : {d}",
   "tutorial.title": "Premiers pas avec Omegia",
   "tutorial.open": "Suivre le cours d'accueil (10 minutes)",
-  "help.noLog": "Le journal est vide : aucune erreur n'a été enregistrée."
+  "help.noLog": "Le journal est vide : aucune erreur n'a été enregistrée.",
+  "ribbon.cmdReview": "Relecture",
+  "ribbon.cmdResources": "Ressources",
+  "review.other": "ces remarques concernent un autre cours.",
+  "review.bad": "ce n'est pas un fichier de remarques.",
+  "review.imported": "{n} remarque(s) ajoutée(s).",
+  "review.making": "Préparation de la version à relire…",
+  "review.suffix": "à relire",
+  "review.made": "Version à relire créée : {file}. Envoyez ce fichier au relecteur.",
+  "resources.inserted": "Image insérée dans la diapositive {n}.",
+  "exe.busy": "Création de l'exécutable…",
+  "exe.done": "Exécutable créé : {file}. Il n'est pas signé : Windows ou un antivirus peut demander une confirmation, et certaines messageries le bloquent.",
+  "exe.big": "Ce module est trop lourd pour un exécutable. Utilisez le dossier ou le fichier ZIP."
 }

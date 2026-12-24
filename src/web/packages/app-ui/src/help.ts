@@ -18,7 +18,7 @@ function search() {
 box.addEventListener('input', () => { window.clearTimeout(timer); timer = window.setTimeout(search, 150); });
 box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.value) { box.value = ''; search(); } });
 document.addEventListener('keydown', e => { if (e.ctrlKey && e.key.toLowerCase() === 'f') { e.preventDefault(); box.select(); } });
-for (const k of ['tutorial', 'pdf', 'log']) $(k).addEventListener('click', () => send({ type: k }));
+for (const k of ['tutorial', 'pdf', 'news', 'log']) $(k).addEventListener('click', () => send({ type: k }));
 guide.addEventListener('scroll', () => { const top = guide.getBoundingClientRect().top; let cur = parts[0]; for (const p of parts) if (!p.s.hidden && p.h.getBoundingClientRect().top - top < 60) cur = p; for (const p of parts) if (p === cur) p.a.setAttribute('aria-current', 'true'); else p.a.removeAttribute('aria-current'); }, { passive: true });
 onMessage(m => { if (m.type === 'goto') { const p = parts.find(x => x.h.id === m.id); if (p) go(p.h); } });
 send({ type: 'ready' });

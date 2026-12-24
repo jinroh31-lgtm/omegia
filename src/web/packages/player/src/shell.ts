@@ -14,6 +14,7 @@ import { defaultConfig, type SlideContent, type ContentTarget, type PlayerConfig
 import { Logic, LogicView, type LogicFile, type LogicSaved } from './logic';
 import { docsName, DocsPanel, WebLayer, type WebItem } from './attach';
 import { NotesPanel } from './notes';
+import { ReviewPanel } from './review';
 import { Thumbs } from './thumbs';
 import { SpeakerView } from './speaker';
 import { COMMANDS, type Layout, type Look, layoutFor, lookVars } from './look';
@@ -153,7 +154,7 @@ export class Shell {
     this.stage.addEventListener('lrt-sound', ev => { const u = this.assets[(ev as CustomEvent).detail.media as string]; if (u) this.fx.play(u, false, true); });
     this.stage.addEventListener('lrt-action', ev => this.onAction((ev as CustomEvent).detail.action as Action));
     this.root.append(header, frame);
-    if (this.cfg.skin === 'full') this.root.append(this.buildControls(), this.buildOutline(), ...(this.docs ? [this.docs.root] : []), ...(this.notes ? [this.notes.root] : [])); this.setLook(this.cfg.look);
+    if (this.cfg.skin === 'full') this.root.append(this.buildControls(), this.buildOutline(), ...(this.docs ? [this.docs.root] : []), ...(this.review ? [this.review.root] : []), ...(this.notes ? [this.notes.root] : [])); this.setLook(this.cfg.look);
     this.root.appendChild(this.live);
     this.mount.appendChild(this.root);
     const fit = () => {
@@ -198,7 +199,7 @@ export class Shell {
     this.courseBar.appendChild(el('span', 'lp-fill'));
     progress.append(this.slideBar, this.courseBar);
     bar.append(this.outlineBtn, prev, this.playBtn, next, replay, progress, ...this.voice.controls((c, l, f, i) => this.button(c, l, f, i), m => { this.muteStage(m); this.fx.mute(m); }), ...(Object.values(this.cfg.slides).some(s => s.narration?.cams?.length) ? [this.cam.control((l, f) => this.button('lp-camera', l, f, 'camera'), k => this.t(k))] : []), ...this.speedControl(), ...this.langControl());
-    bar.append(...this.notesControl(), ...this.docsControl());
+    bar.append(...this.reviewControl(), ...this.notesControl(), ...this.docsControl());
     if (document.fullscreenEnabled) bar.appendChild(this.button('lp-fs', this.t('fullscreen'), () => void (this.langs ? this.mount : this.root).requestFullscreen?.().catch(() => undefined), 'fullscreen'));
     return bar;
   }
@@ -358,6 +359,12 @@ export class Shell {
   }
   /** Sous la diapositive, qui rétrécit d'autant ; le panneau reste ouvert d'une diapositive à l'autre. */
   private toggleNotes(on = !!this.notes?.root.hidden) { if (!this.notes) return; this.notes.root.hidden = !on; this.root.classList.toggle('has-notes', on); this.notesBtn!.setAttribute('aria-expanded', String(on)); this.layout(); if (on) this.notes.focus(); else this.notesBtn!.focus(); }
+  private review: ReviewPanel | null = null; private reviewBtn: HTMLButtonElement | null = null;
+  private reviewControl(): HTMLElement[] {
+    if (!this.cfg.review) return []; const b = (this.reviewBtn = this.button('lp-review-btn', this.t('review'), () => this.toggleReview(), 'review')); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'lp-review');
+    this.review = new ReviewPanel(this.cfg.review.course, this.course.title, (k, a) => this.t(k, a), { close: this.button('lp-outline-close', this.t('docs.close'), () => this.toggleReview(false), 'close'), toggle: o => this.toggleReview(o), count: n => { b.dataset.n = n ? String(n) : ''; } }); return [b];
+  }
+  private toggleReview(on = !!this.review?.root.hidden) { if (!this.review) return; if (on) { if (this.docs && !this.docs.root.hidden) this.toggleDocs(false); if (!this.root.dataset.pin && !this.outline.hidden) this.toggleOutline(false); } this.review.open(on); this.reviewBtn!.setAttribute('aria-expanded', String(on)); if (!on) this.reviewBtn!.focus(); }
   private docs: DocsPanel | null = null; private docsBtn: HTMLButtonElement | null = null;
   private docsControl(): HTMLElement[] {
     const l = this.cfg.docs ?? [], g = this.cfg.glossary ?? []; if (!l.length && !g.length) return []; const b = (this.docsBtn = this.button('lp-docs-btn', docsName(l.length > 0, g.length > 0, this.t), () => this.toggleDocs(), 'docs')); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'lp-docs');
@@ -704,6 +711,7 @@ export class Shell {
     const i = this.nav.current, p = this.engine.current;
     this.root.dataset.slide = this.course.slides[i]?.key ?? '';
     this.root.dataset.step = String(p?.step ?? -1);
+    this.review?.set(this.course.slides[i]?.key ?? '', i + 1, this.course.slides[i]?.title ?? '');
     if (this.counter) this.counter.textContent = this.course.slides[i]?.hidden ? this.t('counter.hidden') : this.t('counter', { n: this.nav.rank(i), total: this.nav.visible.length });
     if (this.courseBar) {
       const n = this.nav.seenVisibleCount(), total = this.nav.visible.length;

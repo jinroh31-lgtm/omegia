@@ -11,5 +11,6 @@
  { "id": "levels", "view": "toggle", "icon": "tree", "tree": true, "needs": ["level"], "label": { "fr": "Niveaux", "en": "Levels" }, "help": { "fr": "structure imbriquée", "en": "nested structure" } },
  { "id": "sorting", "view": "sort", "icon": "bins", "needs": ["bin"], "label": { "fr": "Tri par catégories", "en": "Sort into categories" }, "help": { "fr": "ranger des cartes", "en": "put cards in place" } },
  { "id": "game", "view": "game", "icon": "game", "needs": ["bin", "points"], "label": { "fr": "Jeu à points", "en": "Points game" }, "help": { "fr": "questions par thèmes", "en": "questions by theme" } },
- { "id": "simulation", "view": "sim", "icon": "sim", "needs": ["zone"], "label": { "fr": "Simulation de logiciel", "en": "Software simulation" }, "help": { "fr": "cliquer au bon endroit", "en": "click the right place" } }
+ { "id": "simulation", "view": "sim", "icon": "sim", "needs": ["zone"], "label": { "fr": "Simulation de logiciel", "en": "Software simulation" }, "help": { "fr": "cliquer au bon endroit", "en": "click the right place" } },
+ { "id": "page", "view": "page", "icon": "page", "label": { "fr": "Page à faire défiler", "en": "Scrolling page" }, "help": { "fr": "lecture continue", "en": "continuous reading" } }
 ]

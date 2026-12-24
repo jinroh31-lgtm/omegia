@@ -61,7 +61,7 @@ document.querySelectorAll<HTMLButtonElement>('#targets [role=radio]').forEach(b 
 $('check').addEventListener('click', () => send(params('check')));
 // Un mot de passe saisi mais pas encore enregistré ne doit jamais donner un module ouvert à tous.
 $('publish').addEventListener('click', () => { if (val('pw') && !savePw()) return; send(params('publish')); });
-for (const id of ['open-folder', 'launch', 'zip', 'sim']) $(id).addEventListener('click', () => send({ type: 'after', action: id }));
+for (const id of ['open-folder', 'launch', 'zip', 'exe', 'sim']) $(id).addEventListener('click', () => send({ type: 'after', action: id }));
 
 $('quality').addEventListener('change', () => { $('light-note').hidden = val('quality') !== 'light'; });
 $('mail').addEventListener('click', () => send({ type: 'mail', link }));
@@ -100,7 +100,7 @@ onMessage(m => {
         .replace('{w}', String(m.written)).replace('{u}', String(m.unchanged)) + (Number(m.saved) > 50000 ? ' ' + L.saved.replace('{mb}', (Number(m.saved) / 1048576).toFixed(1).replace('.', ',')) : ''));
       published = true; link = undefined; srvButtons();
       ($('result-actions') as HTMLElement).hidden = false;
-      ($('sim') as HTMLElement).hidden = !m.canSim; ($('zip') as HTMLElement).hidden = !m.canZip; // un paquet SCORM est déjà un ZIP (jury M-6)
+      ($('sim') as HTMLElement).hidden = !m.canSim; ($('zip') as HTMLElement).hidden = $('exe').hidden = !m.canZip; // un paquet SCORM est déjà un ZIP (jury M-6)
       confirmNonEmpty = false; break;
     }
     case 'refused': say(m.code === 'version' ? String(m.detail) : L['refused.' + m.code] ?? String(m.code)); if (m.code === 'targetNotEmpty') confirmNonEmpty = true; break;

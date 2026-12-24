@@ -356,6 +356,18 @@
   "server.err.unreachable": "Cannot reach {h}. Check the address, the port and your connection.",
   "server.err.server": "The server reported an error: {d}",
   "tutorial.title": "First steps with Omegia",
-  "tutorial.open": "Take the welcome course (10 minutes, in French)",
-  "help.noLog": "The log is empty: no error has been recorded."
+  "tutorial.open": "Take the welcome course (10 minutes)",
+  "help.noLog": "The log is empty: no error has been recorded.",
+  "ribbon.cmdReview": "Remarks",
+  "ribbon.cmdResources": "Resources",
+  "review.other": "these remarks belong to another course.",
+  "review.bad": "this is not a remarks file.",
+  "review.imported": "{n} remark(s) added.",
+  "review.making": "Preparing the review copy…",
+  "review.suffix": "review",
+  "review.made": "Review copy created: {file}. Send this file to the reviewer.",
+  "resources.inserted": "Picture inserted in slide {n}.",
+  "exe.busy": "Creating the executable…",
+  "exe.done": "Executable created: {file}. It is not signed: Windows or an antivirus may ask for confirmation, and some mail services block it.",
+  "exe.big": "This module is too large for an executable. Use the folder or the ZIP file."
 }

@@ -1,0 +1,206 @@
+{
+  "tool": "Omegia",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "a11y.html",
+      "sha256": "b67d14072695e91678b1aee62a59dafa19f0e4a8290d817a7979ea866e6d0964",
+      "size": 327
+    },
+    {
+      "path": "data/a/contenus.js",
+      "sha256": "559482087c5b6dc7de554e3391468b5610b862231fc90c9fa079d858e53d2e70",
+      "size": 1987
+    },
+    {
+      "path": "data/a/essai.js",
+      "sha256": "2faf30ea6d6b6cdf0e47c54ed374bd8ede7de865ab8dae61a007b864275c62a9",
+      "size": 3128
+    },
+    {
+      "path": "data/a/onglet.js",
+      "sha256": "7d1869666534a532f34fc0d39ea2e2e4e84994805d5cf528be787f7891dc3d99",
+      "size": 3565
+    },
+    {
+      "path": "data/a/publier.js",
+      "sha256": "7c3dbf50666fd83fe33eafed2823c00789b5ee32d9e1240041ddcf6d29aa0db4",
+      "size": 1775
+    },
+    {
+      "path": "data/a/voix.js",
+      "sha256": "b208abc785454544b7071551adbca21212550d4a675578cec758c6a904b0dc0e",
+      "size": 1666
+    },
+    {
+      "path": "data/course.js",
+      "sha256": "161eab2cdc8c5b269092d9bb55bf20bc2db94e47c3f95494d85d327eb1a48631",
+      "size": 2866
+    },
+    {
+      "path": "data/f/f00fd6f4691ee.js",
+      "sha256": "95e758eda2533e42783da6dff703e6a0aec3aa6860de813cd4ee96d62d8efbdb",
+      "size": 968770
+    },
+    {
+      "path": "data/f/fbe6d709dcb73.js",
+      "sha256": "e99de464d05f52513ed45a1fb6ea67a73dce28be6ebf89dd98182c1aa97f74a8",
+      "size": 932790
+    },
+    {
+      "path": "data/player.js",
+      "sha256": "9f2a199fed6f2d57757dd4a9885d34b4cedb278e2127dd3816cf50e4cfaab18d",
+      "size": 6047
+    },
+    {
+      "path": "data/q/bilan.js",
+      "sha256": "593c8f4c8bdfce026a2dcaf269fde194651fd456e97c6fcf0ba7028dfcaeceee",
+      "size": 6004
+    },
+    {
+      "path": "data/s/s256.js",
+      "sha256": "c19d001b0bf17b100071a1a0b9998d3b628aecb267b2e229043ec44a90da3857",
+      "size": 13086
+    },
+    {
+      "path": "data/s/s257.js",
+      "sha256": "f106e4d3988e09733244ab965691efadf535550d327b79249c1255a0810c2848",
+      "size": 109961
+    },
+    {
+      "path": "data/s/s258.js",
+      "sha256": "391e2c44c29a12f4b4667efab5d25667e2114052b906b7d7a9aa60d9f9c87966",
+      "size": 3778
+    },
+    {
+      "path": "data/s/s259.js",
+      "sha256": "34b842196fc517fe3648ecc8b5048fcc31b1674a0e06dd88abb76c2d81f4ec1e",
+      "size": 54219
+    },
+    {
+      "path": "data/s/s260.js",
+      "sha256": "422facfb1117fb68bfcb776b3b2f0d1a971b71e18069c40c7937b7d21d07c9cf",
+      "size": 16508
+    },
+    {
+      "path": "data/s/s261.js",
+      "sha256": "1944efa13d29c9c8f66e30ddc9aff1c6fa6fbcfca929c87b4f24ff6291fc875a",
+      "size": 3780
+    },
+    {
+      "path": "data/s/s262.js",
+      "sha256": "ca3f2ff399deb7eecdc5ba2a2e21512f79e22992408640e090540481a109fc63",
+      "size": 3740
+    },
+    {
+      "path": "data/s/s263.js",
+      "sha256": "3f62388ee60e0e1f37aacaf3815e4d03425fb8b4c35bdad25a711117abc6d9f0",
+      "size": 3752
+    },
+    {
+      "path": "data/s/s264.js",
+      "sha256": "6bd8986facc4227f04dbbe182ea9518cbe598eeb78d2dc00d6868dcd578d486b",
+      "size": 73927
+    },
+    {
+      "path": "data/s/s265.js",
+      "sha256": "3cade0d462c11990983599f288df5a1862ac2c1d183f3279f96b5f8a8453ce58",
+      "size": 3777
+    },
+    {
+      "path": "data/s/s266.js",
+      "sha256": "db2c4bcb4ccef7906b0b0d152d249da6450b2b2871296f0f0471775bad8c94c2",
+      "size": 3778
+    },
+    {
+      "path": "data/s/s267.js",
+      "sha256": "c5a43fcbb8d6e95e5f14a9533002c15fdb58c4d709123a31330e4dd3b9b2a6f0",
+      "size": 41253
+    },
+    {
+      "path": "data/search.js",
+      "sha256": "015d22ec0846cd278eb7ac61ddc4806662ad8e2f4d8051f871de818ee493c630",
+      "size": 4546
+    },
+    {
+      "path": "index.html",
+      "sha256": "f9106dea6bd72a5abd7e58219f838e9b955d719acfce676384f4c364881853fc",
+      "size": 1104
+    },
+    {
+      "path": "lrt/LICENCES.txt",
+      "sha256": "4d00b5e7651c6ca702d05103219d4832f8552daf8637e89445c2f0f687dec111",
+      "size": 93
+    },
+    {
+      "path": "lrt/boot.b76343ad78.js",
+      "sha256": "b76343ad786fb6f76132efb300a80fa070c0b1187335e81b14602b45e7d3ab9b",
+      "size": 2442
+    },
+    {
+      "path": "lrt/lrt.4941cdde30.css",
+      "sha256": "4941cdde309dcac2bb873508c9f0be2e91879106d88f79d251201c0fcdd3a409",
+      "size": 80808
+    },
+    {
+      "path": "lrt/lrt.bc9353dd42.js",
+      "sha256": "bc9353dd427baeb8330bd16e9f1fad3d49803fb3c2d038531b38d115b69bbe0d",
+      "size": 582617
+    },
+    {
+      "path": "m/i/18ed49764760.png",
+      "sha256": "18ed497647604012840e7e3cd3b9d0a5eb1fe5a1586161dfc50fc0d309652a9d",
+      "size": 67657
+    },
+    {
+      "path": "m/i/38edbf5abbf1.png",
+      "sha256": "38edbf5abbf1281314c521461c6263676b49e7b4d512e0d6d22ec3e8d77bb27a",
+      "size": 93137
+    },
+    {
+      "path": "m/i/f7c8530b64ed.png",
+      "sha256": "f7c8530b64ed205543c3380901130706bbb102765d7291d7301afe0d5586c5f3",
+      "size": 46153
+    },
+    {
+      "path": "media/groupe-activities.png",
+      "sha256": "7036ede0acf861300d75a2e291973cc52c05f764ad4bfcb4ef2c109e4f038d05",
+      "size": 18650
+    },
+    {
+      "path": "media/groupe-ai.png",
+      "sha256": "7a76341a0a9d1ff4a705bcd99e585201e3ec055479203fb632b191d6dc34adc3",
+      "size": 3465
+    },
+    {
+      "path": "media/groupe-navigation.png",
+      "sha256": "eb67eb8607a39dffd7e9e8dc83c6a4072cecc4a2b179f0ea5209065fd46fc1eb",
+      "size": 13517
+    },
+    {
+      "path": "media/groupe-publish.png",
+      "sha256": "d2e4fcedea573cb06a0b567f77a87158228edb12d1b83827b94b69c47ec3f9e2",
+      "size": 7934
+    },
+    {
+      "path": "media/groupe-start.png",
+      "sha256": "6c42b745be8c17c9286a8766bce30e958d9359ec7ed4ca0a7cf9f18aed0698bf",
+      "size": 6703
+    },
+    {
+      "path": "media/groupe-verify.png",
+      "sha256": "9e0a4ad26b89c9308e3b15103b7f67192bcc5014188d806d7fc434203cd2ff16",
+      "size": 14880
+    },
+    {
+      "path": "media/groupe-voice.png",
+      "sha256": "27472dec259a44e71c792b48ac28262016dda89d1fe13e03b8452867b27f0505",
+      "size": 8455
+    },
+    {
+      "path": "media/ruban-replie.png",
+      "sha256": "2bcb8224f705b0ed14700b16ab416e2f6097f778b99087cc8039d5ee51aa8d6f",
+      "size": 76776
+    }
+  ]
+}

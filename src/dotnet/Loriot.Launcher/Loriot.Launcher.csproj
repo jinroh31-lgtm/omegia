@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Lanceur d'un module emballé en exécutable (F-152) : net48, présent dans Windows 10 et 11, aucune dépendance. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>module</AssemblyName>
+    <RootNamespace>Loriot.Launcher</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <AssemblyTitle>Module de formation</AssemblyTitle>
+    <DebugType>none</DebugType>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+</Project>

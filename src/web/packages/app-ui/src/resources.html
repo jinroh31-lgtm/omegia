@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'">
+<title>Ressources — Omegia</title>
+<link rel="stylesheet" href="%CSS%">
+<script id="labels" type="application/json">{"n":"{n} résultat(s)","more":"Les {k} premiers sont montrés : précisez la recherche.","none":"Rien pour « {q} ».","insert":"Insérer dans la diapositive","insertOf":"Insérer dans la diapositive : {t}","noFolder":"Ajoutez un dossier de votre ordinateur : ses images et ses sons apparaîtront ici, sans être copiés ni déplacés.","reading":"Lecture des dossiers…","gone":"Dossier introuvable","removeOf":"Ne plus montrer : {t}","credit":"Source ou licence","creditOf":"Source ou licence de {t}","show":"Montrer dans le dossier","sound":"Son","video":"Vidéo"}</script>
+<script src="%JS%" defer></script>
+</head>
+<body>
+<div class="app rs">
+  <header class="bar"><h1>Ressources</h1><div class="segments" role="tablist" aria-label="Ressources"><button type="button" role="tab" id="t-icons" aria-selected="true" aria-controls="grid">Icônes</button><button type="button" role="tab" id="t-mine" aria-selected="false" aria-controls="grid" tabindex="-1">Mes fichiers</button></div>
+    <input id="q" type="search" aria-label="Rechercher" placeholder="Rechercher"></header>
+  <div id="status" role="status" class="notices"></div>
+  <div class="rs-opt" id="o-icons"><label for="col">Couleur</label><input type="color" id="col" value="#0b5c58"><label for="alt">Description (vide : décorative)</label><input type="text" id="alt"></div>
+  <div class="rs-opt" id="o-mine" hidden><button type="button" id="add">Ajouter un dossier…</button><ul id="folders"></ul></div>
+  <main id="grid" role="tabpanel" aria-labelledby="t-icons" tabindex="-1"></main>
+  <p class="muted rs-foot" id="licence">Icônes Phosphor, licence MIT : utilisables librement dans vos cours.</p>
+</div>
+</body>
+</html>

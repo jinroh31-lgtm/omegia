@@ -147,8 +147,9 @@ Les questions se rangent en **groupes** : un groupe peut en tirer quelques-unes 
 
 ![L'éditeur d'activité](activite.png)
 
-Treize modèles sont proposés : volets, onglets, cartes à retourner, étapes, cycle, image commentée, frise chronologique, galerie, lexique, niveaux, tri par catégories, jeu à points et simulation de logiciel. Changer de modèle garde vos textes.
+Quatorze modèles sont proposés : page à faire défiler, volets, onglets, cartes à retourner, étapes, cycle, image commentée, frise chronologique, galerie, lexique, niveaux, tri par catégories, jeu à points et simulation de logiciel. Changer de modèle garde vos textes.
 
+- **Page à faire défiler** : des blocs de texte, d'images et de sons lus à la suite, à l'aise sur un téléphone. Un bloc compte comme lu quand sa fin est passée à l'écran.
 - **Tri par catégories** : donnez à chaque élément sa catégorie. Deux catégories au moins sont nécessaires.
 - **Jeu à points** : chaque question a un thème et une valeur.
 - **Simulation** : ajoutez une capture d'écran par étape, puis tracez l'endroit où cliquer. Vous pouvez aussi demander un texte à saisir.
@@ -172,6 +173,12 @@ Choisissez l'écran, la caméra ou les deux, puis **Enregistrer**. Pendant la ca
 ### Page web
 
 Trois sources sont possibles : une adresse, un fichier HTML ou un code d'intégration. Cliquez sur **Vérifier l'adresse** : certaines pages refusent d'être affichées dans une autre, il faut alors choisir **Dans une nouvelle fenêtre**. Une vidéo en ligne se lit dans un module publié sur un site, pas dans un module ouvert depuis l'ordinateur.
+
+### Ressources
+
+![La fenêtre Ressources](ressources.png)
+
+**Ressources** propose plus de 1 400 icônes libres. Cherchez en français (« maison », « école »), choisissez une couleur et cliquez : l'icône arrive dans la diapositive. L'onglet **Mes fichiers** retrouve les images et les sons de vos propres dossiers, sans les copier. Notez-y la source ou la licence de chaque fichier.
 
 ## Vérifier
 
@@ -202,6 +209,17 @@ Omegia cherche les oublis : lien cassé, question sans bonne réponse, image san
 ![L'habillage du lecteur](habillage.png)
 
 Choisissez un thème, vos couleurs, un logo et une disposition. Omegia signale un contraste insuffisant et propose une couleur proche. **Créer une disposition à partir de celle-ci** garde vos choix sous un nom ; une diapositive peut utiliser une autre disposition que le reste du cours.
+
+### Relecture
+
+**Relecture** sert à faire valider un module sans serveur.
+
+1. Cliquez sur **Créer une version à relire** et envoyez le fichier ZIP obtenu.
+2. Le relecteur l'extrait, ouvre `index.html` et écrit ses remarques avec le bouton **Remarques** du lecteur.
+3. Il enregistre son fichier de remarques et vous le renvoie.
+4. Cliquez sur **Importer des remarques**. Elles s'affichent diapositive par diapositive ; cochez **Traitée** au fur et à mesure.
+
+La version à relire n'est pas protégée par votre mot de passe : ne l'envoyez qu'aux personnes concernées.
 
 ## Publier
 
@@ -238,6 +256,10 @@ Pour une plateforme, déposez le fichier ZIP tel quel. **Essayer dans la platefo
 4. Publiez, puis cliquez sur **Déposer le module**.
 
 Le mot de passe est rangé dans le coffre de Windows. **Préparer un e-mail** ouvre votre messagerie avec un message contenant l'adresse du module.
+
+### Créer un exécutable Windows
+
+Après une publication en **Dossier (HTML5)**, **Créer un exécutable Windows** réunit le module dans un seul fichier. Il s'ouvre d'un double-clic, sans connexion. Il n'est pas signé : Windows peut demander une confirmation, et beaucoup de messageries refusent ce type de fichier. Pour un envoi par e-mail, préférez le ZIP ou un lien.
 
 ### Protéger le module
 

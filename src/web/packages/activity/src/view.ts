@@ -28,10 +28,10 @@ export class ActivityView {
   private size = new ResizeObserver(() => this.root.classList.toggle('is-narrow', this.root.offsetWidth < 680));
   start() {
     this.size.observe(this.root);
-    ({ toggle: () => this.toggles(), tabs: () => this.tabs(), cards: () => this.cards(), guided: () => this.guided(), gallery: () => this.gallery(), sort: () => this.sorting(), game: () => this.game(), sim: () => this.sim() })[this.model.view]();
-    if (this.cur >= 0 && !['gallery', 'sort', 'game', 'sim'].includes(this.model.view)) this.go(this.cur, false); else if (this.items.length && ['tabs', 'guided'].includes(this.model.view)) this.go(0, false); this.progress();
+    ({ toggle: () => this.toggles(), tabs: () => this.tabs(), cards: () => this.cards(), guided: () => this.guided(), gallery: () => this.gallery(), sort: () => this.sorting(), game: () => this.game(), sim: () => this.sim(), page: () => this.page() })[this.model.view]();
+    if (this.cur >= 0 && !['gallery', 'sort', 'game', 'sim', 'page'].includes(this.model.view)) this.go(this.cur, false); else if (this.items.length && ['tabs', 'guided'].includes(this.model.view)) this.go(0, false); this.progress();
   }
-  dispose() { this.size.disconnect(); for (const m of Array.from(this.root.querySelectorAll('audio, video')) as HTMLMediaElement[]) { m.pause(); m.removeAttribute('src'); } this.root.remove(); }
+  dispose() { this.size.disconnect(); this.eye?.disconnect(); for (const m of Array.from(this.root.querySelectorAll('audio, video')) as HTMLMediaElement[]) { m.pause(); m.removeAttribute('src'); } this.root.remove(); }
   /** Ouvre un élément ; vrai si l'activité l'a pris en charge. */
   go(i: number, focus = true) { if (i < 0 || i >= this.items.length || !this.open(i)) return false; this.show(i, focus); this.mark(i); return true; }
   /** Précédent et Suivant du module (I-45). */
@@ -158,6 +158,21 @@ export class ActivityView {
       spot.addEventListener('click', e => e.stopPropagation()); box.addEventListener('click', () => no('notHere')); help.addEventListener('click', () => { spot.classList.add('is-shown'); spot.focus(); }); box.appendChild(spot); foot.append(h('p', 'ac-pos', {}, this.t('screen', { k: i + 1, n })), help); one.replaceChildren(H, say, box, foot); if (focus) H.focus();
     };
     if (n) { if (this.done) end(); else this.show(Math.max(0, this.items.findIndex(i => !this.seen.has(i.id))), false); }
+  }
+
+  // ------------------------------------------------------------------ page à faire défiler (F-215) : un bloc est lu quand sa fin a été à l'écran
+  private eye: IntersectionObserver | null = null;
+  private page() {
+    const box = h('div', 'ac-page'), ends: HTMLElement[] = [], blocks: HTMLElement[] = [], bar = h('div', 'ac-pbar', { role: 'progressbar', 'aria-label': this.t('read'), 'aria-valuemin': '0', 'aria-valuemax': '100' }), fill = h('span'); bar.appendChild(fill);
+    this.items.forEach((it, i) => {
+      const s = h('section', 'ac-block'), end = h('span', 'ac-end', { 'aria-hidden': 'true' }); if (it.title.trim()) { const H = h('h3', '', { tabindex: '-1', id: `${this.id}g${i}` }, this.title(it)); s.setAttribute('aria-labelledby', H.id); s.appendChild(H); }
+      const c = this.content(it); c.classList.remove('has-m'); if (c.childElementCount) s.appendChild(c); s.appendChild(end); box.appendChild(s); ends.push(end); blocks.push(s);
+    });
+    this.body.append(bar, box); this.refresh = () => { const p = this.items.length ? Math.round(100 * this.items.filter(i => this.seen.has(i.id)).length / this.items.length) : 0; fill.style.width = `${p}%`; bar.setAttribute('aria-valuenow', String(p)); };
+    // une image pas encore chargée laisserait croire que tout tient à l'écran : l'observation commence quand elles sont prêtes
+    const pics = Array.from(box.querySelectorAll('img')).filter(x => !x.complete).map(x => new Promise(ok => { x.addEventListener('load', ok); x.addEventListener('error', ok); }));
+    void Promise.all(pics).then(() => { if (!this.root.isConnected) return; this.eye = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { const i = ends.indexOf(e.target as HTMLElement); if (!this.seen.has(this.items[i].id)) this.mark(i); this.eye?.unobserve(e.target); } }, { threshold: 0 }); for (const [i, e] of ends.entries()) if (!this.seen.has(this.items[i].id)) this.eye.observe(e); });
+    this.show = (i, focus) => { blocks[i].scrollIntoView({ block: 'start' }); if (focus) blocks[i].querySelector<HTMLElement>('h3')?.focus({ preventScroll: true }); }; if (this.cur > 0) requestAnimationFrame(() => this.show(this.cur, false));
   }
 
   // ------------------------------------------------------------------ galerie

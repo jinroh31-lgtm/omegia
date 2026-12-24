@@ -8,7 +8,7 @@ export interface Zone { x: number; y: number; w: number; h: number }
 export interface ModelDef {
   id: string; label: { fr: string; en: string }; help?: { fr: string; en: string }; icon?: string;
   /** présentation : volets, onglets, cartes, parcours guidé, galerie, tri, jeu à points, simulation d'un logiciel */
-  view: 'toggle' | 'tabs' | 'cards' | 'guided' | 'gallery' | 'sort' | 'game' | 'sim';
+  view: 'toggle' | 'tabs' | 'cards' | 'guided' | 'gallery' | 'sort' | 'game' | 'sim' | 'page';
   /** forme du parcours guidé */ shape?: 'line' | 'ring' | 'image' | 'axis';
   sort?: boolean; tree?: boolean; /** recherche proposée à partir de n éléments */ searchFrom?: number;
   needs?: Need[]; /** les commandes Précédent et Suivant du module parcourent d'abord les éléments (I-45) */ drive?: boolean;
@@ -21,7 +21,7 @@ export interface ActivityFile {
 export interface ActivitySaved { cur: number; seen: string[]; /** jeu à points : questions réussies */ won?: string[] }
 
 export const MODELS = builtin as ModelDef[];
-const VIEWS = ['toggle', 'tabs', 'cards', 'guided', 'gallery', 'sort', 'game', 'sim'];
+const VIEWS = ['toggle', 'tabs', 'cards', 'guided', 'gallery', 'sort', 'game', 'sim', 'page'];
 /** Modèle ajouté par configuration : contrôlé avant usage. */
 export const validModel = (m: unknown): m is ModelDef => { const d = m as ModelDef; return !!d && /^[a-z][a-z0-9-]{1,40}$/.test(d.id ?? '') && typeof d.label?.fr === 'string' && typeof d.label?.en === 'string' && VIEWS.includes(d.view) && (d.view !== 'guided' || ['line', 'ring', 'image', 'axis'].includes(d.shape ?? '')); };
 export const modelOf = (f: ActivityFile, extra: ModelDef[] = []): ModelDef => [...MODELS, ...extra].find(m => m.id === f.model) ?? (validModel(f.def) ? f.def : MODELS[0]);

@@ -1,0 +1,33 @@
+// Fenêtre « Ressources » (F-174, F-175) : icônes libres recolorées, et fichiers de l'auteur retrouvés dans ses propres dossiers.
+import { el, onMessage, send } from './bridge';
+import { FR } from './icon-words';
+const L = JSON.parse(document.getElementById('labels')!.textContent!) as Record<string, string>, $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T, MAX = 240;
+interface Icon { n: string; t: string; s: string } interface Mine { id: string; name: string; kind: 'image' | 'audio' | 'video'; url: string; where: string; credit?: string }
+const flat = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); let icons: Icon[] = [], mine: Mine[] = [], folders: { path: string; ok: boolean; n: number }[] = [], tab: 'icons' | 'mine' = 'icons';
+const box = $<HTMLInputElement>('q'), grid = $('grid'), col = $<HTMLInputElement>('col'), alt = $<HTMLInputElement>('alt'), note = (t: string) => $('status').replaceChildren(...(t ? [el('p', { class: 'notice' }, t)] : []));
+/** Un mot français donne les mots clés anglais de la collection ; un mot anglais marche aussi. */
+const keys = (w: string) => { const l = Object.entries(FR).filter(([k]) => k.startsWith(w) || (w.length > 4 && w.startsWith(k))).flatMap(([, v]) => v.split(' ')); return l.length ? l : [w]; };
+const words = () => flat(box.value).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+/** Une icône devient une image PNG de 512 pixels, nette dans PowerPoint et dans le module. */
+async function png(i: Icon): Promise<string> { const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" fill="${col.value}">${i.s}</svg>`, im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 512; c.getContext('2d')!.drawImage(im, 0, 0, 512, 512); return c.toDataURL('image/png').split(',')[1]; }
+function render() {
+  const w = words(); grid.replaceChildren(); let total = 0; const ul = el('ul', { class: 'rs-grid' + (tab === 'mine' ? ' is-mine' : '') });
+  if (tab === 'icons') {
+    const need = w.map(keys), near = (i: Icon) => need.reduce((n, k) => n + (k.some(x => i.n.split(' ')[0] === x) ? 0 : k.some(x => ` ${i.n} `.includes(` ${x} `)) ? 1 : 2), 0), hit = icons.filter(i => need.every(k => k.some(x => i.t.includes(x)))).map(i => ({ i, s: near(i) })).sort((a, b) => a.s - b.s).map(x => x.i); total = hit.length; ul.style.color = col.value;
+    for (const i of hit.slice(0, MAX)) { const li = el('li'), b = el('button', { type: 'button', 'aria-label': L.insertOf.replace('{t}', i.n), title: i.n }), s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 256 256'); s.setAttribute('fill', 'currentColor'); s.setAttribute('aria-hidden', 'true'); const d = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${i.s}</svg>`, 'image/svg+xml'); s.append(...Array.from(d.documentElement.childNodes)); b.appendChild(s); b.addEventListener('click', async () => { send({ type: 'icon', name: i.n, alt: alt.value.trim(), png: await png(i) }); }); li.appendChild(b); ul.appendChild(li); }
+  } else {
+    const hit = mine.filter(f => w.every(x => flat(`${f.name} ${f.where} ${f.credit ?? ''}`).includes(x))); total = hit.length;
+    for (const f of hit.slice(0, MAX)) {
+      const li = el('li', { class: 'lg-card' }); li.appendChild(f.kind === 'image' ? el('img', { src: f.url, alt: '', loading: 'lazy' }) : el('p', { class: 'rs-kind' }, L[f.kind === 'audio' ? 'sound' : 'video'])); li.appendChild(el('p', { class: 'rs-name', title: f.where }, f.name)); const c = el('input', { type: 'text', 'aria-label': L.creditOf.replace('{t}', f.name), placeholder: L.credit }) as HTMLInputElement; c.value = f.credit ?? ''; c.addEventListener('change', () => { f.credit = c.value.trim(); send({ type: 'credit', id: f.id, text: f.credit }); }); li.appendChild(c);
+      const b = el('button', { type: 'button', 'aria-label': (f.kind === 'image' ? L.insertOf : '{t}').replace('{t}', f.kind === 'image' ? f.name : `${L.show} : ${f.name}`) }, f.kind === 'image' ? L.insert : L.show); b.addEventListener('click', () => send(f.kind === 'image' ? { type: 'file', id: f.id, alt: alt.value.trim() } : { type: 'show', id: f.id })); li.appendChild(b); ul.appendChild(li);
+    }
+    if (!folders.length) grid.appendChild(el('p', { class: 'notice' }, L.noFolder));
+  }
+  if (total) grid.append(el('p', { class: 'muted' }, L.n.replace('{n}', String(total)) + (total > MAX ? '. ' + L.more.replace('{k}', String(MAX)) : '')), ul); else if (w.length) grid.appendChild(el('p', { class: 'notice' }, L.none.replace('{q}', box.value.trim())));
+}
+function listFolders() { $('folders').replaceChildren(...folders.map(f => { const li = el('li', {}, f.path + (f.ok ? ` (${f.n})` : ` : ${L.gone}`)), b = el('button', { type: 'button', class: 'icon', 'aria-label': L.removeOf.replace('{t}', f.path) }, '✕'); b.addEventListener('click', () => { send({ type: 'forget', path: f.path }); $('add').focus(); }); li.appendChild(b); return li; })); }
+function open(t: 'icons' | 'mine') { tab = t; for (const k of ['icons', 'mine']) { const b = $('t-' + k); b.setAttribute('aria-selected', String(k === t)); b.tabIndex = k === t ? 0 : -1; $('o-' + k).hidden = k !== t; } grid.setAttribute('aria-labelledby', 't-' + t); $('licence').hidden = t !== 'icons'; note(''); if (t === 'mine') send({ type: 'mine' }); render(); }
+for (const k of ['icons', 'mine'] as const) { $('t-' + k).addEventListener('click', () => open(k)); $('t-' + k).addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; const o = k === 'icons' ? 'mine' : 'icons'; open(o); $('t-' + o).focus(); }); }
+let timer = 0; box.addEventListener('input', () => { window.clearTimeout(timer); timer = window.setTimeout(render, 180); }); col.addEventListener('input', () => { grid.querySelector<HTMLElement>('ul')?.style.setProperty('color', col.value); }); $('add').addEventListener('click', () => send({ type: 'add' }));
+onMessage(m => { switch (m.type) { case 'mine': folders = m.folders as typeof folders; mine = m.files as Mine[]; note(m.busy ? L.reading : ''); listFolders(); if (tab === 'mine') render(); break; case 'said': note(String(m.text)); break; case 'color': col.value = String(m.value); render(); break; } });
+const s = document.createElement('script'); s.src = 'icons-data.js'; s.addEventListener('load', () => { icons = (window as unknown as { OMEGIA_ICONS: Icon[] }).OMEGIA_ICONS; render(); }); document.head.appendChild(s); send({ type: 'ready' });

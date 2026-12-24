@@ -21,24 +21,26 @@ Pour désinstaller : Paramètres de Windows, Applications, Omegia. Vos présenta
 ## Apprendre
 
 - **Cours d'accueil** : dix minutes, fait avec Omegia. Il s'ouvre au premier démarrage et se retrouve dans l'accueil et dans l'aide.
-- **Guide complet** : [en ligne](docs/aide/guide.md), [en PDF](docs/aide/Guide-Omegia.pdf), et hors ligne dans l'application avec une recherche (onglet Omegia, **Aide**).
+- **Guide complet** : [en ligne](docs/aide/guide.md), [en PDF](docs/aide/Guide-Omegia.pdf), en anglais ([online](docs/aide/guide.en.md), [PDF](docs/aide/Omegia-Guide.pdf)), et hors ligne dans l'application avec une recherche (onglet Omegia, **Aide**).
 
 ![Le cours d'accueil](docs/captures/cours-accueil.png)
 
-Le cours et le guide sont en français. L'interface existe aussi en anglais.
+L'interface, le cours et le guide existent en français et en anglais : Omegia suit la langue de PowerPoint, ou votre choix dans les Préférences.
 
 ## Ce qu'on peut faire
 
 | Domaine | Contenu |
 |---|---|
 | Diapositives | Animations, transitions, déclencheurs, graphiques, tableaux, SmartArt, WordArt, équations, sons et vidéos |
-| Contenus | Quiz (types de questions variés, barème, embranchements, import de tableau), treize modèles d'activités (dont tri, jeu à points et simulation de logiciel), dialogues à choix, livres à feuilleter, pages web, documents joints |
+| Contenus | Quiz (types de questions variés, barème, embranchements, import de tableau), quatorze modèles d'activités (dont page à faire défiler, tri, jeu à points et simulation de logiciel), dialogues à choix, livres à feuilleter, pages web, documents joints |
 | Voix et vidéo | Enregistrement synchronisé, voix de synthèse de Windows, caméra, capture et montage d'écran, sous-titres, cours exporté en MP4 |
 | Logique | Variables, conditions et règles |
 | Présentation | Habillage du lecteur, intervenants, plan avec vignettes, notes, glossaire, filigrane |
 | Langues | Traduction d'un cours et module unique en plusieurs langues (lecteur en français et en anglais) |
+| Travail à plusieurs | Version à relire et remarques rassemblées sans serveur, archive de projet, historique |
+| Ressources | Plus de 1 400 icônes libres à recolorer, recherche dans ses propres dossiers |
 | Accessibilité | Descriptions d'images, ordre de lecture, clavier, contrastes, sous-titres réglables par l'apprenant |
-| Publication | Dossier HTML5, SCORM 1.2, SCORM 2004 (2e, 3e et 4e éditions), xAPI, cmi5, AICC, mot de passe, dépôt sur un serveur (SFTP, FTPS, FTP) |
+| Publication | Dossier HTML5, SCORM 1.2, SCORM 2004 (2e, 3e et 4e éditions), xAPI, cmi5, AICC, mot de passe, dépôt sur un serveur (SFTP, FTPS, FTP), exécutable Windows |
 
 | | |
 |---|---|
@@ -54,7 +56,7 @@ Omegia n'envoie aucune statistique. Il n'utilise le réseau que pour ce que vous
 
 ## État du projet
 
-Version 0.36.0 : utilisable, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
+Version 1.0.0 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
 
 **Essayé sur Moodle :** un module SCORM 1.2 avec quiz (ouverture, reprise, note, réponses enregistrées).
 
