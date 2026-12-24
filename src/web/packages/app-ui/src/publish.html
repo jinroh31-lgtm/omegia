@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
 <title>Publier — Omegia</title>
 <link rel="stylesheet" href="%CSS%">
-<script id="labels" type="application/json">{"error":"Erreur bloquante","warning":"Avertissement","info":"Information","none":"Aucun problème détecté : la présentation est prête à être publiée.","ready":"Publication possible. Les points ci-dessous méritent un coup d'œil.","blocked":"Publication impossible tant que les erreurs bloquantes ne sont pas corrigées.","publishing":"Publication en cours…","done":"Publication terminée en {s} s — {mb} Mo ({w} fichiers écrits, {u} inchangés).","refused.targetNotEmpty":"Le dossier choisi n'est pas vide. Confirmez pour publier à côté de son contenu (rien n'est supprimé hors du module).","refused.pathTooLong":"Chemin trop long pour Windows : choisissez un dossier plus court.","cancelled":"Publication annulée : le dossier temporaire a été nettoyé.","slideAt":"Diapositive {s}","refused.sameLanguage":"Deux versions du cours sont dans la même langue : décochez l'une des deux.","v.missing":"Présentation introuvable : elle a été déplacée ou renommée.","v.noProject":"Cette présentation n'a pas de projet Omegia : ouvrez-la dans PowerPoint, puis réglez-y son cours et sa langue.","v.sameLang":"Même langue qu'une autre version du module : une seule peut être publiée.","pw.on":"Un mot de passe est enregistré : il sera demandé à l'ouverture du module.","pw.off":"Aucun mot de passe : toute personne qui a le fichier peut ouvrir le module.","pw.short":"Choisissez au moins 8 caractères : un mot de passe court se devine vite.","p.order":"La date de fermeture précède la date d'ouverture : personne ne pourrait ouvrir le module.","p.domain":"Adresse de site non reconnue : {s}","m.none":"Aucun filigrane.","m.on":"Image : {s}","v.none":"Aucune autre version trouvée dans le dossier de la présentation."}</script>
+<script id="labels" type="application/json">{"error":"Erreur bloquante","warning":"Avertissement","info":"Information","none":"Aucun problème détecté : la présentation est prête à être publiée.","ready":"Publication possible. Les points ci-dessous méritent un coup d'œil.","blocked":"Publication impossible tant que les erreurs bloquantes ne sont pas corrigées.","saved":"Images allégées de {mb} Mo.","srv.none":"Aucun serveur enregistré","srv.pw.on":"Un mot de passe est enregistré dans le coffre de Windows. Laissez le champ vide pour le garder.","srv.pw.off":"Le mot de passe sera gardé dans le coffre de Windows.","srv.trust":"Oui, faire confiance à ce serveur","srv.nomodule":"Publiez d'abord le module.","publishing":"Publication en cours…","done":"Publication terminée en {s} s — {mb} Mo ({w} fichiers écrits, {u} inchangés).","refused.targetNotEmpty":"Le dossier choisi n'est pas vide. Confirmez pour publier à côté de son contenu (rien n'est supprimé hors du module).","refused.pathTooLong":"Chemin trop long pour Windows : choisissez un dossier plus court.","cancelled":"Publication annulée : le dossier temporaire a été nettoyé.","slideAt":"Diapositive {s}","refused.sameLanguage":"Deux versions du cours sont dans la même langue : décochez l'une des deux.","v.missing":"Présentation introuvable : elle a été déplacée ou renommée.","v.noProject":"Cette présentation n'a pas de projet Omegia : ouvrez-la dans PowerPoint, puis réglez-y son cours et sa langue.","v.sameLang":"Même langue qu'une autre version du module : une seule peut être publiée.","pw.on":"Un mot de passe est enregistré : il sera demandé à l'ouverture du module.","pw.off":"Aucun mot de passe : toute personne qui a le fichier peut ouvrir le module.","pw.short":"Choisissez au moins 8 caractères : un mot de passe court se devine vite.","p.order":"La date de fermeture précède la date d'ouverture : personne ne pourrait ouvrir le module.","p.domain":"Adresse de site non reconnue : {s}","m.none":"Aucun filigrane.","m.on":"Image : {s}","v.none":"Aucune autre version trouvée dans le dossier de la présentation."}</script>
 <script src="%JS%" defer></script>
 </head>
 <body>
@@ -24,12 +24,34 @@
         <button type="button" role="radio" data-target="scorm12" aria-checked="false" tabindex="-1">SCORM 1.2</button>
         <button type="button" role="radio" data-target="cmi5" aria-checked="false" tabindex="-1">cmi5</button>
         <button type="button" role="radio" data-target="xapi" aria-checked="false" tabindex="-1">xAPI</button>
+        <button type="button" role="radio" data-target="aicc" aria-checked="false" tabindex="-1">AICC</button>
       </div>
       <p id="scorm12-note" class="muted" hidden>SCORM 1.2 ne transmet qu'un statut unique combinant achèvement et réussite.</p>
       <p id="xapi-note" class="muted" hidden>Le module envoie ses relevés à la base de suivi (LRS) indiquée par la plateforme qui le lance. Moodle seul lit plutôt SCORM 1.2.</p>
     </fieldset>
+      <p id="aicc-note" class="muted" hidden>Format ancien, pour les plateformes qui ne lisent pas SCORM. La plateforme et le module doivent être sur le même site, ou la plateforme doit autoriser le site du module.</p>
     <label for="title">Nom du module</label><input id="title" type="text">
     <label for="out">Dossier de destination</label><input id="out" type="text">
+    <label for="quality">Poids des images</label><select id="quality"><option value="best">Qualité d'origine</option><option value="balanced">Équilibré : 2560 pixels au plus</option><option value="light">Léger : 1600 pixels au plus</option></select>
+    <p id="light-note" class="muted" hidden>À ce réglage, le texte fin contenu dans une photo ou une capture d'écran peut devenir difficile à lire. Regardez le module avant de le diffuser.</p>
+    <fieldset id="servers"><legend>Mettre en ligne</legend>
+      <p class="muted">Après la publication, Omegia peut déposer le module sur votre serveur. Rien n'y est jamais supprimé.</p>
+      <label for="srv">Serveur</label><select id="srv"></select>
+      <div class="srv-act"><button type="button" id="srv-edit">Modifier</button><button type="button" id="srv-new">Ajouter un serveur…</button></div>
+      <div id="srv-form" hidden>
+        <label for="s-name">Nom</label><input id="s-name" type="text">
+        <div class="two"><div><label for="s-protocol">Protocole</label><select id="s-protocol"><option value="sftp">SFTP (chiffré)</option><option value="ftps">FTPS (chiffré)</option><option value="ftp">FTP (non chiffré)</option></select></div><div><label for="s-port">Port</label><input id="s-port" type="number" min="1" max="65535"></div></div>
+        <p id="s-plain" class="muted" hidden>En FTP simple, votre mot de passe circule en clair. Choisissez SFTP ou FTPS si votre hébergeur le propose.</p>
+        <label for="s-host">Adresse du serveur</label><input id="s-host" type="text" placeholder="ftp.exemple.fr">
+        <div class="two"><div><label for="s-user">Identifiant</label><input id="s-user" type="text" autocomplete="off"></div><div><label for="s-pw">Mot de passe</label><input id="s-pw" type="password" autocomplete="new-password"></div></div>
+        <p id="s-pwstate" class="muted"></p>
+        <label for="s-folder">Dossier sur le serveur</label><input id="s-folder" type="text" placeholder="www/formations">
+        <label for="s-web">Adresse web de ce dossier (facultatif)</label><input id="s-web" type="url" placeholder="https://exemple.fr/formations">
+        <div class="srv-act"><button type="button" id="s-save">Enregistrer ce serveur</button><button type="button" id="s-cancel">Annuler</button><button type="button" id="s-remove">Supprimer ce serveur</button></div>
+      </div>
+      <div class="srv-act"><button type="button" id="srv-test">Essayer la connexion</button><button type="button" id="srv-send">Déposer le module</button></div>
+      <div id="srv-status" role="status"></div>
+    </fieldset>
     <fieldset><legend>Langues du module</legend>
       <p class="muted">Cochez les versions à réunir dans un seul module. L'apprenant choisit sa langue au départ et peut en changer en cours de route ; le suivi est commun.</p>
       <p id="mainlang"></p>
@@ -58,6 +80,7 @@
       <button type="button" id="open-folder">Ouvrir le dossier</button>
       <button type="button" id="launch">Lancer le module</button>
       <button type="button" id="zip">Compresser (ZIP)</button>
+      <button type="button" id="mail">Préparer un e-mail</button>
       <button type="button" id="sim">Essayer dans la plateforme simulée</button>
     </span>
   </footer>

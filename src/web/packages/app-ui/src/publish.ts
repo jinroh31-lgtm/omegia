@@ -6,7 +6,7 @@ const $ = (id: string) => document.getElementById(id)!;
 let target = 'none'; let confirmNonEmpty = false;
 
 function params(type: string) {
-  return { type, target, title: ($('title') as HTMLInputElement).value || undefined, outputDir: ($('out') as HTMLInputElement).value || undefined, confirmNonEmpty };
+  return { type, target, title: ($('title') as HTMLInputElement).value || undefined, outputDir: ($('out') as HTMLInputElement).value || undefined, confirmNonEmpty, quality: ($('quality') as HTMLSelectElement).value };
 }
 function say(t: string) { $('status').replaceChildren(el('p', { class: 'notice' }, t)); }
 
@@ -56,12 +56,37 @@ document.querySelectorAll<HTMLButtonElement>('#targets [role=radio]').forEach(b 
   target = b.dataset.target!;
   document.querySelectorAll<HTMLButtonElement>('#targets [role=radio]').forEach(x => { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
   ($('scorm12-note') as HTMLElement).hidden = target !== 'scorm12';
-  ($('xapi-note') as HTMLElement).hidden = target !== 'xapi' && target !== 'cmi5';
+  $('aicc-note').hidden = target !== 'aicc'; ($('xapi-note') as HTMLElement).hidden = target !== 'xapi' && target !== 'cmi5';
 }));
 $('check').addEventListener('click', () => send(params('check')));
 // Un mot de passe saisi mais pas encore enregistré ne doit jamais donner un module ouvert à tous.
 $('publish').addEventListener('click', () => { if (val('pw') && !savePw()) return; send(params('publish')); });
 for (const id of ['open-folder', 'launch', 'zip', 'sim']) $(id).addEventListener('click', () => send({ type: 'after', action: id }));
+
+$('quality').addEventListener('change', () => { $('light-note').hidden = val('quality') !== 'light'; });
+$('mail').addEventListener('click', () => send({ type: 'mail', link }));
+
+// ---- mise en ligne (F-150)
+interface Server { id: string; name: string; protocol: string; host: string; port: number; user: string; folder: string; web: string; hasPassword: boolean }
+let servers: Server[] = [], editing: string | null = null, published = false, link: string | undefined;
+const srv = $('srv') as HTMLSelectElement, form = $('srv-form'), setVal = (id: string, v: string) => { ($(id) as HTMLInputElement).value = v; }, PORT: Record<string, string> = { sftp: '22', ftps: '21', ftp: '21' };
+function srvButtons() { const some = servers.length > 0; srv.disabled = !some; ($('srv-edit') as HTMLButtonElement).disabled = ($('srv-test') as HTMLButtonElement).disabled = !some; ($('srv-send') as HTMLButtonElement).disabled = !some || !published; $('srv-send').title = published ? '' : L['srv.nomodule']; }
+function showServers(select?: string) { const cur = select ?? srv.value; srv.replaceChildren(...(servers.length ? servers.map(s => el('option', { value: s.id }, s.name)) : [el('option', { value: '' }, L['srv.none'])])); if (servers.some(s => s.id === cur)) srv.value = cur; if (select || !servers.some(s => s.id === editing)) form.hidden = true; srvButtons(); }
+function edit(s: Server | null) {
+  editing = s?.id ?? null; form.hidden = false; setVal('s-name', s?.name ?? ''); setVal('s-protocol', s?.protocol ?? 'sftp'); setVal('s-port', String(s?.port ?? 22)); setVal('s-host', s?.host ?? ''); setVal('s-user', s?.user ?? ''); setVal('s-pw', ''); setVal('s-folder', s?.folder ?? ''); setVal('s-web', s?.web ?? '');
+  $('s-pwstate').textContent = s?.hasPassword ? L['srv.pw.on'] : L['srv.pw.off']; $('s-remove').hidden = !s; $('s-plain').hidden = val('s-protocol') !== 'ftp'; $('s-name').focus();
+}
+$('srv-new').addEventListener('click', () => edit(null)); $('srv-edit').addEventListener('click', () => { const s = servers.find(x => x.id === srv.value); if (s) edit(s); });
+$('s-cancel').addEventListener('click', () => { form.hidden = true; $('srv-new').focus(); }); $('s-protocol').addEventListener('change', () => { setVal('s-port', PORT[val('s-protocol')]); $('s-plain').hidden = val('s-protocol') !== 'ftp'; });
+$('s-save').addEventListener('click', () => { send({ type: 'server', action: 'save', password: val('s-pw'), server: { ...(editing ? { id: editing } : {}), name: val('s-name'), protocol: val('s-protocol'), port: Number(val('s-port')), host: val('s-host'), user: val('s-user'), folder: val('s-folder'), web: val('s-web') } }); setVal('s-pw', ''); $('srv-status').replaceChildren(); $('srv-new').focus(); });
+$('s-remove').addEventListener('click', () => { if (editing) send({ type: 'server', action: 'remove', id: editing }); form.hidden = true; $('srv-new').focus(); });
+for (const a of ['test', 'send']) $('srv-' + a).addEventListener('click', () => send({ type: 'server', action: a, id: srv.value }));
+function serverSays(m: Record<string, unknown>) {
+  const box = $('srv-status'), p = el('p', { class: 'notice' }, String(m.text)); box.replaceChildren(p);
+  if (m.trust) { const b = el('button', { type: 'button' }, L['srv.trust']); b.addEventListener('click', () => { send({ type: 'server', action: 'trust', id: String(m.trust) }); $('srv-test').focus(); }); box.appendChild(b); }
+  if (m.done === 'send') { link = m.link ? String(m.link) : undefined; if (link) box.appendChild(el('p', {}, link)); }
+}
+srvButtons();
 
 onMessage(m => {
   switch (m.type) {
@@ -72,7 +97,8 @@ onMessage(m => {
     case 'done': {
       showIssues(m.issues as Issue[]);
       say(L.done.replace('{s}', (Number(m.ms) / 1000).toFixed(1).replace('.', ',')).replace('{mb}', (Number(m.bytes) / 1048576).toFixed(1).replace('.', ','))
-        .replace('{w}', String(m.written)).replace('{u}', String(m.unchanged)));
+        .replace('{w}', String(m.written)).replace('{u}', String(m.unchanged)) + (Number(m.saved) > 50000 ? ' ' + L.saved.replace('{mb}', (Number(m.saved) / 1048576).toFixed(1).replace('.', ',')) : ''));
+      published = true; link = undefined; srvButtons();
       ($('result-actions') as HTMLElement).hidden = false;
       ($('sim') as HTMLElement).hidden = !m.canSim; ($('zip') as HTMLElement).hidden = !m.canZip; // un paquet SCORM est déjà un ZIP (jury M-6)
       confirmNonEmpty = false; break;
@@ -80,7 +106,9 @@ onMessage(m => {
     case 'refused': say(m.code === 'version' ? String(m.detail) : L['refused.' + m.code] ?? String(m.code)); if (m.code === 'targetNotEmpty') confirmNonEmpty = true; break;
     case 'notice': say(String(m.text)); break;
     case 'cancelled': say(L.cancelled); break;
-    case 'init': ($('title') as HTMLInputElement).value = String(m.title ?? ''); ($('out') as HTMLInputElement).value = String(m.outputDir ?? ''); break;
+    case 'servers': servers = m.list as Server[]; showServers(m.select ? String(m.select) : undefined); break;
+    case 'server': serverSays(m); break;
+    case 'init': ($('quality') as HTMLSelectElement).value = String(m.quality ?? 'best'); $('light-note').hidden = m.quality !== 'light'; ($('title') as HTMLInputElement).value = String(m.title ?? ''); ($('out') as HTMLInputElement).value = String(m.outputDir ?? ''); break;
   }
 });
 send({ type: 'ready' });

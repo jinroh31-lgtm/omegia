@@ -20,8 +20,8 @@ internal sealed partial class AppHost
                 if (_session != s) return;
                 switch ((string?)m["type"])
                 {
-                    case "ready": w.Post(new JsonObject { ["type"] = "init", ["docs"] = new JsonArray(DocsContent.Items(s.Document).Select(d => { var o = (JsonObject)d.DeepClone(); if ((string?)o["ref"] is { } r && QuizContent.MediaFile(s.DataDir, r) == null) o["missing"] = true; return (JsonNode)o; }).ToArray()), ["readOnly"] = s.ReadOnly }); break;
-                    case "save": if (!s.ReadOnly) { var l = DocsContent.Clean(m["docs"] as JsonArray); if (l.Count > 0) s.Document.Course["docs"] = l; else s.Document.Course.Remove("docs"); s.Save(); Post("preview", new JsonObject { ["type"] = "stale" }); } break;
+                    case "ready": w.Post(new JsonObject { ["type"] = "init", ["docs"] = new JsonArray(DocsContent.Items(s.Document).Select(d => { var o = (JsonObject)d.DeepClone(); if ((string?)o["ref"] is { } r && QuizContent.MediaFile(s.DataDir, r) == null) o["missing"] = true; return (JsonNode)o; }).ToArray()), ["glossary"] = s.Document.Course["glossary"]?.DeepClone(), ["readOnly"] = s.ReadOnly }); break;
+                    case "save": if (!s.ReadOnly) { var g = GlossaryContent.Clean(m["glossary"] as JsonArray, false); if (g.Count > 0) s.Document.Course["glossary"] = g; else s.Document.Course.Remove("glossary"); var l = DocsContent.Clean(m["docs"] as JsonArray); if (l.Count > 0) s.Document.Course["docs"] = l; else s.Document.Course.Remove("docs"); s.Save(); Post("preview", new JsonObject { ["type"] = "stale" }); } break;
                     case "pick":
                         {
                             var one = (string?)m["replace"]; var d = new Microsoft.Win32.OpenFileDialog { Multiselect = one == null, Filter = _s["docs.files"] + "|*.*" }; if (s.ReadOnly || d.ShowDialog(w) != true) break; Said(_s["docs.copying"]);

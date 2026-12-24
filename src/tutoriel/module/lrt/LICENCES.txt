@@ -1,0 +1,2 @@
+Omegia — runtime du module publié (licence MIT). Aucune dépendance d'exécution tierce.
+

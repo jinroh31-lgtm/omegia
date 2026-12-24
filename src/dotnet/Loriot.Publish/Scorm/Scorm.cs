@@ -7,7 +7,7 @@ using System.Xml.Schema;
 
 namespace Loriot.Publish.Scorm;
 
-public enum LmsTarget { None, Scorm12, Scorm2004Second, Scorm2004Third, Scorm2004Fourth, Xapi, Cmi5 }
+public enum LmsTarget { None, Scorm12, Scorm2004Second, Scorm2004Third, Scorm2004Fourth, Xapi, Cmi5, Aicc }
 
 public sealed record ScormMetadata(string Identifier, string CourseTitle, string LessonTitle, string Description, IReadOnlyList<string> Keywords, string Lang);
 
@@ -37,6 +37,20 @@ public static class ActivityPackage
     }
 }
 
+/// <summary>Fichiers descriptifs d'un paquet AICC, niveau 1 (F-149) : cours, unité, description, structure.</summary>
+public static class AiccPackage
+{
+    private static string Q(string s) => "\"" + s.Replace('"', '\'').ReplaceLineEndings(" ") + "\""; private static byte[] B(params string[] l) => new UTF8Encoding(false).GetBytes(string.Join("\r\n", l) + "\r\n");
+    public static IEnumerable<(string Name, byte[] Bytes)> Files(ScormMetadata m, string tool)
+    {
+        static string L(string s) => s.ReplaceLineEndings(" ").Trim(); var desc = m.Description.Length > 0 ? m.Description : m.CourseTitle;
+        yield return ("course.crs", B("[Course]", "Course_Creator=" + tool, "Course_ID=" + L(m.Identifier), "Course_System=" + tool, "Course_Title=" + L(m.CourseTitle), "Level=1", "Max_Fields_CST=2", "Max_Fields_ORT=0", "Total_AUs=1", "Total_Blocks=0", "Total_Complex_Objectives=0", "Total_Objectives=0", "Version=4.0", "[Course_Behavior]", "Max_Normal=99", "[Course_Description]", L(desc)));
+        yield return ("course.au", B("\"System_ID\",\"Type\",\"Command_Line\",\"File_Name\",\"Max_Score\",\"Mastery_Score\",\"Max_Time_Allowed\",\"Time_Limit_Action\",\"System_Vendor\",\"Core_Vendor\",\"Web_Launch\",\"AU_Password\"", string.Join(",", new[] { "A1", "Lesson", "", "index.html", "100", "", "", "", tool, "", "", "" }.Select(Q))));
+        yield return ("course.des", B("\"System_ID\",\"Developer_ID\",\"Title\",\"Description\"", string.Join(",", new[] { "A1", L(m.Identifier), L(m.LessonTitle), L(desc) }.Select(Q))));
+        yield return ("course.cst", B("\"Block\",\"Member\"", "\"ROOT\",\"A1\""));
+    }
+}
+
 /// <summary>Manifestes SCORM 1.2 et 2004 (2e, 3e, 4e éditions) — F-145.</summary>
 public static class ScormManifest
 {
@@ -51,7 +65,7 @@ public static class ScormManifest
     {
         var s = Regex.Replace(raw.Normalize(NormalizationForm.FormD), @"\p{Mn}", "");
         s = Regex.Replace(s, @"[^A-Za-z0-9._-]", "-");
-        if (s.Length == 0 || !(char.IsLetter(s[0]) || s[0] == '_')) s = "EAPS-" + s;
+        if (s.Length == 0 || !(char.IsLetter(s[0]) || s[0] == '_')) s = "OMEG-" + s;
         changed = s != raw;
         return s;
     }

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<title>Aide — Omegia</title>
+<link rel="stylesheet" href="%CSS%">
+<script id="labels" type="application/json">{"found":"{n} rubrique(s) trouvée(s).","none":"Aucune rubrique ne contient « {q} »."}</script>
+<script src="%JS%" defer></script>
+</head>
+<body>
+<div class="app hp">
+  <header class="bar"><h1>Aide</h1>
+    <input id="q" type="search" aria-label="Rechercher dans l'aide" placeholder="Rechercher dans l'aide">
+    <div class="tools"><button type="button" id="tutorial" class="primary">Suivre le cours d'accueil</button><button type="button" id="pdf">Ouvrir le guide en PDF</button><button type="button" id="log">Ouvrir le journal d'erreurs</button></div>
+  </header>
+  <div id="status" role="status" class="notices"></div>
+  <div class="hp-in"><nav id="toc" aria-label="Rubriques"></nav><main id="guide" tabindex="-1" lang="fr">%GUIDE%</main></div>
+</div>
+</body>
+</html>

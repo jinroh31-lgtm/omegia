@@ -1,9 +1,10 @@
 // Runtime officiel du module (Dev B) : moteur + rendu (Dev A) + coquille @loriot/player + LMS, IIFE ES2020.
 // Sortie : dist/player-runtime/{boot.<h>.js, lrt.<h>.js, lrt.<h>.css, runtime-manifest.json}
 //          dist/lms-sim/{lms-sim.html, lms-sim.<h>.js, lms-sim.<h>.css} (plateforme simulée, F-209)
+import { readGuide } from './guide.mjs';
 import { build, transform } from 'esbuild';
 import { createHash } from 'crypto';
-import { cpSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'fs';
+import { cpSync, readFileSync, writeFileSync, mkdirSync, rmSync , existsSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { localize } from './ui-strings.mjs';
@@ -67,15 +68,15 @@ writeFileSync(resolve(uiOut, 'narration-rec.js'), readFileSync(resolve(root, 'pa
 // moteur PDF de l'éditeur de livre (Apache-2.0) : jamais dans un module publié
 const pdf = resolve(root, 'node_modules/pdfjs-dist'), pdfOut = resolve(uiOut, 'pdf'); mkdirSync(pdfOut); for (const n of ['pdf', 'pdf.worker']) cpSync(resolve(pdf, `legacy/build/${n}.min.mjs`), resolve(pdfOut, n + '.mjs')); for (const d of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) cpSync(resolve(pdf, d), resolve(pdfOut, d), { recursive: true }); cpSync(resolve(pdf, 'LICENSE'), resolve(pdfOut, 'LICENSE'));
 const uiCssName = `app-ui.${h(uiCss)}.css`; writeFileSync(resolve(uiOut, uiCssName), uiCss);
-const ui = {};
+const ui = {}; const guide = readGuide(resolve(root, '../aide/guide.md'), 'help/'); mkdirSync(resolve(uiOut, 'help')); for (const m of guide.html.matchAll(/src="help\/([^"]+)"/g)) cpSync(resolve(root, '../aide/images', m[1]), resolve(uiOut, 'help', m[1])); if (existsSync(resolve(root, '../aide/Guide-Omegia.pdf'))) cpSync(resolve(root, '../aide/Guide-Omegia.pdf'), resolve(uiOut, 'help/Guide-Omegia.pdf'));
 const en = JSON.parse(readFileSync(resolve(root, 'packages/app-ui/src/en.json'), 'utf8')); const untranslated = [];
-for (const page of ['settings', 'publish', 'preview', 'fidelity', 'quiz', 'narration', 'activity', 'dialogue', 'video', 'course', 'book', 'assistant', 'review', 'logic', 'look', 'docs', 'web', 'people', 'alt', 'reading']) {
+for (const page of ['settings', 'publish', 'preview', 'fidelity', 'quiz', 'narration', 'activity', 'dialogue', 'video', 'course', 'book', 'assistant', 'review', 'logic', 'look', 'docs', 'web', 'people', 'alt', 'reading', 'help', 'tutorial']) {
   const b = await bundle(resolve(root, `packages/app-ui/src/${page}.ts`)); noUrl(page, b);
   const n = `${page}.${h(b)}.js`; writeFileSync(resolve(uiOut, n), b); ui[page] = n;
   const htmlSrc = readFileSync(resolve(root, `packages/app-ui/src/${page}.html`), 'utf8');
   for (const [lang, dict] of [['fr', null], ['en', en]]) {
     const r = localize(htmlSrc, dict); untranslated.push(...r.missing);
-    writeFileSync(resolve(uiOut, `${page}.${lang}.html`), r.html.replace('%JS%', n).replace('%CSS%', uiCssName));
+    writeFileSync(resolve(uiOut, `${page}.${lang}.html`), r.html.replace('%JS%', n).replace('%CSS%', uiCssName).replace('%GUIDE%', () => guide.html));
   }
 }
 if (untranslated.length) throw new Error('textes sans traduction anglaise :\n' + [...new Set(untranslated)].join('\n'));

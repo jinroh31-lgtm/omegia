@@ -1,0 +1,319 @@
+# Guide d'Omegia
+
+Omegia transforme une présentation PowerPoint en module e-learning. Ce guide suit l'ordre de travail habituel : préparer, enrichir, vérifier, publier. Pour débuter, suivez plutôt le cours « Premiers pas avec Omegia » : il dure dix minutes et s'ouvre depuis la fenêtre Aide ou depuis l'accueil.
+
+## Démarrer
+
+### Ce qu'il faut
+
+- Windows 10 ou 11 en 64 bits.
+- PowerPoint installé sur l'ordinateur. La version web ne suffit pas.
+- Microsoft Edge WebView2, déjà présent sur Windows 11 et sur la plupart des Windows 10.
+
+Omegia fonctionne sans compte et sans connexion.
+
+### Ouvrir Omegia
+
+Deux chemins mènent au même endroit :
+
+- dans PowerPoint, l'onglet **Omegia**, à la fin du ruban ;
+- dans le menu Démarrer de Windows, l'application **Omegia**. Elle ouvre l'accueil, qui permet aussi de créer un quiz, une activité, un dialogue, un livre ou une vidéo sans présentation.
+
+![L'onglet Omegia dans PowerPoint](ruban.png)
+
+### Créer un premier module
+
+1. Ouvrez une présentation déjà enregistrée sur l'ordinateur.
+2. Dans l'onglet **Omegia**, cliquez sur **Aperçu**. Le module s'affiche.
+3. Fermez l'aperçu et cliquez sur **Publier**.
+4. Gardez la destination **Dossier (HTML5)**, puis cliquez sur **Publier**.
+5. Cliquez sur **Lancer le module** pour l'ouvrir dans votre navigateur.
+
+### Où sont rangés les fichiers
+
+| Élément | Contenu |
+|---|---|
+| `Cours.pptx` | Vos diapositives, vos animations et vos notes |
+| `Cours.loriot` (dossier) | Quiz, voix, activités, réglages et historique |
+| `Cours - module` (dossier) | Le module publié |
+
+Gardez la présentation et son dossier `.loriot` au même endroit, avec le même nom. Pour déplacer un cours, passez par **Projet > Exporter une archive**.
+
+## Régler le parcours
+
+### Réglages des diapositives
+
+Cette fenêtre montre tout le cours dans un tableau. Sélectionnez une ou plusieurs lignes : les réglages de droite s'appliquent à toutes.
+
+![Réglages des diapositives](reglages.png)
+
+- **Titre dans le plan** remplace le titre de la diapositive dans le plan du module.
+- **Mode d'avancement** : au clic, automatique après une durée, ou les deux. **Aucun** oblige à passer par un lien ou un bouton de la diapositive.
+- **Diapositive masquée** la retire du plan et de l'enchaînement. Un lien peut encore y mener.
+- **Verrouiller la navigation jusqu'à la fin** empêche de passer à la suite avant la fin de la diapositive.
+- **Destination de « Suivant »** crée un chemin différent de l'ordre des diapositives.
+
+### Réglages du module
+
+- **Navigation** : *Libre* laisse l'apprenant aller où il veut. *Limitée* le fait avancer pas à pas, avec retour possible sur ce qu'il a vu. *En avant seulement* demande d'avoir vu chaque diapositive.
+- **Reprise** : proposée, automatique ou désactivée quand l'apprenant revient.
+- **Achèvement** : part des diapositives à voir pour que le module soit terminé.
+- **Réussite du module** : tous les quiz notés réussis, ou une moyenne à atteindre. Un quiz peut servir de **pré-test** : le réussir achève le module.
+- D'autres cases règlent les miniatures du plan, les notes visibles par l'apprenant, le choix de la vitesse et le passage par étape d'animation.
+
+### Règles : variables et conditions
+
+**Règles** sert aux cours à plusieurs chemins : retenir une réponse, compter des points, montrer un objet au bon moment.
+
+1. Cochez **Utiliser les variables et conditions dans ce cours**.
+2. Dans **Variables**, créez ce que le cours doit retenir : un nombre, un texte, ou oui ou non.
+3. Dans **Règles**, choisissez un événement (« Quand »), une condition facultative (« Si ») et une action (« Alors »).
+4. Cliquez sur **Essayer** pour tester la diapositive et suivre la valeur des variables.
+
+![Une règle sur une diapositive](regles.png)
+
+Pour afficher une variable, écrivez son nom entre doubles accolades dans un texte PowerPoint, par exemple `{{Score}}`. L'onglet **Aspects** change la couleur ou la taille d'un objet quand on le survole ou quand on clique dessus.
+
+### Intervenants
+
+Créez une fiche par personne : nom, fonction, présentation, photo. Choisissez ensuite qui parle sur chaque diapositive. Le nom et la photo s'affichent en haut du lecteur.
+
+### Documents et glossaire
+
+**Documents** joint des fichiers et des liens que l'apprenant ouvre à tout moment. Les fichiers sont copiés dans le projet. **Vérifier les liens** signale les pages qui n'existent plus.
+
+Dans la même fenêtre, le **Glossaire** réunit les termes du cours et leur définition. L'apprenant les lit par ordre alphabétique, avec une recherche à partir de sept termes.
+
+## Ajouter une voix
+
+### Écrire le script
+
+Le script d'une diapositive est le texte de ses notes PowerPoint. Vous pouvez aussi le modifier dans la fenêtre **Narration** : il est réécrit dans PowerPoint quand vous enregistrez.
+
+### Enregistrer sa voix
+
+1. Cliquez sur **Enregistrer la voix** et choisissez votre micro. Le niveau doit indiquer « correct ».
+2. Cliquez sur **Démarrer** et parlez.
+3. Appuyez sur **Espace** pour faire apparaître l'étape d'animation suivante, puis pour passer à la diapositive suivante. Omegia retient ces moments.
+4. Cliquez sur **Arrêter et garder**.
+
+La caméra peut vous filmer en même temps. La vidéo s'affiche à côté des diapositives ou dans un coin.
+
+### Utiliser une voix de synthèse
+
+**Voix de synthèse** lit le script avec une voix installée dans Windows. Rien n'est envoyé sur internet. Le **dictionnaire de prononciation** corrige les sigles et les noms propres. Pour ajouter une voix, ouvrez les paramètres de Windows, **Heure et langue**, puis **Voix**.
+
+### Régler la frise
+
+![La fenêtre Narration et sa frise](narration.png)
+
+La frise montre les animations, la voix et les sous-titres. Glissez une animation pour changer son moment. Sélectionnez un son pour régler son volume, ses fondus ou la réduction du bruit. **Retoucher** supprime un passage sans modifier l'enregistrement d'origine.
+
+- **Caler à l'écoute** : écoutez la voix et appuyez sur **Espace** à chaque étape.
+- **Importer des sons** : un fichier par diapositive, ou bout à bout.
+- **Fond sonore** : une musique qui baisse quand la voix parle.
+- **Reprendre de PowerPoint** : récupère une narration déjà enregistrée dans PowerPoint.
+
+### Ajouter des sous-titres
+
+**Créer depuis le script** découpe le texte en sous-titres. **Transcrire la voix** écrit ce qui est dit, avec un modèle téléchargé une fois à votre demande et utilisé sur votre ordinateur. Relisez toujours le résultat. Les fichiers WebVTT s'importent et s'exportent.
+
+## Ajouter des contenus
+
+Un contenu occupe une diapositive entière. Il se place sur une nouvelle diapositive ou à la place de celle qui est affichée. **Joindre un contenu** rattache un fichier créé à part.
+
+### Quiz
+
+![L'éditeur de quiz](quiz.png)
+
+1. Placez-vous sur la diapositive qui précède, puis cliquez sur **Quiz**.
+2. Ajoutez vos questions avec **+ Question**.
+3. Dans **Résultats**, réglez le seuil de réussite et ce que voit l'apprenant.
+4. Cliquez sur **Essayer le quiz**, puis sur **Enregistrer**.
+
+| Type de question | Ce que fait l'apprenant |
+|---|---|
+| Choix unique, choix multiples, vrai ou faux | Coche une ou plusieurs réponses |
+| Réponse courte, numérique | Écrit un mot ou un nombre |
+| Remise en ordre, association, classement | Déplace des éléments |
+| Texte à trous | Écrit, choisit dans une liste ou place des mots |
+| Zones sur image | Clique au bon endroit |
+| Échelle d'accord, rédaction | Donne son avis, sans note |
+| Information | Lit un texte entre deux questions |
+
+Les questions se rangent en **groupes** : un groupe peut en tirer quelques-unes au hasard. Chaque question a son barème, ses tentatives, son temps limite et ses commentaires. **Importer un tableau** ajoute des questions préparées dans un tableur ; partez du **Modèle de tableau**. **Exporter en PDF** crée une version papier.
+
+### Activité
+
+![L'éditeur d'activité](activite.png)
+
+Treize modèles sont proposés : volets, onglets, cartes à retourner, étapes, cycle, image commentée, frise chronologique, galerie, lexique, niveaux, tri par catégories, jeu à points et simulation de logiciel. Changer de modèle garde vos textes.
+
+- **Tri par catégories** : donnez à chaque élément sa catégorie. Deux catégories au moins sont nécessaires.
+- **Jeu à points** : chaque question a un thème et une valeur.
+- **Simulation** : ajoutez une capture d'écran par étape, puis tracez l'endroit où cliquer. Vous pouvez aussi demander un texte à saisir.
+
+### Dialogue
+
+![L'éditeur de dialogue](dialogue.png)
+
+Un dialogue est une suite de scènes. Dans chacune, un personnage parle et l'apprenant choisit une réponse. Glissez la pastille d'une réponse vers une scène pour les relier. Chaque réponse peut valoir des points, et chaque fin peut être réussie ou à reprendre. Les personnages sont dessinés dans Omegia ou créés à partir de photos ; dans ce cas, demandez l'accord écrit des personnes.
+
+### Livre
+
+![L'éditeur de livre](livre.png)
+
+Un PDF, un document Word ou une présentation devient un livre à feuilleter, avec sommaire et recherche. Si le document est numérisé, il ne contient que des images : décrivez les pages pour les personnes qui ne les voient pas.
+
+### Capture vidéo
+
+Choisissez l'écran, la caméra ou les deux, puis **Enregistrer**. Pendant la capture, `Ctrl + Maj + F9` met en pause et `Ctrl + Maj + F10` arrête. Au montage, glissez sur la frise pour choisir un passage, puis coupez-le. Les clics et les raccourcis deviennent des annotations modifiables ; les textes que vous tapez ne sont jamais relevés. **Insérer dans la diapositive** place la vidéo dans PowerPoint.
+
+### Page web
+
+Trois sources sont possibles : une adresse, un fichier HTML ou un code d'intégration. Cliquez sur **Vérifier l'adresse** : certaines pages refusent d'être affichées dans une autre, il faut alors choisir **Dans une nouvelle fenêtre**. Une vidéo en ligne se lit dans un module publié sur un site, pas dans un module ouvert depuis l'ordinateur.
+
+## Vérifier
+
+### Aperçu
+
+L'aperçu montre le module tel que le verra l'apprenant. La flèche du bouton permet de partir de la diapositive actuelle, de choisir quelques diapositives ou de simuler une tablette ou un téléphone.
+
+Omegia lit le fichier enregistré. Après une modification dans PowerPoint, enregistrez, puis cliquez sur **Actualiser l'aperçu**.
+
+### Fidélité
+
+Ce rapport dit comment chaque objet est repris. **Exact** : identique. **Approché** : une petite différence est possible. **En repli** : l'objet est affiché comme une image fournie par PowerPoint.
+
+### Contrôler
+
+Omegia cherche les oublis : lien cassé, question sans bonne réponse, image sans description, sous-titres absents. Une **erreur bloquante** empêche la publication. Un **avertissement** la permet.
+
+### Accessibilité
+
+- **Descriptions** : écrivez en une phrase ce que montre chaque image. Une image qui n'apporte rien se marque **Décorative**.
+- **Ordre de lecture** : numérotez les objets dans l'ordre où ils doivent être lus. **Écouter** fait entendre le résultat.
+- Suivez ensuite votre module au clavier seul, une fois en entier.
+
+![La fenêtre Ordre de lecture](ordre-de-lecture.png)
+
+### Habillage
+
+![L'habillage du lecteur](habillage.png)
+
+Choisissez un thème, vos couleurs, un logo et une disposition. Omegia signale un contraste insuffisant et propose une couleur proche. **Créer une disposition à partir de celle-ci** garde vos choix sous un nom ; une diapositive peut utiliser une autre disposition que le reste du cours.
+
+## Publier
+
+![La fenêtre Publier](publier.png)
+
+### Choisir la destination
+
+| Destination | Quand la choisir |
+|---|---|
+| Dossier (HTML5) | Site web, clé USB, dossier partagé |
+| SCORM 1.2 | Plateforme de formation, premier choix pour Moodle |
+| SCORM 2004 | Plateforme qui demande cette norme |
+| cmi5, xAPI | Plateforme reliée à une base de suivi (LRS) |
+| AICC | Plateforme ancienne, sans SCORM |
+
+Pour une plateforme, déposez le fichier ZIP tel quel. **Essayer dans la plateforme simulée** montre ce que le module transmet en SCORM.
+
+### Déposer le module sur Moodle
+
+1. Publiez en **SCORM 1.2**.
+2. Dans votre cours Moodle, activez le mode édition et ajoutez une activité **Paquetage SCORM**.
+3. Déposez le fichier ZIP et enregistrez.
+4. Ouvrez l'activité avec un compte d'étudiant pour vérifier la note.
+
+### Alléger le module
+
+**Poids des images** réduit les images trop grandes. Les originaux restent intacts dans votre projet. Au réglage **Léger**, relisez les captures d'écran : le texte fin peut devenir difficile à lire.
+
+### Mettre en ligne
+
+1. Dans **Mettre en ligne**, cliquez sur **Ajouter un serveur**.
+2. Recopiez les informations données par votre hébergeur. Préférez SFTP ou FTPS : en FTP simple, le mot de passe circule en clair.
+3. Cliquez sur **Essayer la connexion**. En SFTP, Omegia affiche l'empreinte du serveur la première fois : comparez-la à celle de votre hébergeur.
+4. Publiez, puis cliquez sur **Déposer le module**.
+
+Le mot de passe est rangé dans le coffre de Windows. **Préparer un e-mail** ouvre votre messagerie avec un message contenant l'adresse du module.
+
+### Protéger le module
+
+Un **mot de passe** chiffre tout le contenu. Personne ne peut le retrouver : notez-le. Les dates d'ouverture et la liste des sites autorisés freinent les accès, sans les empêcher tout à fait.
+
+### Cours en plusieurs langues
+
+1. **Traduire** exporte tous les textes dans un fichier XLIFF, lu par les logiciels de traduction.
+2. Avec le fichier traduit, Omegia crée une copie du cours dans l'autre langue.
+3. Dans **Publier**, cochez les langues à réunir. L'apprenant choisit la sienne au départ.
+
+Les voix enregistrées et les textes dessinés dans les images restent à refaire.
+
+### Cours en vidéo
+
+![Les réglages du cours en vidéo](cours-en-video.png)
+
+Tout le cours est enregistré dans un fichier MP4, voix et animations comprises. Les quiz et les activités y sont montrés dans leur état de départ. La fenêtre liste ce qui ne sera plus interactif.
+
+## Se faire aider par une IA
+
+L'assistant est facultatif et rien n'est branché au départ. Dans **Moteur d'IA**, choisissez entre un modèle installé chez vous et un service en ligne avec votre propre clé. Chaque page indique ce qui sera envoyé et à qui, avant votre clic.
+
+L'assistant peut proposer un plan de cours, des questions, une traduction, une description d'image ou une illustration. Relisez tout : une IA peut se tromper avec assurance. N'envoyez pas de données personnelles à un service en ligne sans en avoir le droit.
+
+## Sauvegarder et partager
+
+- **Historique des versions** garde des étapes de votre projet. Restaurez une version dans une copie pour comparer.
+- **Exporter une archive** réunit la présentation et son dossier dans un fichier. Votre collègue l'ouvre avec **Importer une archive**.
+- **Préférences** règle la langue, la fréquence de sauvegarde et le dossier de publication. Omegia n'envoie aucune statistique.
+
+## Dans le module
+
+![Le lecteur vu par l'apprenant](lecteur.png)
+
+| Touche | Action |
+|---|---|
+| Flèche droite, Page suivante | Étape ou diapositive suivante |
+| Flèche gauche, Page précédente | Étape ou diapositive précédente |
+| Maj + flèche | Diapositive suivante ou précédente, sans passer par les étapes |
+| K, ou Maj + Espace | Lecture ou pause |
+| R | Rejouer la diapositive |
+| J et L | Reculer, avancer |
+| Flèches haut et bas | Volume |
+| P | Plan |
+| N | Notes |
+| Début, Fin | Première, dernière diapositive |
+
+Les raccourcis à une seule lettre peuvent être désactivés dans les **Réglages du module**.
+
+## En cas de problème
+
+### L'onglet Omegia n'apparaît pas
+
+Fermez toutes les fenêtres PowerPoint, puis rouvrez-le. Si l'onglet manque encore, allez dans **Fichier > Options > Compléments**, choisissez **Compléments COM** en bas, cliquez sur **Atteindre** et cochez Omegia. En dernier recours, relancez l'installateur.
+
+### L'aperçu montre une ancienne version
+
+Enregistrez la présentation, puis actualisez l'aperçu.
+
+### Une diapositive n'est pas identique
+
+Ouvrez **Fidélité** : l'objet concerné y figure avec sa diapositive. Une animation peu courante peut souvent être remplacée par un effet simple.
+
+### Mes quiz ont disparu
+
+Le dossier `.loriot` n'est plus à côté de la présentation, ou l'un des deux a changé de nom. Remettez-les ensemble. Si la présentation a été copiée, Omegia propose de retrouver le projet.
+
+### Le module ne transmet pas la note
+
+Vérifiez que le quiz est de nature **Quiz noté**, que la destination est SCORM et que vous l'ouvrez avec un compte d'étudiant. **Essayer dans la plateforme simulée** montre si le problème vient du module ou de la plateforme.
+
+### Le micro ou la caméra ne répond pas
+
+Dans les paramètres de Windows, ouvrez **Confidentialité et sécurité**, puis autorisez les applications de bureau à utiliser le micro et la caméra. Fermez les logiciels qui s'en servent déjà.
+
+### Signaler un problème
+
+Décrivez ce que vous avez fait, avec la version de Windows et de PowerPoint, sur la page du projet : github.com/jinroh31-lgtm/omegia. Le journal d'Omegia aide à comprendre une erreur ; un bouton de la fenêtre **Aide** l'ouvre. Ne joignez pas de présentation confidentielle.

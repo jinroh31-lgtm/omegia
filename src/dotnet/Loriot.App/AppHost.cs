@@ -78,7 +78,7 @@ internal sealed partial class AppHost : IAppHandlers
         _autosave.Tick += (_, _) => Guard("autosauvegarde", () => _session?.AutosaveTick(_s.Lang == "fr" ? "sauvegarde automatique" : "autosave"));
         _autosave.Start();
         _ = Run("préchauffage", async () => await WebWindow.Env()); // objectif « fenêtre < 1 s »
-        if (showHome || _safe) ShowHome();
+        if (showHome || _safe) { ShowHome(); if (_prefs.Tutorial && !_safe) ShowTutorial(); }
     }
 
     public void Stop()
@@ -313,7 +313,7 @@ internal sealed partial class AppHost : IAppHandlers
             case "cmdHome": ShowHome(); break;
             case "cmdPreferences": ShowPreferences(); break;
             case "cmdAssistant": if (_link != null) OpenExisting(); OpenAssistant(); break;
-            case "cmdHelp": Window("help", () => new PanelWindow(_s, _s["help.title"], w => w.Text(_s["help.body", ("log", Log.File)]))); break;
+            case "cmdHelp": ShowHelp(); break;
             case "cmdProjectImport": ImportArchive(); break;
             case "tglDeviceDesktop": SetDevice("desktop"); break;
             case "tglDeviceTablet": SetDevice("tablet"); break;
@@ -430,10 +430,10 @@ internal sealed partial class AppHost : IAppHandlers
         var outDir = Path.Combine(root, Path.GetFileNameWithoutExtension(session.PresentationPath) + " - module");
         Window("publish", () =>
         {
-            var ctl = new PublishPageController(() => _conv?.Model, session.Document, new LateScene(() => _conv!), AppPaths.Web("player-runtime"), _s.Lang, new WindowsSpellChecker()) { ContentDir = session.DataDir, Versions = ct => LoadVersions(session.PresentationPath, session.Document, ct) };
+            var ctl = new PublishPageController(() => _conv?.Model, session.Document, new LateScene(() => _conv!), AppPaths.Web("player-runtime"), _s.Lang, new WindowsSpellChecker()) { Shrinker = ImageShrinker.For, ContentDir = session.DataDir, Versions = ct => LoadVersions(session.PresentationPath, session.Document, ct) };
             var w = new WebWindow(_s, _s["publish.title"], Page("publish"), null, 900, 760);
-            ctl.Post += w.Post;
-            w.Post(new JsonObject { ["type"] = "init", ["title"] = (string?)session.Document.Course["title"], ["outputDir"] = outDir }); w.Post(VersionsMessage(session)); w.Post(ProtectionSettings.State(session.Document));
+            ctl.Post += w.Post; var servers = new ServersController(new ServerBook(AppPaths.Root), _secrets, _s, w.Post);
+            w.Post(servers.State()); w.Post(new JsonObject { ["type"] = "init", ["quality"] = (string?)session.Document.Course["quality"], ["title"] = (string?)session.Document.Course["title"], ["outputDir"] = outDir }); w.Post(VersionsMessage(session)); w.Post(ProtectionSettings.State(session.Document));
             w.Message += m => _ = Run("publication", async () =>
             {
                 switch ((string?)m["type"])
@@ -443,6 +443,8 @@ internal sealed partial class AppHost : IAppHandlers
                     case "goto": await Goto((string?)m["slide"], ShapeId((string?)m["object"])); break;
                     case "version": case "addVersion": ChangeVersions(session, w, m); break;
                     case "password": case "protect": case "pickMark": ChangeProtection(session, w, m); break;
+                    case "server": await servers.HandleAsync(m, ctl.Last?.ModuleDir, ctl.Last?.ZipPath, _cts.Token); break;
+                    case "mail": Native.Open("mailto:?subject=" + Uri.EscapeDataString((string?)session.Document.Course["title"] ?? Path.GetFileNameWithoutExtension(session.PresentationPath)) + "&body=" + Uri.EscapeDataString(_s["mail.body", ("link", (string?)m["link"] ?? _s["mail.here"])])); break;
                     case "after": if (ctl.Last != null) await After((string?)m["action"], ctl.Last, w); break;
                 }
             });
@@ -471,11 +473,27 @@ internal sealed partial class AppHost : IAppHandlers
     }
 
     // ------------------------------------------------------------------ fenêtres WPF
+    /// <summary>Guide complet, hors ligne (F-187).</summary>
+    private void ShowHelp() => Window("help", () =>
+    {
+        var w = new WebWindow(_s, _s["help.title"], Page("help"), null, 1100, 780);
+        w.Message += m => Guard("aide", () => { switch ((string?)m["type"]) { case "tutorial": ShowTutorial(); break; case "pdf": Native.Open(Path.Combine(AppPaths.Web("app-ui"), "help", "Guide-Omegia.pdf")); break; case "log": if (File.Exists(Log.File)) Native.Open(Log.File); else w.Say(_s["help.noLog"]); break; } });
+        return w;
+    });
+
+    /// <summary>Cours d'accueil fait avec Omegia : ouvert au démarrage tant qu'il n'est ni fini ni décoché.</summary>
+    private void ShowTutorial() => Window("tutorial", () =>
+    {
+        var w = new WebWindow(_s, _s["tutorial.title"], Page("tutorial"), AppPaths.Web("tutoriel"), 1180, 820); w.Post(new JsonObject { ["type"] = "init", ["again"] = _prefs.Tutorial });
+        w.Message += m => Guard("cours d'accueil", () => { switch ((string?)m["type"]) { case "again": _prefs.Tutorial = (bool?)m["on"] ?? false; _prefs.Save(AppPaths.Root); break; case "help": ShowHelp(); break; case "close": w.Close(); break; } });
+        return w;
+    });
+
     private void ShowHome() => Window("home", () => new PanelWindow(_s, _s["home.title"], w =>
     {
         if (_safe) w.Text(_s["recovery.safeMode"]);
         if (_prefs.CorruptBackup != null) w.Text(_s["prefs.corrupt", ("file", _prefs.CorruptBackup)]);
-        w.Heading(_s["home.create"]);
+        w.Action(_s["tutorial.open"], ShowTutorial); w.Action(_s["help.title"], ShowHelp); w.Heading(_s["home.create"]);
         var host = OneDriveMounts.HostInstalled();
         foreach (var t in EditorCatalog.Discover(Path.Combine(AppPaths.Bin, "editors"), Loriot.AddIn.RibbonModel.Delivered, _safe))
             w.Action(_s.Lang == "fr" ? t.LabelFr : t.LabelEn, () => { if (t.Id == "course") PickPresentation(w); }, t.Id == "course" && host);

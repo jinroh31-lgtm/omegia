@@ -14,6 +14,8 @@ public sealed class Preferences
     public int HistoryQuotaMb { get; set; } = 200;
     public string PublishFolder { get; set; } = "";
     public string Quality { get; set; } = "standard";
+    /// <summary>Ouvrir le cours d'accueil au démarrage.</summary>
+    public bool Tutorial { get; set; } = true;
     public List<string> Recent { get; set; } = new();
     public string? CorruptBackup { get; private set; }
 
@@ -37,7 +39,7 @@ public sealed class Preferences
     public JsonObject ToJson() => new()
     {
         ["format"] = "omegia.preferences", ["version"] = 1, ["language"] = Language, ["autosaveMinutes"] = AutosaveMinutes,
-        ["historyQuotaMb"] = HistoryQuotaMb, ["publishFolder"] = PublishFolder, ["quality"] = Quality,
+        ["historyQuotaMb"] = HistoryQuotaMb, ["publishFolder"] = PublishFolder, ["quality"] = Quality, ["tutorial"] = Tutorial,
         ["recent"] = new JsonArray(Recent.Select(r => (JsonNode)r).ToArray()),
     };
 
@@ -50,7 +52,7 @@ public sealed class Preferences
             AutosaveMinutes = Math.Clamp((int?)o["autosaveMinutes"] ?? 1, 1, 60),
             HistoryQuotaMb = Math.Clamp((int?)o["historyQuotaMb"] ?? 200, 10, 10_000),
             PublishFolder = (string?)o["publishFolder"] ?? "",
-            Quality = (string?)o["quality"] ?? "standard",
+            Quality = (string?)o["quality"] ?? "standard", Tutorial = (bool?)o["tutorial"] ?? true,
         };
         if (o["recent"] is JsonArray a) p.Recent = a.Select(x => (string?)x).OfType<string>().Take(20).ToList();
         return p;

@@ -4,7 +4,7 @@
 import { Engine, LRT, sequenceEnd, type EngineEvent } from '@loriot/engine';
 import type { Action, CoursePayload, SlidePayload } from '@loriot/model-types';
 import { EMU_PER_PX } from '@loriot/model-types';
-import { type InteractionRecord, decodeState, encodeWithinBudget, findApi, pickNewest, launchParams, ScormSession, SUSPEND_LIMIT, XapiSession, type LmsSession, type Outcome, type ResumeState } from '@loriot/lms';
+import { AiccSession, aiccParams, type InteractionRecord, decodeState, encodeWithinBudget, findApi, pickNewest, launchParams, ScormSession, SUSPEND_LIMIT, XapiSession, type LmsSession, type Outcome, type ResumeState } from '@loriot/lms';
 import type { PublishedNarration } from '@loriot/narration';
 import { choices, DialogueView, type DialogueFile, type DialogueResult, type DialogueSaved, type Step } from '@loriot/dialogue';
 import { BookView, type BookFile, type BookSaved } from '@loriot/book';
@@ -12,7 +12,7 @@ import { ActivityView, type ActivityFile, type ActivitySaved } from '@loriot/act
 import { interactions, QuizView, type QuizFile, type QuizResult, type QuizRun, type QuizSaved } from '@loriot/quiz';
 import { defaultConfig, type SlideContent, type ContentTarget, type PlayerConfig, type SlideSettings } from './config';
 import { Logic, LogicView, type LogicFile, type LogicSaved } from './logic';
-import { DocsPanel, WebLayer, type WebItem } from './attach';
+import { docsName, DocsPanel, WebLayer, type WebItem } from './attach';
 import { NotesPanel } from './notes';
 import { Thumbs } from './thumbs';
 import { SpeakerView } from './speaker';
@@ -360,8 +360,8 @@ export class Shell {
   private toggleNotes(on = !!this.notes?.root.hidden) { if (!this.notes) return; this.notes.root.hidden = !on; this.root.classList.toggle('has-notes', on); this.notesBtn!.setAttribute('aria-expanded', String(on)); this.layout(); if (on) this.notes.focus(); else this.notesBtn!.focus(); }
   private docs: DocsPanel | null = null; private docsBtn: HTMLButtonElement | null = null;
   private docsControl(): HTMLElement[] {
-    const l = this.cfg.docs; if (!l?.length) return []; const b = (this.docsBtn = this.button('lp-docs-btn', this.t('docs'), () => this.toggleDocs(), 'docs')); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'lp-docs');
-    this.docs = new DocsPanel(l, this.t, this.cfg.lang, { prefix: this.langs ? this.langs.cur.dir + '/' : '', close: this.button('lp-outline-close', this.t('docs.close'), () => this.toggleDocs(false), 'close'), secret: LRT.vault ? (p, n) => void this.secretFile(p, n) : undefined, toggle: o => this.toggleDocs(o) }); return [b];
+    const l = this.cfg.docs ?? [], g = this.cfg.glossary ?? []; if (!l.length && !g.length) return []; const b = (this.docsBtn = this.button('lp-docs-btn', docsName(l.length > 0, g.length > 0, this.t), () => this.toggleDocs(), 'docs')); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'lp-docs');
+    this.docs = new DocsPanel(l, this.t, this.cfg.lang, { glossary: g, fill: t => this.fill(t), prefix: this.langs ? this.langs.cur.dir + '/' : '', close: this.button('lp-outline-close', this.t('docs.close'), () => this.toggleDocs(false), 'close'), secret: LRT.vault ? (p, n) => void this.secretFile(p, n) : undefined, toggle: o => this.toggleDocs(o) }); return [b];
   }
   private toggleDocs(on = !!this.docs?.root.hidden) { if (!this.docs) return; if (on && !this.root.dataset.pin && !this.outline.hidden) this.toggleOutline(false); this.docs.open(on); this.docsBtn!.setAttribute('aria-expanded', String(on)); if (!on) this.docsBtn!.focus(); }
 
@@ -805,7 +805,7 @@ export class Shell {
       for (const [k, m] of this.memo) if (k !== this.nav.slides[i].key) memo.push([k, m.step, m.triggers]);
       const cur = p.state(); memo.push([this.nav.slides[i].key, cur.step, cur.triggers]);
       const st: ResumeState = { v: this.cfg.structureVersion, s: this.nav.slides[i].key, k: cur.step, seen: [...this.nav.seen], memo, seq: ++this.seq, ...(this.quizzes.size || this.logic?.saved() ? { x: { ...(this.quizzes.size ? { q: Object.fromEntries(this.quizzes) } : {}), ...(this.logic?.saved() ? { l: this.logic.saved() } : {}) } } : {}) };
-      const budget = this.langs ? this.langs.budget : this.lms ? (SUSPEND_LIMIT as Record<string, number>)[this.cfg.lms!.standard] ?? 1_000_000 : 1_000_000;
+      const budget = this.langs ? this.langs.budget : this.lms ? (SUSPEND_LIMIT as Record<string, number>)[this.cfg.lms!.standard === 'aicc' ? 'scorm12' : this.cfg.lms!.standard] ?? 1_000_000 : 1_000_000;
       const { data } = await encodeWithinBudget(st, budget);
       if (this.langs) this.langs.write(st.s, data, this.cfg.resume !== 'off');
       else if (this.lms) this.lms.saveProgress(st.s, data);
@@ -837,6 +837,7 @@ const safeName = (s: string) => s.normalize('NFD').replace(/\p{Mn}/gu, '').repla
 export async function openSession(c: PlayerConfig['lms'], o: { projectId: string; structureVersion: string; onConnectionLost: () => void }, title: string, lang: string): Promise<LmsSession | null> {
   if (!c) return null; const common = { ...o, storage: safeStorage() }; let s: LmsSession;
   if (c.standard === 'xapi' || c.standard === 'cmi5') { const launch = launchParams(window.location.search, c.standard, c.activity ?? ''); if (!launch) return null; s = new XapiSession({ ...common, launch, title, lang }); }
+  else if (c.standard === 'aicc') { const launch = aiccParams(window.location.search, window.location.href); if (!launch) return null; s = new AiccSession({ ...common, launch, policy: { onPass12: c.onPass12 ?? 'passed', onFail12: c.onFail12 ?? 'failed' } }); }
   else { const api = findApi(window, c.standard); if (!api) return null; s = new ScormSession(api, { ...common, standard: c.standard, policy: { onPass12: c.onPass12 ?? 'passed', onFail12: c.onFail12 ?? 'failed' } }); }
   return (await s.initialize()) ? s : null;
 }

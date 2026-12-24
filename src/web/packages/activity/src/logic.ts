@@ -20,10 +20,17 @@ export function tree(items: Item[]): Node[] {
 export const numberOf = (i: number, k: ActivityFile['numbering']) => { if (k === 'none') return ''; if (k === 'num') return String(i + 1); let s = ''; for (let n = i + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };
 /** Contenus que le nouveau modèle n'affiche pas (F-097) : gardés dans le fichier, signalés avant confirmation. */
 export function lost(f: ActivityFile, to: ModelDef): Need[] {
-  const has: Record<Need, boolean> = { image: !!f.image, position: f.items.some(i => i.x !== undefined), when: f.items.some(i => i.when?.trim()), group: f.items.some(i => i.group?.trim()), level: f.items.some(i => i.level) };
+  const has: Record<Need, boolean> = { image: !!f.image, position: f.items.some(i => i.x !== undefined), when: f.items.some(i => i.when?.trim()), group: f.items.some(i => i.group?.trim()), level: f.items.some(i => i.level), bin: false, points: f.items.some(i => i.points !== undefined), zone: f.items.some(i => i.zone) };
+  if (to.needs?.includes('bin')) has.group = false;
   return (Object.keys(has) as Need[]).filter(k => has[k] && !to.needs?.includes(k) && k !== 'position');
 }
 
+/** Catégories dans l'ordre où elles apparaissent. */
+export const bins = (items: Item[]) => [...new Set(items.map(i => i.group?.trim() ?? '').filter(Boolean))];
+/** Ordre mélangé mais toujours le même pour une activité : la reprise retrouve les cartes à leur place. */
+export const mixed = <T extends { id: string }>(l: T[], seed: string): T[] => { const h = (s: string) => { let n = 2166136261; for (const c of seed + s) n = Math.imul(n ^ c.codePointAt(0)!, 16777619); return n >>> 0; }; return [...l].sort((a, b) => h(a.id) - h(b.id)); };
+/** Saisie attendue : casse, accents et espaces en trop sans importance. */
+export const sameText = (a: string, b: string) => fold(a).trim().replace(/\s+/g, ' ') === fold(b).trim().replace(/\s+/g, ' ');
 export interface Problem { level: 'error' | 'warning'; code: string; item?: string; args?: Record<string, string | number> }
 export function check(f: ActivityFile, m: ModelDef): Problem[] {
   const p: Problem[] = [], add = (level: Problem['level'], code: string, item?: string, args?: Problem['args']) => p.push({ level, code, item, args });
@@ -31,9 +38,12 @@ export function check(f: ActivityFile, m: ModelDef): Problem[] {
   const names = new Map<string, number>(); f.items.forEach(i => names.set(fold(i.title.trim()), (names.get(fold(i.title.trim())) ?? 0) + 1));
   f.items.forEach((i, k) => {
     if (!i.title.trim()) add('error', 'noTitle', i.id); else if (m.sort && names.get(fold(i.title.trim()))! > 1) add('warning', 'twice', i.id);
-    if (!i.text.trim() && !i.media) add('warning', 'noText', i.id); if (i.media?.kind === 'image' && !i.media.alt?.trim()) add('warning', 'mediaAlt', i.id); if (i.media && i.media.kind !== 'image' && !i.media.alt?.trim()) add('warning', 'transcript', i.id);
+    if (m.needs?.includes('bin') && !i.group?.trim()) add('error', 'noBin', i.id);
+    if (m.view === 'sim') { if (i.media?.kind !== 'image') add('error', 'noShot', i.id); else if (!i.zone) add('error', 'noZone', i.id); }
+    if (!['sort', 'sim'].includes(m.view) && !i.text.trim() && !i.media) add('warning', 'noText', i.id); if (i.media?.kind === 'image' && !i.media.alt?.trim()) add('warning', 'mediaAlt', i.id); if (i.media && i.media.kind !== 'image' && !i.media.alt?.trim()) add('warning', 'transcript', i.id);
     if (m.needs?.includes('position')) { if (i.x === undefined || i.y === undefined) add('error', 'noPlace', i.id); else if (f.items.some((o, j) => j < k && o.x !== undefined && Math.hypot(o.x - i.x!, (o.y ?? 0) - i.y!) < 0.03)) add('warning', 'close', i.id); }
   });
+  if (m.needs?.includes('bin') && f.items.length && bins(f.items).length < 2) add('error', 'oneBin');
   const t = f.theme; if (t && isHex(t.accent) && contrast(t.accent, isHex(t.background) ? t.background : '#FCFEFE') < 3) add('warning', 'contrast'); return p;
 }
 export const mediaRefs = (f: ActivityFile): MediaRef[] => [f.image, ...f.items.map(i => i.media)].filter((m): m is MediaRef => !!m);

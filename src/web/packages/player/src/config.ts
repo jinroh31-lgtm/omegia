@@ -54,7 +54,7 @@ export interface PlayerConfig {
   /** réussite du module (F-147) : tous les quiz notés réussis, ou moyenne ; pré-test dont la réussite achève le module */
   success?: { kind: 'all' | 'average'; percent?: number; pretest?: SlideKey };
   completion: { kind: 'none' | 'slides'; count?: number; percent?: number };
-  lms?: { standard: 'scorm12' | 'scorm2004' | 'xapi' | 'cmi5'; activity?: string; onPass12?: 'passed' | 'completed'; onFail12?: 'failed' | 'incomplete' };
+  lms?: { standard: 'scorm12' | 'scorm2004' | 'xapi' | 'cmi5' | 'aicc'; activity?: string; onPass12?: 'passed' | 'completed'; onFail12?: 'failed' | 'incomplete' };
   linkTarget: '_self' | '_blank' | '_parent' | '_top';
   labels: Record<string, string>;
   /** vitesse de lecture au choix de l'apprenant (F-130) ; oui par défaut */ speed?: boolean;
@@ -63,6 +63,7 @@ export interface PlayerConfig {
   /** filigrane (F-144) */ mark?: { src: string; pos: 'tl' | 'tr' | 'bl' | 'br' | 'c'; opacity: number; alt: string; link?: string };
   /** fiches d'intervenants (F-061) */ speakers?: Record<string, Speaker>;
   /** documents et liens d'accompagnement (F-060) */ docs?: DocItem[];
+  /** glossaire du cours (F-216) */ glossary?: { term: string; text: string }[];
   /** habillage (F-136) ; absent : celui d'origine, clair ou sombre selon le poste */ look?: Look;
   /** variables, états et conditions (F-200) */ logic?: LogicFile;
   music?: PublishedMusic[]; camera?: CameraView; captions?: Captions;

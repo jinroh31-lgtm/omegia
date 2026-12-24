@@ -1,0 +1,44 @@
+{
+ "format": "omegia.activity",
+ "version": 1,
+ "id": "act-sorting",
+ "title": "Trier ses déchets",
+ "lang": "fr",
+ "model": "sorting",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "t0",
+   "title": "Bouteille en verre",
+   "text": "Sans le bouchon.",
+   "group": "Verre"
+  },
+  {
+   "id": "t1",
+   "title": "Journal",
+   "text": "",
+   "group": "Papier"
+  },
+  {
+   "id": "t2",
+   "title": "Bocal",
+   "text": "",
+   "group": "Verre"
+  },
+  {
+   "id": "t3",
+   "title": "Carton",
+   "text": "Aplati, il prend moins de place.",
+   "group": "Papier"
+  },
+  {
+   "id": "t4",
+   "title": "Épluchures",
+   "text": "Elles font du compost.",
+   "group": "Biodéchets"
+  }
+ ]
+}

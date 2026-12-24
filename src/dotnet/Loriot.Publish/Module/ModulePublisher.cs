@@ -33,6 +33,8 @@ public sealed class PublishOptions
     /// <summary>Applique mot de passe, dates et domaines du projet (F-144) : publication seulement, jamais l'aperçu ni la vidéo.</summary>
     public bool Protect { get; init; }
     public bool ConfirmNonEmpty { get; init; }
+    /// <summary>Allège une image (F-143) : nom, octets → octets plus légers dans le même format, ou null pour garder l'original.</summary>
+    public Func<string, byte[], byte[]?>? Shrink { get; init; }
     public bool IndexNotes { get; init; }
     public string ToolVersion { get; init; } = "0.1.0";
     public IReadOnlyList<string> RuntimeLicences { get; init; } = Array.Empty<string>();
@@ -42,7 +44,11 @@ public sealed class PublishOptions
 public sealed record CourseVersion(JsonObject Model, ProjectDocument Project, ISceneProvider Scene, string? ContentDir, string? PresentationDir, string? Title = null);
 internal sealed record Assembled(string Lang, string Title, ProjectDocument Project, SortedDictionary<string, byte[]> Files, bool Graded, string Structure, bool Online = false);
 
-public sealed record PublishResult(string ModuleDir, string? ZipPath, int Written, int Unchanged, int Removed, long Bytes, TimeSpan Duration, IReadOnlyList<string> Notes);
+public sealed record PublishResult(string ModuleDir, string? ZipPath, int Written, int Unchanged, int Removed, long Bytes, TimeSpan Duration, IReadOnlyList<string> Notes)
+{
+    /// <summary>Octets gagnés sur les images par le réglage de qualité.</summary>
+    public long Saved { get; init; }
+}
 
 public sealed class PublishRefusedException(string code, string detail) : Exception(code + " : " + detail)
 {
@@ -87,22 +93,28 @@ public sealed class ModulePublisher
             LanguagePack.Merge(files, all, project, o.Lms);
         }
         var (title, lang) = (main.Title, main.Lang);
+        long saved = 0;
+        if (o.Shrink != null) foreach (var (name, bytes) in files.Where(f => f.Value.Length > 40_000 && Path.GetExtension(f.Key).ToLowerInvariant() is ".jpg" or ".jpeg" or ".png").ToList())
+        {
+            ct.ThrowIfCancellationRequested(); if (o.Shrink(name, bytes) is { Length: > 0 } lighter && lighter.Length < bytes.Length * 0.9) { saved += bytes.Length - lighter.Length; files[name] = lighter; }
+        }
         var locked = o.Protect && Protection.Apply(files, project, lang);
 
         // ---- lanceur (zone de l'auteur préservée à la republication)
         var author = ReadAuthorZone(Path.Combine(o.OutputDir, "index.html"));
-        files["index.html"] = Encoding.UTF8.GetBytes(IndexHtml(locked && Protection.HasPassword(project) ? lang.StartsWith("fr", StringComparison.OrdinalIgnoreCase) ? "Module protégé" : "Protected module" : title, lang, R("boot"), R("lrt"), R("css"), caps, author, ActivityPackage.Is(o.Lms), multi, locked, all.Any(a => WebContent.HasRemote(a.Project) || a.Online)));
+        files["index.html"] = Encoding.UTF8.GetBytes(IndexHtml(locked && Protection.HasPassword(project) ? lang.StartsWith("fr", StringComparison.OrdinalIgnoreCase) ? "Module protégé" : "Protected module" : title, lang, R("boot"), R("lrt"), R("css"), caps, author, ActivityPackage.Is(o.Lms) || o.Lms == LmsTarget.Aicc, multi, locked, all.Any(a => WebContent.HasRemote(a.Project) || a.Online)));
 
         // ---- SCORM
         string? zip = null;
         if (o.Lms != LmsTarget.None)
         {
-            var meta = new ScormMetadata(o.Identifier ?? ("EAPS-" + project.ProjectId), title, title, o.Description, o.Keywords, lang);
+            var meta = new ScormMetadata(o.Identifier ?? ("OMEG-" + project.ProjectId), title, title, o.Description, o.Keywords, lang);
             if (ActivityPackage.Is(o.Lms))
             {
                 var graded = all.All(x => x.Graded);   // « réussi » n'est exigé que si toutes les langues comportent une évaluation
                 var (name, doc) = ActivityPackage.Build(o.Lms, meta, ActivityPackage.ActivityId(project.ProjectId), graded); files[name] = Xml(doc);
             }
+            else if (o.Lms == LmsTarget.Aicc) foreach (var (name, bytes) in AiccPackage.Files(meta, "Omegia")) files[name] = bytes;
             else
             {
             ScormManifest.SanitizeId(meta.Identifier, out var changed);
@@ -130,7 +142,7 @@ public sealed class ModulePublisher
             zip = Path.Combine(Path.GetDirectoryName(full)!, Path.GetFileName(full) + ".zip");
             WriteZip(zip, files);
         }
-        return new PublishResult(full, zip, written, unchanged, removed, files.Values.Sum(b => (long)b.Length), sw.Elapsed, notes);
+        return new PublishResult(full, zip, written, unchanged, removed, files.Values.Sum(b => (long)b.Length), sw.Elapsed, notes) { Saved = saved };
     }
 
     /// <summary>Une langue du cours : ses diapositives, ses réglages et son contenu, rangés dans `files`.</summary>
@@ -174,7 +186,7 @@ public sealed class ModulePublisher
             if (set != null) QuizContent.AddTo(files, v.ContentDir, set, notes);
             foreach (var f in LinkedFiles(s).Where(f => !rel.Contains(f))) CopyLinked(f, v.PresentationDir, files, notes);
         }
-        var std = o.Lms switch { LmsTarget.Scorm12 => "scorm12", LmsTarget.None => null, LmsTarget.Xapi => "xapi", LmsTarget.Cmi5 => "cmi5", _ => "scorm2004" };
+        var std = o.Lms switch { LmsTarget.Scorm12 => "scorm12", LmsTarget.None => null, LmsTarget.Xapi => "xapi", LmsTarget.Cmi5 => "cmi5", LmsTarget.Aicc => "aicc", _ => "scorm2004" };
         var course = new JsonObject
         {
             ["format"] = "loriot.course", ["version"] = 1, ["title"] = title, ["lang"] = lang, ["product"] = "Omegia",
@@ -184,7 +196,7 @@ public sealed class ModulePublisher
         NarrationContent.AddTo(files, v.ContentDir, NarrationContent.Load(v.ContentDir), slides.Select(s => (string)s["key"]!).ToList(), notes);
         files["data/course.js"] = Put("course", course);
         var cfg = PlayerConfigBuilder.Build(v.Project, slides, std, lang, v.ContentDir); var owner = o.Mark ?? (v.Project, v.ContentDir); if (Protection.Mark(owner.Project, owner.ContentDir, files, notes) is { } mark) cfg["mark"] = mark; if (LookContent.Config(owner.Project, owner.ContentDir, LookContent.Deck(v.Model), files, notes) is { } look) cfg["look"] = look;
-        if (docs.Count > 0) cfg["docs"] = docs;
+        if (docs.Count > 0) cfg["docs"] = docs; if (GlossaryContent.Clean(v.Project.Course["glossary"] as JsonArray, true) is { Count: > 0 } gloss) cfg["glossary"] = gloss;
         SpeakerContent.Config(v.Project, slides.Select(s => (string)s["key"]!), v.ContentDir, cfg, files, notes);
         foreach (var sl in slides) if (WebContent.Config(v.Project, (string)sl["key"]!, v.ContentDir, files, notes, v.Model, sl) is { Count: > 0 } web) { var key = (string)sl["key"]!; var at = (JsonObject)cfg["slides"]!; if (at[key] is not JsonObject one) at[key] = one = new JsonObject(); one["web"] = web; }
         files["data/player.js"] = Put("player", cfg);

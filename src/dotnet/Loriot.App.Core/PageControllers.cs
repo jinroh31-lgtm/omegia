@@ -133,6 +133,9 @@ public sealed class PublishPageController
     public string? ContentDir { get; init; }
     /// <summary>Autres langues à mettre dans le module (F-156), converties au moment du contrôle ou de la publication.</summary>
     public Func<CancellationToken, Task<IReadOnlyList<CourseVersion>>>? Versions { get; init; }
+    /// <summary>Allègement des images (F-143) selon le préréglage : côté le plus long et qualité.</summary>
+    public Func<int, int, Func<string, byte[], byte[]?>>? Shrinker { get; init; }
+    public static (int Side, int Quality)? Preset(string? q) => q switch { "balanced" => (2560, 82), "light" => (1600, 68), _ => null };
     public event Action<JsonObject>? Post;
     public PublishResult? Last { get; private set; }
 
@@ -141,14 +144,14 @@ public sealed class PublishPageController
 
     public static LmsTarget Target(string? s) => s switch
     {
-        "scorm12" => LmsTarget.Scorm12, "xapi" => LmsTarget.Xapi, "cmi5" => LmsTarget.Cmi5, "scorm2004-2" => LmsTarget.Scorm2004Second, "scorm2004-3" => LmsTarget.Scorm2004Third, "scorm2004-4" => LmsTarget.Scorm2004Fourth, _ => LmsTarget.None,
+        "scorm12" => LmsTarget.Scorm12, "xapi" => LmsTarget.Xapi, "cmi5" => LmsTarget.Cmi5, "aicc" => LmsTarget.Aicc, "scorm2004-2" => LmsTarget.Scorm2004Second, "scorm2004-3" => LmsTarget.Scorm2004Third, "scorm2004-4" => LmsTarget.Scorm2004Fourth, _ => LmsTarget.None,
     };
 
     public async Task HandleAsync(JsonObject msg, string presentationDir, CancellationToken ct)
     {
         var model = _model();
         if (model == null) { Post?.Invoke(new JsonObject { ["type"] = "error", ["code"] = "noModel" }); return; }
-        var target = Target((string?)msg["target"]);
+        var target = Target((string?)msg["target"]); if ((string?)msg["quality"] is { } q) { if (q is "balanced" or "light") _doc.Course["quality"] = q; else (_doc.Course as JsonObject)?.Remove("quality"); }
         var outDir = (string?)msg["outputDir"] ?? Path.Combine(presentationDir, "publication");
         var issues = PrePublishCheck.Run(model, _doc, new CheckContext { Lms = target, PresentationDir = presentationDir, OutputDir = outDir, Spell = _spell, ContentDir = ContentDir });
         var order = _doc.Slides.Select(kv => kv.Key).ToList();
@@ -170,14 +173,14 @@ public sealed class PublishPageController
             var sel = msg["slides"] is JsonArray a ? a.Select(x => (string?)x).OfType<string>().ToList() : null;
             Last = await Task.Run(() => new ModulePublisher(_scene).Publish(model, _doc, new PublishOptions
             {
-                Versions = versions, Protect = true,
+                Versions = versions, Protect = true, Shrink = Preset((string?)_doc.Course["quality"]) is { } pre ? Shrinker?.Invoke(pre.Side, pre.Quality) : null,
                 OutputDir = outDir, RuntimeDir = _runtimeDir, Lms = target, PresentationDir = presentationDir, SlideSelection = sel, ContentDir = ContentDir,
                 Title = (string?)msg["title"], ConfirmNonEmpty = (bool?)msg["confirmNonEmpty"] ?? false,
             }, ct), ct).ConfigureAwait(false);
             Post?.Invoke(new JsonObject
             {
-                ["type"] = "done", ["moduleDir"] = Last.ModuleDir, ["zip"] = Last.ZipPath, ["bytes"] = Last.Bytes, ["ms"] = (long)Last.Duration.TotalMilliseconds,
-                ["written"] = Last.Written, ["unchanged"] = Last.Unchanged, ["issues"] = list, ["canZip"] = target == LmsTarget.None, ["canSim"] = target != LmsTarget.None && !ActivityPackage.Is(target),
+                ["type"] = "done", ["moduleDir"] = Last.ModuleDir, ["zip"] = Last.ZipPath, ["bytes"] = Last.Bytes, ["saved"] = Last.Saved, ["ms"] = (long)Last.Duration.TotalMilliseconds,
+                ["written"] = Last.Written, ["unchanged"] = Last.Unchanged, ["issues"] = list, ["canZip"] = target == LmsTarget.None, ["canSim"] = target is not (LmsTarget.None or LmsTarget.Aicc) && !ActivityPackage.Is(target),
             });
         }
         catch (PublishRefusedException e) { Post?.Invoke(new JsonObject { ["type"] = "refused", ["code"] = e.Code, ["detail"] = e.Detail }); }

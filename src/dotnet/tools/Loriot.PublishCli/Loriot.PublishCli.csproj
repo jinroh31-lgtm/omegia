@@ -6,5 +6,5 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>omegia-publish</AssemblyName>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="..\..\Loriot.Publish\Loriot.Publish.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\..\Loriot.Publish\Loriot.Publish.csproj" /><ProjectReference Include="..\..\Loriot.Convert\Loriot.Convert.csproj" /></ItemGroup>
 </Project>

@@ -69,10 +69,19 @@ export class WebLayer {
 }
 
 /** Panneau « Documents » : des liens ordinaires, que chacun ouvre, copie ou enregistre comme il en a l'habitude. */
+/** Nom du bouton et du panneau selon ce que le cours contient. */
+export const docsName = (docs: boolean, terms: boolean, t: T) => t(docs && terms ? 'docs.both' : terms ? 'glossary' : 'docs');
+/** Glossaire du cours : ordre alphabétique de la langue, recherche sans accent ni casse dans les termes et les définitions. */
+function glossary(list: { term: string; text: string }[], t: T, lang: string, titled: boolean, fill: (t: string) => string): HTMLElement[] {
+  const flat = (s: string) => s.normalize('NFD').replace(/\p{Mn}/gu, '').toLocaleLowerCase(lang), dl = mk('dl', 'lp-gl'), none = mk('p', 'lp-gl-0', { role: 'status' }), box = mk('input', 'lp-gl-q', { type: 'search', 'aria-label': t('glossary.search'), placeholder: t('glossary.search') }) as HTMLInputElement;
+  const rows = [...list].sort((a, b) => a.term.localeCompare(b.term, lang, { sensitivity: 'base' })).map(g => { const d = mk('div'), text = fill(g.text); d.append(mk('dt', '', {}, fill(g.term)), mk('dd', '', {}, text)); dl.appendChild(d); return { d, k: flat(g.term + ' ' + text) }; });
+  box.addEventListener('input', () => { const q = flat(box.value.trim()); let n = 0; for (const x of rows) { x.d.hidden = !!q && !x.k.includes(q); if (!x.d.hidden) n++; } none.textContent = n ? '' : t('outline.noResult', { q: box.value.trim() }); });
+  return [...(titled ? [mk('h3', 'lp-gl-t', {}, t('glossary'))] : []), ...(list.length > 6 ? [box] : []), dl, none];
+}
 export class DocsPanel {
   readonly root: HTMLElement; private title: HTMLElement;
-  constructor(items: DocItem[], t: T, lang: string, o: { prefix: string; close: HTMLButtonElement; secret?: (path: string, name: string) => void; toggle: (open: boolean) => void }) {
-    this.root = mk('section', 'lp-outline lp-docs', { id: 'lp-docs', 'aria-label': t('docs'), hidden: '' }); this.title = mk('h2', 'lp-outline-title', { tabindex: '-1' }, t('docs')); const list = mk('ul', 'lp-outline-list');
+  constructor(items: DocItem[], t: T, lang: string, o: { glossary: { term: string; text: string }[]; fill: (t: string) => string; prefix: string; close: HTMLButtonElement; secret?: (path: string, name: string) => void; toggle: (open: boolean) => void }) {
+    const name0 = docsName(items.length > 0, o.glossary.length > 0, t); this.root = mk('section', 'lp-outline lp-docs', { id: 'lp-docs', 'aria-label': name0, hidden: '' }); this.title = mk('h2', 'lp-outline-title', { tabindex: '-1' }, name0); const list = mk('ul', 'lp-outline-list');
     for (const d of items) {
       const li = mk('li'), name = d.name ?? d.path?.split('/').pop() ?? '', ext = /\.([a-z0-9]{1,6})$/i.exec(name)?.[1].toUpperCase(); let a: HTMLElement;
       if (d.url) { if (!/^https?:\/\//i.test(d.url)) continue; a = mk('a', 'lp-outline-link', { href: d.url, target: '_blank', rel: 'noopener noreferrer' }); }
@@ -81,7 +90,7 @@ export class DocsPanel {
       let host = ''; if (d.url) try { host = new URL(d.url).hostname; } catch { continue; }
       a.append(mk('span', 'lp-docs-t', {}, d.title || name || host), mk('span', 'lp-docs-i', {}, d.url ? host : [ext, d.size ? weight(d.size, lang) : ''].filter(Boolean).join(' · ')), mk('span', 'lp-sr', {}, ' ' + t('link.external'))); li.appendChild(a); list.appendChild(li);
     }
-    this.root.append(this.title, o.close, list); this.root.addEventListener('click', e => e.stopPropagation()); this.root.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); o.toggle(false); } });
+    this.root.append(this.title, o.close); if (items.length) this.root.append(list); if (o.glossary.length) this.root.append(...glossary(o.glossary, t, lang, items.length > 0, o.fill)); this.root.addEventListener('click', e => e.stopPropagation()); this.root.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); o.toggle(false); } });
   }
   open(on: boolean) { this.root.hidden = !on; if (on) this.title.focus(); }
 }

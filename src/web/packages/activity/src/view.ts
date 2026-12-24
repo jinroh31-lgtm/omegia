@@ -1,7 +1,7 @@
 // Affichage d'une activité : cinq présentations, un seul suivi. Tout est en nœuds ; aucun HTML d'auteur n'est interprété.
 import { captions, plain, rich, themeVars, type MediaRef } from '@loriot/quiz';
 import { label } from './labels';
-import { initial, matches, numberOf, ordered, tree, type Node } from './logic';
+import { bins, initial, matches, mixed, sameText, numberOf, ordered, tree, type Node } from './logic';
 import { modelOf, normalize, type ActivityFile, type ActivitySaved, type Item, type ModelDef } from './types';
 
 export interface ActivityOptions { lang?: string; mediaUrl?: (ref: string) => string; saved?: ActivitySaved; onChange?: (s: ActivitySaved) => void; onDone?: () => void }
@@ -12,11 +12,11 @@ let uid = 0;
 export class ActivityView {
   readonly root: HTMLElement; readonly file: ActivityFile; readonly model: ModelDef; readonly items: Item[];
   private t; private id = 'ac' + ++uid; private seen = new Set<string>(); cur = -1; private count = h('p', 'ac-count'); private live = h('p', 'ac-sr', { 'aria-live': 'polite' });
-  private body = h('div', 'ac-body'); private show: (i: number, focus: boolean) => void = () => undefined; private refresh: () => void = () => undefined; private finished = false;
+  private body = h('div', 'ac-body'); private show: (i: number, focus: boolean) => void = () => undefined; private refresh: () => void = () => undefined; private finished = false; private won = new Set<string>();
 
   constructor(file: ActivityFile, private o: ActivityOptions = {}) {
     this.file = normalize(file); this.model = modelOf(this.file); this.items = ordered(this.file, this.model); this.t = label(o.lang ?? this.file.lang);
-    for (const s of o.saved?.seen ?? []) if (this.items.some(i => i.id === s)) this.seen.add(s); this.cur = Math.min(this.items.length - 1, o.saved?.cur ?? -1); this.finished = this.done;
+    for (const s of o.saved?.seen ?? []) if (this.items.some(i => i.id === s)) this.seen.add(s); for (const s of o.saved?.won ?? []) if (this.seen.has(s)) this.won.add(s); this.cur = Math.min(this.items.length - 1, o.saved?.cur ?? -1); this.finished = this.done;
     const r = this.root = h('section', `qz ac av-${this.model.view}${this.model.shape ? ' is-' + this.model.shape : ''}`, { 'aria-label': this.file.title || this.model.label[this.file.lang], lang: this.file.lang });
     for (const [k, v] of Object.entries(themeVars(this.file.theme ?? {}))) r.style.setProperty(k, v); const bg = this.file.theme?.image; if (bg?.ref) r.style.backgroundImage = `url("${encodeURI(this.url(bg.ref))}")`;
     const w = h('div', 'ac-wrap'), head = h('header', 'ac-head'); if (this.file.showTitle && this.file.title) head.appendChild(h('h2', '', {}, this.file.title)); head.appendChild(this.count); w.appendChild(head); if (this.file.intro.trim()) w.appendChild(rich(h('div', 'ac-intro'), this.file.intro)); w.append(this.body, this.live); r.appendChild(w);
@@ -28,15 +28,15 @@ export class ActivityView {
   private size = new ResizeObserver(() => this.root.classList.toggle('is-narrow', this.root.offsetWidth < 680));
   start() {
     this.size.observe(this.root);
-    ({ toggle: () => this.toggles(), tabs: () => this.tabs(), cards: () => this.cards(), guided: () => this.guided(), gallery: () => this.gallery() })[this.model.view]();
-    if (this.cur >= 0 && this.model.view !== 'gallery') this.go(this.cur, false); else if (this.items.length && ['tabs', 'guided'].includes(this.model.view)) this.go(0, false); this.progress();
+    ({ toggle: () => this.toggles(), tabs: () => this.tabs(), cards: () => this.cards(), guided: () => this.guided(), gallery: () => this.gallery(), sort: () => this.sorting(), game: () => this.game(), sim: () => this.sim() })[this.model.view]();
+    if (this.cur >= 0 && !['gallery', 'sort', 'game', 'sim'].includes(this.model.view)) this.go(this.cur, false); else if (this.items.length && ['tabs', 'guided'].includes(this.model.view)) this.go(0, false); this.progress();
   }
   dispose() { this.size.disconnect(); for (const m of Array.from(this.root.querySelectorAll('audio, video')) as HTMLMediaElement[]) { m.pause(); m.removeAttribute('src'); } this.root.remove(); }
   /** Ouvre un élément ; vrai si l'activité l'a pris en charge. */
   go(i: number, focus = true) { if (i < 0 || i >= this.items.length || !this.open(i)) return false; this.show(i, focus); this.mark(i); return true; }
   /** Précédent et Suivant du module (I-45). */
   advance(d: 1 | -1) { return this.go(this.cur + d); }
-  private mark(i: number) { this.cur = i; this.seen.add(this.items[i].id); this.progress(); this.o.onChange?.({ cur: this.cur, seen: [...this.seen] }); if (this.done && !this.finished) { this.finished = true; this.live.textContent = this.t('all'); this.o.onDone?.(); } }
+  private mark(i: number) { this.cur = i; this.seen.add(this.items[i].id); this.progress(); this.o.onChange?.({ cur: this.cur, seen: [...this.seen], ...(this.won.size ? { won: [...this.won] } : {}) }); if (this.done && !this.finished) { this.finished = true; this.live.textContent = this.t('all'); this.o.onDone?.(); } }
   private progress() { const n = this.items.length, k = this.items.filter(i => this.seen.has(i.id)).length; this.count.textContent = k === n && n ? '✓ ' + this.t('all') : this.t('seen', { k, n }); this.count.classList.toggle('is-done', k === n && n > 0); this.refresh(); }
   private lock(b: HTMLElement, i: number) { const ok = this.open(i); if (ok) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); b.classList.toggle('is-seen', this.seen.has(this.items[i].id)); b.title = ok ? '' : this.t('later'); }
 
@@ -112,6 +112,52 @@ export class ActivityView {
       panel.replaceChildren(...(shape === 'axis' && (it.when?.trim() || it.group?.trim()) ? [h('p', 'ac-mini', {}, [it.group?.trim(), it.when?.trim()].filter(Boolean).join(' · '))] : []), H, this.content(it), ...(n > 1 ? [foot] : [])); panel.setAttribute('aria-label', this.title(it));
       if (focus) H.focus({ preventScroll: true }); if (shape === 'axis' || shape === 'line') { const d = btns[i].parentElement!; map.scrollTo({ left: d.offsetLeft - map.clientWidth / 2 + d.offsetWidth / 2 }); }
     };
+  }
+
+  // ------------------------------------------------------------------ tri par catégories (F-216)
+  private sorting() {
+    const names = bins(this.items), say = h('p', 'ac-say', { role: 'status' }, this.t('sortHelp')), pool = h('ul', 'ac-pool', { 'aria-label': this.t('toSort') }), boxes = h('div', 'ac-bins', { role: 'group', 'aria-label': this.t('bins') }), cards = new Map<number, HTMLElement>(), into = new Map<string, HTMLElement>(), puts: HTMLButtonElement[] = []; let held = -1;
+    const hold = (i: number) => { held = i; for (const [k, c] of cards) c.querySelector('button')!.setAttribute('aria-pressed', String(k === i)); for (const b of puts) b.disabled = i < 0; };
+    const place = (i: number, focus: boolean) => {
+      const it = this.items[i], c = cards.get(i); if (!c) return; cards.delete(i); c.remove(); const li = h('li', 'ac-in'), d = it.text.trim() || it.media ? h('details') : null; if (d) { d.append(h('summary', '', {}, this.title(it)), this.content(it)); li.appendChild(d); } else li.textContent = this.title(it); into.get(it.group?.trim() ?? '')?.appendChild(li); hold(-1); pool.hidden = !cards.size;
+      if (focus) (pool.querySelector<HTMLElement>('button') ?? say).focus();
+    };
+    const drop = (i: number, b: string) => { const it = this.items[i]; if (!cards.has(i)) return; const ok = it.group?.trim() === b; say.classList.toggle('is-bad', !ok); say.textContent = this.t(ok ? 'well' : 'wrong', { t: this.title(it), b }); if (ok) { place(i, true); this.mark(i); } else { const c = cards.get(i)!; c.classList.remove('is-no'); void c.offsetWidth; c.classList.add('is-no'); } };
+    for (const it of mixed(this.items, this.file.id)) {
+      const i = this.items.indexOf(it), li = h('li'), b = h('button', 'ac-tag', { type: 'button', 'aria-pressed': 'false' }); if (it.media?.kind === 'image') b.appendChild(h('img', '', { src: this.url(it.media.ref), alt: it.media.alt ?? '', draggable: 'false' })); b.appendChild(h('span', '', {}, this.title(it))); li.draggable = true;
+      li.addEventListener('dragstart', e => { hold(i); e.dataTransfer?.setData('text/plain', it.id); }); b.addEventListener('click', () => hold(held === i ? -1 : i)); li.appendChild(b); pool.appendChild(li); cards.set(i, li);
+    }
+    for (const n of names) { const s = h('section', 'ac-bin', { 'aria-label': n }), u = h('ul'), b = h('button', 'qz-btn', { type: 'button', 'aria-label': this.t('putIn', { b: n }) }, '↓'); b.disabled = true; b.title = this.t('putIn', { b: n }); b.addEventListener('click', () => { if (held >= 0) drop(held, n); }); puts.push(b); const H = h('div', 'ac-bh'); H.append(h('h3', '', {}, n), b); s.append(H, u); into.set(n, u); s.addEventListener('dragover', e => { if (held >= 0) { e.preventDefault(); s.classList.add('is-over'); } }); s.addEventListener('dragleave', () => s.classList.remove('is-over')); s.addEventListener('drop', e => { e.preventDefault(); s.classList.remove('is-over'); if (held >= 0) drop(held, n); }); boxes.appendChild(s); }
+    say.tabIndex = -1; this.body.append(say, pool, boxes); this.items.forEach((it, i) => { if (this.seen.has(it.id)) place(i, false); }); this.show = i => place(i, false);
+  }
+
+  // ------------------------------------------------------------------ jeu à points par thèmes (F-216) : l'apprenant juge sa réponse
+  private game() {
+    const pts = (i: Item) => i.points ?? 100, total = this.items.reduce((n, i) => n + pts(i), 0), names = [...new Set(this.items.map(i => i.group?.trim() ?? ''))], board = h('div', 'ac-board'), one = h('div', 'ac-p'), score = h('p', 'ac-score', { role: 'status' }), cells: HTMLButtonElement[] = []; one.hidden = true;
+    for (const g of names) { const c = h('section', 'ac-col', g ? { 'aria-label': g } : {}); if (g) c.appendChild(h('h3', '', {}, g)); this.items.map((it, i) => ({ it, i })).filter(x => (x.it.group?.trim() ?? '') === g).sort((a, b) => pts(a.it) - pts(b.it)).forEach(({ it, i }) => { const b = h('button', 'ac-pt', { type: 'button' }, String(pts(it))); b.addEventListener('click', () => this.show(i, true)); cells[i] = b; c.appendChild(b); }); board.appendChild(c); }
+    this.refresh = () => { score.textContent = this.t('score', { k: this.items.filter(i => this.won.has(i.id)).reduce((n, i) => n + pts(i), 0), n: total }); this.items.forEach((it, i) => { const p = this.seen.has(it.id), w = this.won.has(it.id), b = cells[i]; b.textContent = (w ? '✓ ' : p ? '– ' : '') + pts(it); b.classList.toggle('is-won', w); b.classList.toggle('is-played', p); b.setAttribute('aria-label', this.t('cell', { g: it.group?.trim() || this.t('item', { k: i + 1, n: this.items.length }), n: pts(it) }) + (p ? ', ' + this.t('played') : '')); }); };
+    const back = (i: number) => { this.stop(one); one.hidden = true; board.hidden = false; const k = cells.findIndex((_, j) => !this.seen.has(this.items[j].id)); (cells[k < 0 ? i : k]).focus(); };
+    this.show = (i, focus) => {
+      const it = this.items[i], H = h('h3', '', { tabindex: '-1' }, this.title(it)), a = h('div', 'ac-ans'), ask = h('button', 'qz-btn is-main', { type: 'button' }, this.t('reveal')), out = h('button', 'qz-btn', { type: 'button' }, this.t('board')), foot = h('div', 'ac-foot'); a.hidden = true; if (it.text.trim()) a.appendChild(rich(h('div', 'ac-t'), it.text));
+      const judge = (ok: boolean) => { if (ok) this.won.add(it.id); else this.won.delete(it.id); this.mark(i); back(i); }, yes = h('button', 'qz-btn is-main', { type: 'button' }, `${this.t('knew')} (+${pts(it)})`), no = h('button', 'qz-btn', { type: 'button' }, this.t('missed')); yes.addEventListener('click', () => judge(true)); no.addEventListener('click', () => judge(false)); out.addEventListener('click', () => back(i));
+      ask.addEventListener('click', () => { a.hidden = false; foot.replaceChildren(no, yes); yes.focus(); }); foot.append(out, ask); one.replaceChildren(h('p', 'ac-mini', {}, [it.group?.trim(), this.t('points', { n: pts(it) })].filter(Boolean).join(' · ')), H, ...(it.media ? [this.media(it.media)] : []), a, foot); board.hidden = true; one.hidden = false; if (focus) H.focus();
+    };
+    this.body.append(score, board, one);
+  }
+
+  // ------------------------------------------------------------------ simulation d'un logiciel à partir de captures d'écran (F-216)
+  private sim() {
+    const one = h('div', 'ac-sim'), n = this.items.length; this.body.appendChild(one);
+    const end = () => { const H = h('h3', '', { tabindex: '-1' }, this.t('simDone')), b = h('button', 'qz-btn is-main', { type: 'button' }, this.t('restart')); b.addEventListener('click', () => this.show(0, true)); const p = h('div', 'ac-p'); p.append(H, b); one.replaceChildren(p); H.focus(); };
+    this.show = (i, focus) => {
+      const it = this.items[i], z = it.zone ?? { x: 0, y: 0, w: 1, h: 1 }, typed = !!it.expect?.trim(), H = h('h3', '', { tabindex: '-1' }, this.title(it)), say = h('p', 'ac-say', { role: 'status' }, this.t(typed ? 'typeHere' : 'simHelp')), box = h('div', 'ac-img ac-shot'), help = h('button', 'qz-btn', { type: 'button' }, this.t('showMe')), foot = h('div', 'ac-foot');
+      const no = (k: 'notHere' | 'notThat') => { say.classList.add('is-bad'); say.textContent = it.text.trim() ? plain(it.text) : this.t(k); }, yes = () => { this.mark(i); if (i + 1 < n) this.show(i + 1, true); else end(); };
+      if (it.media?.kind === 'image') box.appendChild(h('img', '', { src: this.url(it.media.ref), alt: it.media.alt ?? '', draggable: 'false' }));
+      const spot = typed ? h('input', 'ac-zone', { type: 'text', 'aria-label': this.t('field'), autocomplete: 'off', spellcheck: 'false' }) : h('button', 'ac-zone', { type: 'button', 'aria-label': this.t('zone') }); Object.assign(spot.style, { left: `${100 * z.x}%`, top: `${100 * z.y}%`, width: `${100 * z.w}%`, height: `${100 * z.h}%` });
+      if (typed) spot.addEventListener('keydown', e => { e.stopPropagation(); if ((e as KeyboardEvent).key !== 'Enter') return; if (sameText((spot as HTMLInputElement).value, it.expect!)) yes(); else no('notThat'); }); else spot.addEventListener('click', e => { e.stopPropagation(); yes(); });
+      spot.addEventListener('click', e => e.stopPropagation()); box.addEventListener('click', () => no('notHere')); help.addEventListener('click', () => { spot.classList.add('is-shown'); spot.focus(); }); box.appendChild(spot); foot.append(h('p', 'ac-pos', {}, this.t('screen', { k: i + 1, n })), help); one.replaceChildren(H, say, box, foot); if (focus) H.focus();
+    };
+    if (n) { if (this.done) end(); else this.show(Math.max(0, this.items.findIndex(i => !this.seen.has(i.id))), false); }
   }
 
   // ------------------------------------------------------------------ galerie

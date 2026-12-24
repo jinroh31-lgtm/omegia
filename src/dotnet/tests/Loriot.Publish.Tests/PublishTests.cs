@@ -150,7 +150,7 @@ public class PublishTests
     [Fact]
     public void Identifiant_invalide_corrige_et_signale()
     {
-        Assert.Equal("EAPS-1-cours-a", ScormManifest.SanitizeId("1 cours à", out var c));
+        Assert.Equal("OMEG-1-cours-a", ScormManifest.SanitizeId("1 cours à", out var c));
         Assert.True(c);
         Assert.Equal("Cours_1", ScormManifest.SanitizeId("Cours_1", out c));
         Assert.False(c);
@@ -327,7 +327,7 @@ public class CheckTests
         foreach (var e in expected)
             Assert.Single(issues, i => i.Code == e.Code && i.Slide == e.Slide && i.Object == e.Obj);
         Assert.True(PrePublishCheck.CanPublish(issues));
-        Assert.Equal("« Photo bijoux » n'a pas de texte alternatif.", issues.First(i => i.Code == "missingAlt").Message("fr"));
+        Assert.Equal("« Photo bijoux » n'a pas de texte alternatif. Ajoutez-le avec la commande « Descriptions ».", issues.First(i => i.Code == "missingAlt").Message("fr"));
         Assert.All(issues, i => Assert.DoesNotContain("{", i.Message("fr")));
         // Faux positif : ajout au dictionnaire personnel.
         var again = PrePublishCheck.Run(model, p, new CheckContext { Spell = spell, PersonalDictionary = w => w == "mainz" });

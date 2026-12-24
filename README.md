@@ -18,18 +18,27 @@ L'installateur n'est pas signé. Windows peut afficher « Windows a protégé vo
 
 Pour désinstaller : Paramètres de Windows, Applications, Omegia. Vos présentations, vos projets et vos modules restent en place. Les modèles d'IA téléchargés restent dans `%LOCALAPPDATA%\loriot` ; supprimez ce dossier pour libérer la place.
 
+## Apprendre
+
+- **Cours d'accueil** : dix minutes, fait avec Omegia. Il s'ouvre au premier démarrage et se retrouve dans l'accueil et dans l'aide.
+- **Guide complet** : [en ligne](docs/aide/guide.md), [en PDF](docs/aide/Guide-Omegia.pdf), et hors ligne dans l'application avec une recherche (onglet Omegia, **Aide**).
+
+![Le cours d'accueil](docs/captures/cours-accueil.png)
+
+Le cours et le guide sont en français. L'interface existe aussi en anglais.
+
 ## Ce qu'on peut faire
 
 | Domaine | Contenu |
 |---|---|
 | Diapositives | Animations, transitions, déclencheurs, graphiques, tableaux, SmartArt, WordArt, équations, sons et vidéos |
-| Contenus | Quiz (types de questions variés, barème, embranchements, import de tableau), dix modèles d'activités, dialogues à choix, livres à feuilleter, pages web, documents joints |
+| Contenus | Quiz (types de questions variés, barème, embranchements, import de tableau), treize modèles d'activités (dont tri, jeu à points et simulation de logiciel), dialogues à choix, livres à feuilleter, pages web, documents joints |
 | Voix et vidéo | Enregistrement synchronisé, voix de synthèse de Windows, caméra, capture et montage d'écran, sous-titres, cours exporté en MP4 |
 | Logique | Variables, conditions et règles |
-| Présentation | Habillage du lecteur, intervenants, plan avec vignettes, notes, filigrane |
+| Présentation | Habillage du lecteur, intervenants, plan avec vignettes, notes, glossaire, filigrane |
 | Langues | Traduction d'un cours et module unique en plusieurs langues (lecteur en français et en anglais) |
 | Accessibilité | Descriptions d'images, ordre de lecture, clavier, contrastes, sous-titres réglables par l'apprenant |
-| Publication | Dossier HTML5, SCORM 1.2, SCORM 2004 (2e, 3e et 4e éditions), xAPI, cmi5, mot de passe |
+| Publication | Dossier HTML5, SCORM 1.2, SCORM 2004 (2e, 3e et 4e éditions), xAPI, cmi5, AICC, mot de passe, dépôt sur un serveur (SFTP, FTPS, FTP) |
 
 | | |
 |---|---|
@@ -45,16 +54,15 @@ Omegia n'envoie aucune statistique. Il n'utilise le réseau que pour ce que vous
 
 ## État du projet
 
-Version 0.35.0 : utilisable, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
+Version 0.36.0 : utilisable, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
 
 **Essayé sur Moodle :** un module SCORM 1.2 avec quiz (ouverture, reprise, note, réponses enregistrées).
 
-**Pas encore essayé en conditions réelles :** suivi xAPI et cmi5 avec un vrai serveur, services d'IA en ligne, lecture des vidéos en ligne. Les paquets SCORM sont contrôlés par des tests automatiques et sur un simulateur de plateforme.
+**Pas encore essayé en conditions réelles :** suivi xAPI, cmi5 et AICC avec une vraie plateforme, services d'IA en ligne, lecture des vidéos en ligne. Les paquets SCORM sont contrôlés par des tests automatiques et sur un simulateur de plateforme.
 
 **Limites connues :**
 - graphiques 3D dessinés à plat, cartes géographiques gardées en image ;
 - épaisseur des formes 3D non dessinée, certains effets de lumière approchés ;
-- format AICC absent ;
 - langues écrites de droite à gauche : le lecteur n'est pas mis en miroir ;
 - protection par dates ou par sites : dissuasive, un utilisateur averti peut la contourner.
 
@@ -79,6 +87,7 @@ Certains tests ont besoin de Chrome, d'autres du lecteur déjà construit (`node
 |---|---|
 | `src/dotnet` | Application (WPF), complément PowerPoint, lecture des fichiers PPTX, publication |
 | `src/web` | Lecteur des modules et fenêtres de l'application (TypeScript) |
+| `src/aide`, `src/tutoriel` | Guide de l'utilisateur et cours d'accueil, avec leurs scripts |
 | `design` | Couleurs, polices, icônes, logo |
 
 ## Licence

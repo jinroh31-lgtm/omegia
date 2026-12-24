@@ -30,6 +30,7 @@
     <Content Include="..\..\web\dist\app-ui\**\*.*" Link="web\app-ui\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\web\dist\player-runtime\**\*.*" Link="web\player-runtime\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\web\dist\lms-sim\**\*.*" Link="web\lms-sim\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\tutoriel\module\**\*.*" Link="web\tutoriel\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\tables\provisional\presets.csv" Link="tables\presets.csv" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\..\design\logo\omegia.ico;..\..\..\design\logo\omegia-144.png" Link="theme\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="host-theme.json;THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />

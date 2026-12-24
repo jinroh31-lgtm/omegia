@@ -257,7 +257,7 @@ public static class CheckMessages
         ["webHeavy"] = ("Contenu web « {title} » : {size} Mo, le module sera long à charger.", "Web content “{title}”: {size} MB, the module will be slow to load."),
         ["webOnQuiz"] = ("Cette diapositive porte un quiz ou une activité : son contenu web ne sera pas montré.", "This slide holds a quiz or an activity: its web content will not show."),
         ["webClear"] = ("Le mot de passe ne protège pas les fichiers HTML ni les codes d'intégration : ils restent lisibles dans le module.", "The password does not protect HTML files or embed codes: they stay readable in the module."),
-        ["missingAlt"] = ("« {name} » n'a pas de texte alternatif.", "“{name}” has no alternative text."),
+        ["missingAlt"] = ("« {name} » n'a pas de texte alternatif. Ajoutez-le avec la commande « Descriptions ».", "“{name}” has no alternative text. Add it with the “Descriptions” command."),
         ["onlineMedia"] = ("Média en ligne « {name} » : il demandera une connexion.", "Online media “{name}” will need a connection."),
         ["mediaNotPlayable"] = ("Média « {name} » non lisible par les navigateurs.", "Media “{name}” cannot be played by browsers."),
         ["brokenSlideLink"] = ("Lien vers une diapositive absente ({target}).", "Link to a missing slide ({target})."),

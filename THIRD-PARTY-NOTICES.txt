@@ -7,9 +7,11 @@ Omegia — avis de licences des éléments tiers livrés avec l'application.
 - StableDiffusion.NET, HPPH (Darth Affe) et stable-diffusion.cpp / ggml (leejet, Georgi Gerganov et contributeurs) : MIT. Modèle d'images Z-Image Turbo (Tongyi-MAI), Qwen3-4B (Qwen) et décodeur d'images (Black Forest Labs, FLUX.1-schnell) : Apache 2.0 ; non livrés, téléchargés à la demande de l'auteur.
 - Définitions des formes prédéfinies : norme ECMA-376 (Ecma International), fichier redistribué par Apache POI (The Apache Software Foundation), licence Apache 2.0.
 - Whisper.net (Sandro Hanea) et whisper.cpp / ggml (Georgi Gerganov et contributeurs) : MIT. Modèles Whisper (OpenAI) : MIT ; non livrés, téléchargés à la demande de l'auteur.
+- FluentFTP (Robin Rodricks, FluentFTP Contributors) et SSH.NET (Renci, contributeurs) : MIT. BouncyCastle.Cryptography (The Legion of the Bouncy Castle) et Microsoft.Extensions.Logging.Abstractions (Microsoft) : MIT.
+- Police Inter (The Inter Project Authors, https://github.com/rsms/inter), dans le cours d'accueil et le guide PDF : SIL Open Font License 1.1 (même texte, fonts/LICENCES-OFL.txt).
 - PDF.js (Mozilla) : Apache-2.0 ; polices de remplacement Foxit et Liberation, décodeurs OpenJPEG, JBIG2 et QCMS : licences jointes dans web/app-ui/pdf. Utilisé seulement par l'éditeur de livre.
 - Schémas XSD SCORM (ADL / IMS) joints aux paquets SCORM : fichiers de définition des normes, mentions conservées dans chaque fichier.
-Aucune télémétrie. Requêtes réseau seulement à la demande de l'auteur : vérification d'une adresse, moteur d'IA qu'il a réglé, téléchargement d'un modèle de transcription ou d'images.
+Aucune télémétrie. Requêtes réseau seulement à la demande de l'auteur : vérification d'une adresse, envoi d'un module sur son serveur, moteur d'IA qu'il a réglé, téléchargement d'un modèle de transcription ou d'images.
 
 ==============================================================================
 Whisper.net
@@ -1718,3 +1720,83 @@ Licensed under the Apache License, Version 2.0.
 
 Available at
 https://github.com/SixLabors/ImageSharp/blob/f4f689ce67ecbcc35cebddba5aacb603e6d1068a/LICENSE
+
+==============================================================================
+FluentFTP
+==============================================================================
+
+MIT License
+
+Copyright (c) 2015 Robin Rodricks and FluentFTP Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+==============================================================================
+SSH.NET
+==============================================================================
+
+MIT License
+
+Copyright (c) Renci 2010-2024
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+==============================================================================
+BouncyCastle.Cryptography
+==============================================================================
+
+MIT License
+
+Copyright (c) 2000-2025 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

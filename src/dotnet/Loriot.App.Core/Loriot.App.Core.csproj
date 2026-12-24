@@ -11,6 +11,9 @@
     <!-- création d'images locale (F-163) : stable-diffusion.cpp, MIT ; carte graphique seulement -->
     <PackageReference Include="StableDiffusion.NET" Version="7.0.0" />
     <PackageReference Include="StableDiffusion.NET.Backend.Vulkan" Version="7.0.0" />
+    <!-- envoi du module sur un serveur (F-150) : FluentFTP et SSH.NET, MIT -->
+    <PackageReference Include="FluentFTP" Version="55.1.0" />
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
     <PackageReference Include="Whisper.net" Version="1.9.1" />
     <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
     <!-- même moteur sur la carte graphique (Vulkan) quand il y en a une ; sinon le processeur -->

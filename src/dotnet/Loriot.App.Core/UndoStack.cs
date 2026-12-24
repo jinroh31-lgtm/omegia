@@ -28,7 +28,7 @@ public sealed class UndoStack
     private static readonly string[] Scope = { "course", "slides" };
     private JsonObject Snapshot() { var o = new JsonObject(); foreach (var k in Scope) o[k] = _root[k]?.DeepClone(); return o; }
     /// <summary>Variables et conditions, habillage : ces fenêtres ont leur propre « Annuler », celui-ci n'y touche pas.</summary>
-    private static readonly string[] Apart = { "logic", "look", "words", "docs", "speakers" };
+    private static readonly string[] Apart = { "logic", "look", "words", "docs", "glossary", "speakers" };
     private static void Keep(JsonObject? from, JsonObject? to, IEnumerable<string> keys) { if (to == null) return; foreach (var k in keys) { var v = from?[k]?.DeepClone(); to.Remove(k); if (v != null) to[k] = v; } }
     private void Restore(JsonObject s)
     {

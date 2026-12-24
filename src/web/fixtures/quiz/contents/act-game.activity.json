@@ -1,0 +1,42 @@
+{
+ "format": "omegia.activity",
+ "version": 1,
+ "id": "act-game",
+ "title": "Culture générale",
+ "lang": "fr",
+ "model": "game",
+ "showTitle": true,
+ "intro": "",
+ "nav": "free",
+ "numbering": "num",
+ "items": [
+  {
+   "id": "g0",
+   "title": "Quel est le plus long fleuve de France ?",
+   "text": "La **Loire**, environ 1 000 km.",
+   "group": "Géographie",
+   "points": 100
+  },
+  {
+   "id": "g1",
+   "title": "Dans quelle mer se jette le Rhône ?",
+   "text": "La Méditerranée.",
+   "group": "Géographie",
+   "points": 200
+  },
+  {
+   "id": "g2",
+   "title": "Qui a peint Impression, soleil levant ?",
+   "text": "Claude Monet.",
+   "group": "Arts",
+   "points": 100
+  },
+  {
+   "id": "g3",
+   "title": "Combien de cordes a un violon ?",
+   "text": "Quatre.",
+   "group": "Arts",
+   "points": 300
+  }
+ ]
+}
