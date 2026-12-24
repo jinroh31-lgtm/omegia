@@ -31,10 +31,10 @@ export function inEditable(t: EventTarget | null): boolean {
 }
 
 /** Export / import du jeu de touches (JSON). */
-export function exportKeys(map: Partial<Record<KeyAction, string[]>>): string { return JSON.stringify({ format: 'eapsilon.keys', version: 1, map }); }
+export function exportKeys(map: Partial<Record<KeyAction, string[]>>): string { return JSON.stringify({ format: 'omegia.keys', version: 1, map }); }
 export function importKeys(text: string): Partial<Record<KeyAction, string[]>> {
   const o = JSON.parse(text) as { format?: string; map?: Record<string, unknown> };
-  if (o.format !== 'eapsilon.keys' || !o.map) throw new Error('jeu de touches invalide');
+  if (!/^(omegia|eapsilon)\.keys$/.test(o.format ?? '') || !o.map) throw new Error('jeu de touches invalide');
   const out: Partial<Record<KeyAction, string[]>> = {};
   for (const [k, v] of Object.entries(o.map)) if (k in DEFAULT_KEYS && Array.isArray(v)) out[k as KeyAction] = v.filter(x => typeof x === 'string');
   return out;

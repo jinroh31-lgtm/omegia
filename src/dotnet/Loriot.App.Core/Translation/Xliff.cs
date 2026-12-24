@@ -10,7 +10,7 @@ public sealed record XliffFile(string ProjectId, string SourceLang, string Targe
 public static class Xliff
 {
     private static readonly XNamespace N2 = "urn:oasis:names:tc:xliff:document:2.0", N1 = "urn:oasis:names:tc:xliff:document:1.2";
-    private const string Origin = "eapsilon:";
+    private const string Origin = "omegia:";
     private static string Clean(string s) => string.Concat(s.Where(c => c is '\t' or '\n' or >= ' ' && XmlConvert.IsXmlChar(c) || char.IsSurrogate(c)));
 
     public static void Write(string file, string projectId, string src, string trg, IEnumerable<TextDoc> docs, bool v12)
@@ -46,7 +46,7 @@ public static class Xliff
         var root = x.Root!; if (root.Name.LocalName != "xliff") throw new InvalidDataException("pas un fichier XLIFF"); var units = new Dictionary<(string, string), XliffUnit>(); string id = "", src = (string?)root.Attribute("srcLang") ?? "", trg = (string?)root.Attribute("trgLang") ?? ""; XElement? One(XElement e, string n) => e.Elements().FirstOrDefault(c => c.Name.LocalName == n);
         foreach (var f in root.Elements().Where(e => e.Name.LocalName == "file"))
         {
-            var o = (string?)f.Attribute("original") ?? ""; if (!o.StartsWith(Origin, StringComparison.Ordinal)) continue; var cut = o.LastIndexOf('/'); if (cut < 0) continue; id = o[Origin.Length..cut]; var doc = o[(cut + 1)..]; if (src.Length == 0) src = (string?)f.Attribute("source-language") ?? ""; if ((string?)f.Attribute("target-language") is { Length: > 0 } tl) trg = tl;
+            var o = (string?)f.Attribute("original") ?? ""; if (o.StartsWith(Loriot.Project.FormerName.Of(Origin), StringComparison.Ordinal)) o = Origin + o[Loriot.Project.FormerName.Of(Origin).Length..]; if (!o.StartsWith(Origin, StringComparison.Ordinal)) continue; var cut = o.LastIndexOf('/'); if (cut < 0) continue; id = o[Origin.Length..cut]; var doc = o[(cut + 1)..]; if (src.Length == 0) src = (string?)f.Attribute("source-language") ?? ""; if ((string?)f.Attribute("target-language") is { Length: > 0 } tl) trg = tl;
             foreach (var u in f.Descendants().Where(e => e.Name.LocalName is "unit" or "trans-unit"))
             {
                 if ((string?)u.Attribute("id") is not { } uid) continue; if (u.Name.LocalName == "trans-unit") { if (One(u, "source") is { } s1) units[(doc, uid)] = new(Toks(s1), One(u, "target") is { } t1 && !Blank(t1) ? Toks(t1) : null); continue; }
@@ -56,7 +56,7 @@ public static class Xliff
                 units[(doc, uid)] = new(Inline.Merge(a), all && segs.Count > 0 ? Inline.Merge(b.OrderBy(k => k.Item1).SelectMany(k => k.Item2)) : null);
             }
         }
-        if (id.Length == 0) throw new InvalidDataException("pas un export d'Eapsilon"); return new(id, src, trg, units);
+        if (id.Length == 0) throw new InvalidDataException("pas un export d'Omegia"); return new(id, src, trg, units);
     }
     private static bool Blank(XElement e) => string.IsNullOrWhiteSpace(e.Value) && !e.HasElements;
     private static List<Tok> Toks(XElement e)

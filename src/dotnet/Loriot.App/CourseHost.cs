@@ -55,7 +55,7 @@ internal sealed partial class AppHost
                 case "stage":
                     {
                         var call = (string?)m["call"]; if (call is not ("begin" or "look" or "open" or "frame")) { Re(("error", "appel inconnu")); break; }
-                        var args = string.Join(",", ((JsonArray?)m["args"] ?? new()).Select(a => a?.ToJsonString() ?? "null")); Re(("value", (await f.Stage.Evaluate($"EapsilonPlayer.film.{call}({args})"))?.DeepClone())); break;
+                        var args = string.Join(",", ((JsonArray?)m["args"] ?? new()).Select(a => a?.ToJsonString() ?? "null")); Re(("value", (await f.Stage.Evaluate($"OmegiaPlayer.film.{call}({args})"))?.DeepClone())); break;
                     }
                 case "size":
                     if ((double?)m["w"] is { } pw && (double?)m["h"] is { } ph) { var k = ph / 720; await f.Stage.Cdp("Emulation.setDeviceMetricsOverride", new JsonObject { ["width"] = (int)Math.Round(pw / k), ["height"] = 720, ["deviceScaleFactor"] = k, ["mobile"] = false }); }
@@ -77,7 +77,7 @@ internal sealed partial class AppHost
     }
 
     private bool _diagnostic;
-    /// <summary>`Eapsilon.exe --diagnostic-cours &lt;module&gt; &lt;dossier&gt;` : vidéo d'un module déjà publié, sans question, avec son compte rendu.</summary>
+    /// <summary>`Omegia.exe --diagnostic-cours &lt;module&gt; &lt;dossier&gt;` : vidéo d'un module déjà publié, sans question, avec son compte rendu.</summary>
     public void DiagnoseCourse(string module, string dir)
     {
         RefreshTheme(); _diagnostic = true; Directory.CreateDirectory(dir); var film = CourseWindows(Path.GetFullPath(module)); film.ExportTo = Path.Combine(dir, "cours.mp4"); film.Window.Show(); var clock = System.Diagnostics.Stopwatch.StartNew();

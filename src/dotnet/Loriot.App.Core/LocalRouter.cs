@@ -11,7 +11,7 @@ public sealed record LocalResponse(int Status, string Reason, byte[] Body, strin
 /// </summary>
 public sealed class LocalRouter
 {
-    public const string Host = "eapsilon.example";
+    public const string Host = "omegia.example";
     public const string Origin = "https://" + Host;
     private readonly Dictionary<string, string> _roots = new(StringComparer.Ordinal);
     public void Map(string prefix, string dir) => _roots[prefix] = Path.GetFullPath(dir);

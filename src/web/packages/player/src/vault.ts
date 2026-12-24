@@ -2,7 +2,7 @@
 import { LRT } from '@loriot/engine';
 import { cbc, hmac, pbkdf2 } from './crypt';
 
-export interface LockFile { format: 'eapsilon.lock'; version: 1; lang: string; from?: string; until?: string; domains?: string[]; password?: { salt: string; iterations: number; check: string } }
+export interface LockFile { format: 'omegia.lock'; version: 1; lang: string; from?: string; until?: string; domains?: string[]; password?: { salt: string; iterations: number; check: string } }
 type T = Record<string, string>;
 const TEXT: Record<'fr' | 'en', T> = {
   fr: { title: 'Module protégé', label: 'Mot de passe', go: 'Ouvrir le module', show: 'Afficher le mot de passe', wait: 'Vérification…', bad: 'Ce mot de passe ne convient pas.', later: 'Nouvel essai possible dans {n} s.', closed: 'Ce module n’est pas disponible.', dates: 'Il n’est pas ouvert à la date de cet appareil. Vérifiez la date et l’heure, ou contactez la personne qui vous l’a transmis.', place: 'Il ne peut pas être ouvert depuis cet emplacement. Contactez la personne qui vous l’a transmis.', broken: 'Un fichier du module est abîmé ou incomplet. Demandez un nouvel exemplaire à la personne qui vous l’a transmis.' },
@@ -44,7 +44,7 @@ export async function unlock(mount: HTMLElement): Promise<Vault | null> {
   const l = await LRT.get<LockFile>('lock'), t = TEXT[l.lang.toLowerCase().startsWith('fr') ? 'fr' : 'en']; document.documentElement.lang = l.lang; document.title = t.title;
   const h = <K extends keyof HTMLElementTagNameMap>(n: K, a: Record<string, string> = {}, text = '') => { const e = document.createElement(n); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (text) e.textContent = text; return e; };
   const box = h('main', { class: 'lp-langs lp-lockbox' }), card = h('form', { class: 'lp-langs-card', novalidate: '' }), title = h('h1', { class: 'lp-langs-h' }, t.title); card.appendChild(title); box.appendChild(card); const stop = (m: string) => { title.textContent = t.closed; card.append(h('p', {}, m)); mount.appendChild(box); return new Promise<never>(() => undefined); };
-  const no = refusal(l, new Date(), window.location.hostname); if (no) return stop(t[no]); if (!l.password) return null; const pw = l.password, store = 'eapsilon:cle:' + pw.check;
+  const no = refusal(l, new Date(), window.location.hostname); if (no) return stop(t[no]); if (!l.password) return null; const pw = l.password, store = 'omegia:cle:' + pw.check;
   const enter = async (master: Uint8Array) => { const v = await Vault.open(pw, master); if (v) { try { sessionStorage.setItem(store, btoa(String.fromCharCode(...master))); } catch { /* stockage indisponible */ } LRT.vault = v; } return v; };
   // même onglet rechargé : pas de nouvelle saisie ; l'onglet fermé, tout est oublié
   try { const k = sessionStorage.getItem(store); if (k) { const v = await enter(bytes(k)); if (v) return v; } } catch { /* idem */ }

@@ -91,7 +91,7 @@ namespace Loriot.AddIn
             var p = Pushed(id);
             if (p?.Supertip != null) return p.Supertip;
             bool en, rel, pres; lock (_gate) { en = _english; rel = _appRelaunching; pres = _hasPresentation; }
-            if (rel) return en ? "Eapsilon is restarting. Your command will run in a moment." : "Eapsilon redémarre. Votre commande sera exécutée dans un instant.";
+            if (rel) return en ? "Omegia is restarting. Your command will run in a moment." : "Omegia redémarre. Votre commande sera exécutée dans un instant.";
             var c = RibbonModel.Find(id);
             if (c == null) return "";
             if (c.NeedsPresentation && !pres)

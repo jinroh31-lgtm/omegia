@@ -198,8 +198,8 @@ public class HostBridgeTests
         var inv = new FakeInvoker(); var (app, pres, parts) = Om.Build();
         var ann = new List<HostWriteAnnouncement>();
         using var gw = Gateway(inv, app, ann: ann);
-        Assert.Equal(WriteStatus.Written, (await gw.WriteCustomXmlPartAsync("<eapsilon:project xmlns:eapsilon=\"urn:loriot:project:1\" id=\"a\"/>")).Status);
-        Assert.Equal(WriteStatus.Written, (await gw.WriteCustomXmlPartAsync("<eapsilon:project xmlns:eapsilon=\"urn:loriot:project:1\" id=\"b\"/>")).Status);
+        Assert.Equal(WriteStatus.Written, (await gw.WriteCustomXmlPartAsync("<omegia:project xmlns:omegia=\"urn:loriot:project:1\" id=\"a\"/>")).Status);
+        Assert.Equal(WriteStatus.Written, (await gw.WriteCustomXmlPartAsync("<omegia:project xmlns:omegia=\"urn:loriot:project:1\" id=\"b\"/>")).Status);
         Assert.Equal(1, Convert.ToInt32(parts.M["Count"](Array.Empty<object>())));   // la partie est remplacée, pas dupliquée
         Assert.Equal(WriteStatus.Written, (await gw.SetAltTextAsync(256, 3, "Photo : lavage des mains")).Status);
         Assert.Equal(WriteStatus.Written, (await gw.SetDecorativeAsync(256, 4, true)).Status);

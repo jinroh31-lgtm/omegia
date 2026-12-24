@@ -10,7 +10,7 @@ namespace Loriot.App;
 /// <summary>Habillage du lecteur (F-136, F-056) : la page montre le vrai lecteur ; un habillage s'exporte et s'importe avec son logo.</summary>
 internal sealed partial class AppHost
 {
-    private const string LookFormat = "eapsilon.look"; private const int LogoMax = 2_000_000;
+    private const string LookFormat = "omegia.look"; private const int LogoMax = 2_000_000;
     private static readonly Dictionary<string, string> LogoTypes = new(StringComparer.OrdinalIgnoreCase) { [".png"] = "image/png", [".jpg"] = "image/jpeg", [".jpeg"] = "image/jpeg", [".svg"] = "image/svg+xml", [".webp"] = "image/webp", [".gif"] = "image/gif" };
 
     private static (string Ref, string Src) StoreLogo(ProjectSession s, byte[] data, string ext)
@@ -50,12 +50,12 @@ internal sealed partial class AppHost
                         }
                     case "export":
                         {
-                            var d = new Microsoft.Win32.SaveFileDialog { FileName = _s["look.file"] + ".eapsilon-look", Filter = _s["look.type"] + "|*.eapsilon-look", InitialDirectory = Path.GetDirectoryName(s.PresentationPath) }; if (LookForPage(s) is not { } k || d.ShowDialog(w) != true) break;
+                            var d = new Microsoft.Win32.SaveFileDialog { FileName = _s["look.file"] + ".omegia-look", Filter = _s["look.type"] + "|*.omegia-look", InitialDirectory = Path.GetDirectoryName(s.PresentationPath) }; if (LookForPage(s) is not { } k || d.ShowDialog(w) != true) break;
                             (k["logo"] as JsonObject)?.Remove("ref"); AtomicFile.Write(d.FileName, DeterministicJson.ToBytes(new JsonObject { ["format"] = LookFormat, ["version"] = 1, ["look"] = k })); Said(_s["look.exported", ("file", d.FileName)]); break;
                         }
                     case "import":
                         {
-                            var d = new Microsoft.Win32.OpenFileDialog { Filter = _s["look.type"] + "|*.eapsilon-look" }; if (s.ReadOnly || d.ShowDialog(w) != true) break; if (ReadLook(s, d.FileName) is not { } k) { Said(_s["look.bad"], true); break; }
+                            var d = new Microsoft.Win32.OpenFileDialog { Filter = _s["look.type"] + "|*.omegia-look;*.eapsilon-look" }; if (s.ReadOnly || d.ShowDialog(w) != true) break; if (ReadLook(s, d.FileName) is not { } k) { Said(_s["look.bad"], true); break; }
                             w.Post(new JsonObject { ["type"] = "imported", ["look"] = k, ["said"] = _s["look.imported", ("file", Path.GetFileName(d.FileName))] }); break;
                         }
                 }
@@ -81,7 +81,7 @@ internal sealed partial class AppHost
     {
         try
         {
-            if (new FileInfo(file).Length > 2 * LogoMax || JsonNode.Parse(File.ReadAllText(file)) is not JsonObject f || (string?)f["format"] != LookFormat || f["look"] is not JsonObject k) return null; var o = LookContent.Clean(k);
+            if (new FileInfo(file).Length > 2 * LogoMax || JsonNode.Parse(File.ReadAllText(file)) is not JsonObject f || FormerName.Format(f) != LookFormat || f["look"] is not JsonObject k) return null; var o = LookContent.Clean(k);
             if (k["logo"] is JsonObject g && (string?)g["src"] is { } u && System.Text.RegularExpressions.Regex.Match(u, "^data:([a-z+/]+);base64,(.+)$") is { Success: true } x && LogoTypes.FirstOrDefault(t => t.Value == x.Groups[1].Value).Key is { } ext) { var (r, src) = StoreLogo(s, System.Convert.FromBase64String(x.Groups[2].Value), ext); o["logo"] = new JsonObject { ["ref"] = r, ["src"] = src, ["name"] = (string?)g["name"] ?? "", ["alt"] = (string?)g["alt"] ?? "", ["link"] = (string?)g["link"] ?? "" }; }
             return o;
         }

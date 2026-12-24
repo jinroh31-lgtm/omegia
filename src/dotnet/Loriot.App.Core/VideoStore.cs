@@ -9,7 +9,7 @@ namespace Loriot.App;
 /// </summary>
 public sealed class VideoStore
 {
-    public const string Format = "eapsilon.video", FileName = "montage.video.json";
+    public const string Format = "omegia.video", FileName = "montage.video.json";
     public static readonly string[] Tracks = { "screen", "cam", "mic", "sys" }, Outputs = { "export", "slide", "voice" };
     public string Dir { get; }
     public string Media => Path.Combine(Dir, "media");
@@ -55,11 +55,11 @@ public sealed class VideoStore
 
     public void Save(JsonObject f)
     {
-        var o = (JsonObject)f.DeepClone(); if ((string?)o["format"] != Format) throw new InvalidDataException("pas un projet vidéo"); Directory.CreateDirectory(Dir); AtomicFile.Write(ProjectFile, DeterministicJson.ToBytes(o));
+        var o = (JsonObject)f.DeepClone(); if (Loriot.Project.FormerName.Format(o) != Format) throw new InvalidDataException("pas un projet vidéo"); Directory.CreateDirectory(Dir); AtomicFile.Write(ProjectFile, DeterministicJson.ToBytes(o));
     }
     public JsonObject? Load()
     {
-        try { return File.Exists(ProjectFile) && JsonNode.Parse(File.ReadAllText(ProjectFile)) is JsonObject o && (string?)o["format"] == Format && ((int?)o["version"] ?? 1) <= 1 ? o : null; } catch (System.Text.Json.JsonException) { return null; }
+        try { return File.Exists(ProjectFile) && JsonNode.Parse(File.ReadAllText(ProjectFile)) is JsonObject o && Loriot.Project.FormerName.Format(o) == Format && ((int?)o["version"] ?? 1) <= 1 ? o : null; } catch (System.Text.Json.JsonException) { return null; }
     }
     /// <summary>Pistes laissées ouvertes par une panne.</summary>
     public JsonArray Interrupted() => new(Tracks.Where(k => File.Exists(Part(k)) && File.Exists(Part(k, ".log")) && new FileInfo(Part(k)).Length > 0).Select(k => (JsonNode)new JsonObject { ["k"] = k, ["log"] = File.ReadAllText(Part(k, ".log")), ["size"] = new FileInfo(Part(k)).Length }).ToArray());

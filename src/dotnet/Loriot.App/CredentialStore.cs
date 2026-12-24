@@ -24,7 +24,7 @@ internal sealed class CredentialStore : ISecretStore
     public void Set(string name, string? value)
     {
         if (string.IsNullOrEmpty(value)) { if (!CredDeleteW(name, Generic, 0) && Marshal.GetLastWin32Error() is var e && e != NotFound) throw new Win32Exception(e); return; }
-        var b = Encoding.Unicode.GetBytes(value); IntPtr blob = Marshal.AllocHGlobal(b.Length), target = Marshal.StringToHGlobalUni(name), user = Marshal.StringToHGlobalUni("Eapsilon");
+        var b = Encoding.Unicode.GetBytes(value); IntPtr blob = Marshal.AllocHGlobal(b.Length), target = Marshal.StringToHGlobalUni(name), user = Marshal.StringToHGlobalUni("Omegia");
         try { Marshal.Copy(b, 0, blob, b.Length); var c = new CREDENTIAL { Type = Generic, TargetName = target, UserName = user, CredentialBlob = blob, CredentialBlobSize = (uint)b.Length, Persist = LocalMachine }; if (!CredWriteW(ref c, 0)) throw new Win32Exception(Marshal.GetLastWin32Error()); }
         finally { for (var i = 0; i < b.Length; i++) Marshal.WriteByte(blob, i, 0); Marshal.FreeHGlobal(blob); Marshal.FreeHGlobal(target); Marshal.FreeHGlobal(user); }
     }

@@ -16,7 +16,7 @@ internal sealed partial class AppHost
 {
     private sealed class VideoEditing { public required VideoStore Store { get; set; } public required WebWindow Window { get; init; } public InputHooks? Hooks; public bool Closing, Bar; public long Slide; public int SlideNo; public string? ExportTo; public Rect Bounds; public bool Top; public readonly List<IntPtr> Hidden = new(); }
     private VideoEditing? _video;
-    public static string VideoRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "Eapsilon");
+    public static string VideoRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "Omegia");
     private static readonly (string What, uint Vk, string Name)[] Hot = { ("pause", 0x78, "F9"), ("stop", 0x79, "F10"), ("abort", 0x7A, "F11") };
 
     /// <param name="file">projet à ouvrir ; null : nouvelle capture, ou reprise d'une capture interrompue</param>
@@ -54,7 +54,7 @@ internal sealed partial class AppHost
         else { SetWindowDisplayAffinity(h, 0); w.Compact(false); w.Left = e.Bounds.Left; w.Top = e.Bounds.Top; w.Width = e.Bounds.Width; w.Height = e.Bounds.Height; w.Topmost = e.Top; w.Front(); }
         HotKeys(e, on); ShareBar(e, on);
     }
-    /// <summary>La barre « … partage votre écran » du moteur web se retrouverait dans la vidéo : elle est masquée pendant la prise (la barre d'Eapsilon indique la capture et permet de l'arrêter), puis rendue.</summary>
+    /// <summary>La barre « … partage votre écran » du moteur web se retrouverait dans la vidéo : elle est masquée pendant la prise (la barre d'Omegia indique la capture et permet de l'arrêter), puis rendue.</summary>
     private void ShareBar(VideoEditing e, bool on)
     {
         if (!on) { foreach (var x in e.Hidden) if (IsWindow(x)) ShowWindow(x, 8 /* sans l'activer */); e.Hidden.Clear(); return; }
@@ -119,7 +119,7 @@ internal sealed partial class AppHost
         win.Post(new JsonObject { ["type"] = "diag" }); win.Show();
     }
 
-    private void PickVideo(Window owner) { var d = new Microsoft.Win32.OpenFileDialog { Filter = "Eapsilon|" + VideoStore.FileName, InitialDirectory = Directory.Exists(VideoRoot) ? VideoRoot : null }; if (d.ShowDialog(owner) == true) _ = Run("vidéo", () => OpenVideo(0, d.FileName)); }
+    private void PickVideo(Window owner) { var d = new Microsoft.Win32.OpenFileDialog { Filter = "Omegia|" + VideoStore.FileName, InitialDirectory = Directory.Exists(VideoRoot) ? VideoRoot : null }; if (d.ShowDialog(owner) == true) _ = Run("vidéo", () => OpenVideo(0, d.FileName)); }
 
     [DllImport("user32.dll", SetLastError = true)] private static extern bool SetWindowDisplayAffinity(IntPtr h, uint a);
     [DllImport("user32.dll")] private static extern bool RegisterHotKey(IntPtr h, int id, uint mod, uint vk);

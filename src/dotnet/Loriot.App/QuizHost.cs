@@ -116,12 +116,12 @@ internal sealed partial class AppHost
                 }
             case "castSave":
                 {
-                    if (m["cast"] is not JsonObject cast) return; var d = new Microsoft.Win32.SaveFileDialog { FileName = ModulePublisher.SafeName((string?)cast["name"] ?? "personnage") + ".personnage.json", Filter = "Personnage Eapsilon|*.personnage.json" }; if (d.ShowDialog(w) != true) return;
+                    if (m["cast"] is not JsonObject cast) return; var d = new Microsoft.Win32.SaveFileDialog { FileName = ModulePublisher.SafeName((string?)cast["name"] ?? "personnage") + ".personnage.json", Filter = "Personnage Omegia|*.personnage.json" }; if (d.ShowDialog(w) != true) return;
                     await Task.Run(() => e.Store.ExportCast(d.FileName, cast)); Say(_s["dialogue.castSaved", ("file", d.FileName)]); break;
                 }
             case "castLoad":
                 {
-                    var d = new Microsoft.Win32.OpenFileDialog { Filter = "Personnage Eapsilon|*.personnage.json" }; if (d.ShowDialog(w) != true) return;
+                    var d = new Microsoft.Win32.OpenFileDialog { Filter = "Personnage Omegia|*.personnage.json" }; if (d.ShowDialog(w) != true) return;
                     if (await Task.Run(() => e.Store.ImportCast(d.FileName)) is { } c) w.Post(new JsonObject { ["type"] = "cast", ["cast"] = c }); else Say(_s["dialogue.castBad"]); break;
                 }
             case "voice": { var data = System.Convert.FromBase64String((string?)m["data"] ?? ""); var r = await Task.Run(() => e.Store.SaveVoice(data)); w.Post(new JsonObject { ["type"] = "media", ["ref"] = r, ["kind"] = "audio" }); break; }
@@ -249,7 +249,7 @@ internal sealed partial class AppHost
 
     private (string Dir, string Id)? PickQuiz(Window owner, ContentKind kind)
     {
-        var d = new Microsoft.Win32.OpenFileDialog { Filter = _s[kind.Prop + ".title"] + " Eapsilon|*" + kind.Suffix }; if (d.ShowDialog(owner) != true) return null;
+        var d = new Microsoft.Win32.OpenFileDialog { Filter = _s[kind.Prop + ".title"] + " Omegia|*" + kind.Suffix }; if (d.ShowDialog(owner) != true) return null;
         var folder = Path.GetDirectoryName(d.FileName)!; var name = Path.GetFileName(d.FileName);
         if (!name.EndsWith(kind.Suffix, StringComparison.OrdinalIgnoreCase) || !string.Equals(Path.GetFileName(folder), "contents", StringComparison.OrdinalIgnoreCase) || Path.GetDirectoryName(folder) is not { } dir || new QuizStore(dir, kind).Load(name[..^kind.Suffix.Length]) == null) { (owner as ToolWindow)?.Say(_s[kind.Prop + ".badFile"]); return null; }
         return (dir, name[..^kind.Suffix.Length]);

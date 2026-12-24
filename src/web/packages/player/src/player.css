@@ -1,4 +1,4 @@
-/* Coquille du lecteur Eapsilon. Couleurs : jetons de design/out/tokens.css uniquement (aucune couleur littérale). */
+/* Coquille du lecteur Omegia. Couleurs : jetons de design/out/tokens.css uniquement (aucune couleur littérale). */
 html, body { margin: 0; height: 100%; background: var(--c-fond); color: var(--c-texte); font-family: var(--f-texte); font-size: var(--tl-1); line-height: var(--interligne); }
 #lrt-root { height: 100%; }
 .lp { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; position: relative; }

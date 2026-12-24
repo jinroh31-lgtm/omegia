@@ -12,7 +12,7 @@ export function onColor(h: string) { const w = contrast(h, '#ffffff'), d = contr
 export function readable(c: string, bg: string, min = 4.5) { const to = onColor(bg); let r = c; for (let i = 0; i < 20 && contrast(r, bg) < min; i++) r = mix(r, to, 0.12); return contrast(r, bg) < min ? to : r; }
 
 export const THEMES: { id: string; fr: string; en: string; theme: QuizTheme }[] = [
-  { id: 'eapsilon', fr: 'Eapsilon', en: 'Eapsilon', theme: {} },
+  { id: 'omegia', fr: 'Omegia', en: 'Omegia', theme: {} },
   { id: 'craie', fr: 'Craie', en: 'Chalk', theme: { background: '#F6F4EF', accent: '#8A3F24' } },
   { id: 'lagon', fr: 'Lagon', en: 'Lagoon', theme: { background: '#EAF6F8', accent: '#0B6E8A' } },
   { id: 'verger', fr: 'Verger', en: 'Orchard', theme: { background: '#F1F6EA', accent: '#3F6B1F' } },

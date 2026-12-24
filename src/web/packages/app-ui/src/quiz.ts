@@ -19,7 +19,7 @@ let f: QuizFile, init: Init, sel = 'settings', dirty = false, view: QuizView | n
 const past: string[] = [], future: string[] = []; let lastKey = '', lastAt = 0;
 const snap = () => JSON.stringify([f, init.attach]);
 
-function blank(): QuizFile { return normalize({ format: 'eapsilon.quiz', version: 1, id: '', title: L('newTitle'), lang, kind: 'graded', intro: { show: false, title: '', text: '' }, settings: { ...SETTINGS, ...(base ? { theme: base } : {}) }, groups: [{ id: uid(), title: L('group') + ' 1', mode: 'all', questions: [] }] }); }
+function blank(): QuizFile { return normalize({ format: 'omegia.quiz', version: 1, id: '', title: L('newTitle'), lang, kind: 'graded', intro: { show: false, title: '', text: '' }, settings: { ...SETTINGS, ...(base ? { theme: base } : {}) }, groups: [{ id: uid(), title: L('group') + ' 1', mode: 'all', questions: [] }] }); }
 const multi = new Set<string>(); let tab: 'content' | 'layout' = 'content', picked: string | null = null;
 function make(type: QuestionType): Question {
   const c = (text = '', correct = false) => ({ id: uid(), text, correct }), q: Question = { id: uid(), type, prompt: '', feedback: { mode: type === 'info' ? 'none' : 'result' } };

@@ -22,7 +22,7 @@ public static class EditorCatalog
             try
             {
                 var o = JsonNode.Parse(File.ReadAllText(f)) as JsonObject;
-                if ((string?)o?["format"] != "eapsilon.editor") continue;
+                if (Loriot.Project.FormerName.Format(o) != "omegia.editor") continue;
                 var t = new ContentType((string)o!["id"]!, (string?)o["label"]?["fr"] ?? (string)o["id"]!, (string?)o["label"]?["en"] ?? (string)o["id"]!,
                     (string?)o["icon"] ?? "puzzle-piece", (int?)o["lot"] ?? 1, (bool?)o["needsHost"] ?? false);
                 if (delivered(t.Lot) && list.All(x => x.Id != t.Id)) list.Add(t);

@@ -7,7 +7,7 @@ import type { PlayerConfig } from './config';
 import { openSession, safeStorage, type Shell } from './shell';
 
 export interface LangEntry { lang: string; dir: string; name: string; title: string; family: number }
-export interface LangsFile { format: 'eapsilon.langs'; version: 1; title: string; projectId: string; structureVersion: string; lms?: PlayerConfig['lms']; list: LangEntry[] }
+export interface LangsFile { format: 'omegia.langs'; version: 1; title: string; projectId: string; structureVersion: string; lms?: PlayerConfig['lms']; list: LangEntry[] }
 
 /** « Choisissez votre langue », dans la langue proposée ; anglais à défaut. */
 const PROMPT: Record<string, string> = { fr: 'Choisissez votre langue', en: 'Choose your language', es: 'Elija su idioma', de: 'Wählen Sie Ihre Sprache', it: 'Scelga la lingua', pt: 'Escolha o seu idioma' };
@@ -31,7 +31,7 @@ export class Languages {
   get limit() { return this.session ? (SUSPEND_LIMIT as Record<string, number>)[this.file.lms!.standard] ?? 1_000_000 : 1_000_000; }
   /** place laissée à l'état d'une langue */
   get budget() { return this.limit - 24 - this.cur.lang.length; }
-  private get key() { return `eapsilon:${this.file.projectId}:langues`; }
+  private get key() { return `omegia:${this.file.projectId}:langues`; }
 
   async start() {
     const f = this.file; this.session = await openSession(f.lms, { projectId: f.projectId, structureVersion: f.structureVersion, onConnectionLost: () => this.shell?.lost() }, f.title, f.list[0].lang);
@@ -47,7 +47,7 @@ export class Languages {
     if (this.session) this.session.saveProgress(location, out); else if (keep) try { safeStorage()?.setItem(this.key, out); } catch { /* quota ou navigation privée */ }
   }
   private async open(l: LangEntry) {
-    this.cur = l; LRT.scope = l.dir + '/'; this.shell = this.make(this); (window as unknown as { EapsilonPlayer: Shell }).EapsilonPlayer = this.shell; await this.shell.start();
+    this.cur = l; LRT.scope = l.dir + '/'; this.shell = this.make(this); (window as unknown as { OmegiaPlayer: Shell }).OmegiaPlayer = this.shell; await this.shell.start();
   }
   async change(l: LangEntry) {
     if (this.moving) return; this.moving = true;
@@ -72,4 +72,4 @@ export class Languages {
   }
 }
 
-export async function startLanguages(mount: HTMLElement, make: (l: Languages) => Shell) { const l = new Languages(await LRT.get<LangsFile>('langs'), mount, make); (window as unknown as { EapsilonLangs: Languages }).EapsilonLangs = l; await l.start(); return l.shell; }
+export async function startLanguages(mount: HTMLElement, make: (l: Languages) => Shell) { const l = new Languages(await LRT.get<LangsFile>('langs'), mount, make); (window as unknown as { OmegiaLangs: Languages }).OmegiaLangs = l; await l.start(); return l.shell; }

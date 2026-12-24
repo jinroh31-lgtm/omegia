@@ -1,4 +1,4 @@
-/* Amorce ES5 du module Eapsilon (architecture §1.5, D-17 ; jury T-10). Aucune syntaxe ES2015+ (vérifiée au build).
+/* Amorce ES5 du module Omegia (architecture §1.5, D-17 ; jury T-10). Aucune syntaxe ES2015+ (vérifiée au build).
    Capacités testées : socle toujours exigé + capacités déclarées par la publication dans data-lrt-caps
    (ex. « deflate,mathml ») et testées seulement si le module les utilise. Aucune chaîne d'interface ici :
    la page d'information est une section statique de index.html, dans la langue du module. */

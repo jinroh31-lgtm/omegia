@@ -99,7 +99,7 @@ describe('T-11 reprise après perte de la plateforme', () => {
     const simA = new SimulatedLms('scorm12', { learnerId: 'alice' });
     const a = new ScormSession(simA.api() as never, { standard: 'scorm12', projectId: 'p1', structureVersion: 'v1', storage });
     a.initialize();
-    expect(a.localKey()).toBe('eapsilon:p1:v1:alice');
+    expect(a.localKey()).toBe('omegia:p1:v1:alice');
     // perte de liaison : l'API lève une exception
     (simA as unknown as { setValue: unknown }).setValue = () => { throw new Error('réseau'); };
     expect(a.saveProgress('s9', 'd1.xyz')).toBe(false);

@@ -32,7 +32,7 @@ public sealed class AiSettings
 
     public bool Ready => Mode != AiMode.None && Problem() == null && Model.Length > 0;
     public string Host => Uri.TryCreate(Url, UriKind.Absolute, out var u) ? u.Authority : "";
-    public string SecretName => "Eapsilon/ia/" + Host;
+    public string SecretName => "Omegia/ia/" + Host;
     /// <summary>Le moteur tourne sur cet ordinateur même : ce qu'on lui confie n'en sort pas.</summary>
     public bool OnThisComputer => Ready && Mode == AiMode.Local && Uri.TryCreate(Url, UriKind.Absolute, out var u) && u.IsLoopback;
     /// <summary>Caractères de texte envoyés en une fois : un modèle local a souvent une mémoire courte et ignore le reste sans le dire.</summary>

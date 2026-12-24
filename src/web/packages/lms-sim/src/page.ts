@@ -11,7 +11,7 @@ const w = window as unknown as Record<string, unknown>;
 function install() {
   delete w.API; delete w.API_1484_11;
   w[std === 'scorm12' ? 'API' : 'API_1484_11'] = sim.api();
-  w.EapsilonSim = { sim, log: () => sim.log, state: () => sim.finalState(), outOfSequence: () => sim.outOfSequence, snapshot: () => sim.snapshot() };
+  w.OmegiaSim = { sim, log: () => sim.log, state: () => sim.finalState(), outOfSequence: () => sim.outOfSequence, snapshot: () => sim.snapshot() };
 }
 const $ = (id: string) => document.getElementById(id)!;
 function render() {

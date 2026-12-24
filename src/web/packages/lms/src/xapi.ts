@@ -71,19 +71,19 @@ export class XapiSession implements LmsSession {
         this.template = (d.contextTemplate as Json) ?? {}; this.mode = (d.launchMode as string) ?? 'Normal'; this.mastery = typeof d.masteryScore === 'number' ? d.masteryScore : null; this.ret = typeof d.returnURL === 'string' && /^https?:/i.test(d.returnURL) ? d.returnURL : null;
         await this.getJson('agents/profile', { profileId: 'cmi5LearnerPreferences', agent: JSON.stringify(this.L.actor) }).catch(() => null); // lecture exigée par la norme ; aucune préférence requise ici
       } else this.auth = this.L.auth ?? '';
-      const st = await this.getJson('activities/state', this.stateQ('eapsilon.reprise')).catch(() => null);
+      const st = await this.getJson('activities/state', this.stateQ('omegia.reprise')).catch(() => null);
       if (st) { this.hadState = true; this.suspend = (st.suspend as string) ?? ''; this.saved = (st.earned as typeof this.saved) ?? {}; }
     } catch (e) { this.note('initialize', [], '', String(e)); this.o.onConnectionLost?.(); return false; }
     this.state = 'running'; this.started = this.now();
     if (!this.c5) { try { const old = JSON.parse(this.o.storage?.getItem(this.key('file')) ?? '[]') as Json[]; if (old.length) { this.queue.push(...old); this.o.storage?.removeItem(this.key('file')); } } catch { /* stockage illisible */ } }
     this.push('initialized'); this.flush(); return true;
   }
-  private key(x: string) { return `eapsilon:${this.o.projectId}:${JSON.stringify(this.L.actor).length}:${this.L.registration}:${x}`; }
+  private key(x: string) { return `omegia:${this.o.projectId}:${JSON.stringify(this.L.actor).length}:${this.L.registration}:${x}`; }
 
   /** Relevé construit selon le verbe : contexte de la plateforme, catégories cmi5, durée quand la norme l'exige. */
   statement(verb: string, extra: { result?: Json; object?: Json } = {}): Json {
     const t = JSON.parse(JSON.stringify(this.template)) as { contextActivities?: Record<string, Json[]>; extensions?: Json }, defined = verb !== 'answered' && verb !== 'progressed', move = ['completed', 'passed', 'failed'].includes(verb);
-    const ctx: Json = { ...t, ...(this.L.registration ? { registration: this.L.registration } : {}), language: this.o.lang, platform: 'Eapsilon' }; const act = { ...(t.contextActivities ?? {}) };
+    const ctx: Json = { ...t, ...(this.L.registration ? { registration: this.L.registration } : {}), language: this.o.lang, platform: 'Omegia' }; const act = { ...(t.contextActivities ?? {}) };
     if (this.c5 && defined) act.category = [...(act.category ?? []).filter(c => !String(c.id).startsWith(C5 + 'categories/')), { id: C5 + 'categories/cmi5' }, ...(move ? [{ id: C5 + 'categories/moveon' }] : [])];
     if (!defined) act.parent = [...(act.parent ?? []), { objectType: 'Activity', id: this.L.activityId }];
     if (Object.keys(act).length) ctx.contextActivities = act;
@@ -111,7 +111,7 @@ export class XapiSession implements LmsSession {
   returnUrl() { return this.ret; }
   private save(keepalive = false) {
     const body = JSON.stringify({ suspend: this.suspend, earned: this.saved });
-    const run = async () => { try { const r = await this.http(this.url('activities/state', this.stateQ('eapsilon.reprise')), { method: 'PUT', headers: this.head(true), body, keepalive }); this.note('PUT state', [], String(r.status)); if (!r.ok) throw new Error('HTTP ' + r.status); this.o.storage?.removeItem(this.key('etat')); } catch (e) { this.note('PUT state', [], '', String(e)); try { this.o.storage?.setItem(this.key('etat'), this.suspend); } catch { /* quota */ } } };
+    const run = async () => { try { const r = await this.http(this.url('activities/state', this.stateQ('omegia.reprise')), { method: 'PUT', headers: this.head(true), body, keepalive }); this.note('PUT state', [], String(r.status)); if (!r.ok) throw new Error('HTTP ' + r.status); this.o.storage?.removeItem(this.key('etat')); } catch (e) { this.note('PUT state', [], '', String(e)); try { this.o.storage?.setItem(this.key('etat'), this.suspend); } catch { /* quota */ } } };
     if (keepalive) void run(); else this.sending = this.sending.then(run);
   }
   saveProgress(_location: string, suspend: string): boolean { if (!this.connected) return false; this.suspend = suspend; this.save(); return true; }

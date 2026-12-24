@@ -16,7 +16,7 @@ public static class ActivityPackage
 {
     public static bool Is(LmsTarget t) => t is LmsTarget.Xapi or LmsTarget.Cmi5;
     /// <summary>Identifiant d'activité : IRI non résoluble, dérivé du projet seul (aucun domaine imposé).</summary>
-    public static string ActivityId(string projectId) => "urn:eapsilon:" + projectId.ToLowerInvariant();
+    public static string ActivityId(string projectId) => "urn:omegia:" + projectId.ToLowerInvariant();
 
     public static (string Name, XDocument Doc) Build(LmsTarget t, ScormMetadata m, string activity, bool graded)
     {
@@ -121,7 +121,7 @@ public static class ScormManifest
         XNamespace lom = "http://ltsc.ieee.org/xsd/LOM";
         XElement Str(string tag, string text) => new(lom + tag, new XElement(lom + "string", new XAttribute("language", meta.Lang), text));
         var general = new XElement(lom + "general",
-            new XElement(lom + "identifier", new XElement(lom + "catalog", "eapsilon"), new XElement(lom + "entry", meta.Identifier)),
+            new XElement(lom + "identifier", new XElement(lom + "catalog", "omegia"), new XElement(lom + "entry", meta.Identifier)),
             Str("title", meta.CourseTitle), new XElement(lom + "language", meta.Lang));
         if (meta.Description.Length > 0) general.Add(Str("description", meta.Description));
         foreach (var k in meta.Keywords.Where(k => k.Length > 0)) general.Add(Str("keyword", k));
@@ -171,7 +171,7 @@ public static class ScormValidator
         foreach (var r in roots)
         {
             using var reader = XmlReader.Create(new EmbeddedResolver(ScormManifest.SchemaFolder(target)).Open(r),
-                new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null }, "eapsilon-schema:///" + r);
+                new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null }, "omegia-schema:///" + r);
             set.Add(null, reader);
         }
         set.Compile();
@@ -223,6 +223,6 @@ public static class ScormValidator
             return s ?? throw new FileNotFoundException("schéma non incorporé : " + name);
         }
         public override object? GetEntity(Uri absoluteUri, string? role, Type? ofObjectToReturn) => Open(Path.GetFileName(absoluteUri.AbsolutePath));
-        public override Uri ResolveUri(Uri? baseUri, string? relativeUri) => new("eapsilon-schema:///" + Path.GetFileName(relativeUri ?? ""));
+        public override Uri ResolveUri(Uri? baseUri, string? relativeUri) => new("omegia-schema:///" + Path.GetFileName(relativeUri ?? ""));
     }
 }

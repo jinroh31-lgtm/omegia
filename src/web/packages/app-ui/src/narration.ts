@@ -48,7 +48,7 @@ async function store(x: Float32Array): Promise<string> { const r = (await ask({ 
 const newClip = (name: string, ref: string, ms: number, at: number): Clip => ({ id: uid(), name, ref, at: Math.round(at), srcMs: ms, from: 0, to: ms, edits: {} });
 
 // ------------------------------------------------------------------ aperçu : le module dans un cadre
-let frame: HTMLIFrameElement | null = null; const audio = new Audio(), P = () => (frame?.contentWindow as unknown as { EapsilonPlayer?: Shell } | null)?.EapsilonPlayer, player = () => P()?.engine.current ?? null;
+let frame: HTMLIFrameElement | null = null; const audio = new Audio(), P = () => (frame?.contentWindow as unknown as { OmegiaPlayer?: Shell } | null)?.OmegiaPlayer, player = () => P()?.engine.current ?? null;
 let timing: SlideTiming | null = null, playing = false, turn = 0, url = '', soon = 0;
 function loadModule() {
   ready = false; frame = el('iframe', { title: L('slides'), class: 'nt-frame' }); frame.src = `/module/index.html?t=${Date.now()}`; const t0 = Date.now();

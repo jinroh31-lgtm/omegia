@@ -228,7 +228,7 @@ export class ScormSession implements LmsSession {
 
   // ---- stockage local de secours (perte de la plateforme) ----
   /** Clé : apprenant + projet + version de structure (jury T-11) — jamais partagée entre apprenants d'un même poste. */
-  localKey(): string { return `eapsilon:${this.opt.projectId}:${this.opt.structureVersion}:${this.learner}`; }
+  localKey(): string { return `omegia:${this.opt.projectId}:${this.opt.structureVersion}:${this.learner}`; }
 
   private writeLocal(suspend: string, pending: boolean) {
     try { this.opt.storage?.setItem(this.localKey(), JSON.stringify({ suspend, pending })); } catch { /* quota, navigation privée */ }

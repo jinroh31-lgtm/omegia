@@ -290,7 +290,7 @@ public class ProjectTests
             File.WriteAllText(Path.Combine(dataDir, "media", "a.m4a"), "audio");
             s.Document.Slide("s1")["hidden"] = true; s.Save();
         }
-        var zip = t.P("Module.eapsilon.zip");
+        var zip = t.P("Module.omegia.zip");
         ProjectArchive.Export(pres, dataDir, zip);
         Assert.Empty(ProjectArchive.Verify(zip));
         var imported = ProjectArchive.Import(zip, t.P("autre-poste"), replaceExisting: false);

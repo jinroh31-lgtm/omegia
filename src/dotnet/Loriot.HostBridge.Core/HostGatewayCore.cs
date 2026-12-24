@@ -10,7 +10,7 @@ public sealed class DedicatedWorker : IDisposable
     private readonly Thread _t;
     public int ThreadId { get; private set; }
 
-    public DedicatedWorker(bool sta, string name = "eapsilon-hote", Action? onStart = null)
+    public DedicatedWorker(bool sta, string name = "omegia-hote", Action? onStart = null)
     {
         _t = new Thread(() =>
         {
@@ -325,14 +325,15 @@ public sealed class HostGatewayCore : IHostSession, IHostExport, IHostCommands, 
             _c.Set(_c.Get(_c.Get(ph, "TextFrame")!, "TextRange")!, "Text", text);
         }, ct);
 
-    public const string VideoTag = "EAPSILONVIDEO";
+    public const string VideoTag = "OMEGIAVIDEO"; private const string FormerVideoTag = "EAPSILONVIDEO";   // nom porté jusqu'à la version 0.34.0
+    private string TagOf(object shape) { var t = _c.Get(shape, "Tags")!; return (string?)_c.Call(t, "Item", VideoTag) is { Length: > 0 } x ? x : (string?)_c.Call(t, "Item", FormerVideoTag) ?? ""; }
     private List<object> Tagged(object slide, string? project)
     {
         var l = new List<object>(); var shapes = _c.Get(slide, "Shapes")!; var n = Convert.ToInt32(_c.Get(shapes, "Count"), CultureInfo.InvariantCulture);
-        for (var i = 1; i <= n; i++) { var s = _c.Call(shapes, "Item", i)!; var t = (string?)_c.Call(_c.Get(s, "Tags")!, "Item", VideoTag) ?? ""; if (t.Length > 0 && (project == null || string.Equals(t, project, StringComparison.OrdinalIgnoreCase))) l.Add(s); else _c.Release(s); }
+        for (var i = 1; i <= n; i++) { var s = _c.Call(shapes, "Item", i)!; var t = TagOf(s); if (t.Length > 0 && (project == null || string.Equals(t, project, StringComparison.OrdinalIgnoreCase))) l.Add(s); else _c.Release(s); }
         return l;
     }
-    public Task<string?> VideoTagAsync(long slideId, CancellationToken ct = default) => Guarded<string?>((_, pres) => { var s = Tagged(Slide(pres, slideId), null).FirstOrDefault(); return s == null ? null : (string?)_c.Call(_c.Get(s, "Tags")!, "Item", VideoTag); }, ct);
+    public Task<string?> VideoTagAsync(long slideId, CancellationToken ct = default) => Guarded<string?>((_, pres) => { var s = Tagged(Slide(pres, slideId), null).FirstOrDefault(); return s == null ? null : TagOf(s); }, ct);
 
     private static readonly string[] PlayOptions = { "PlayOnEntry", "HideWhileNotPlaying", "LoopUntilStopped", "RewindMovie", "PauseAnimation" }, MediaOptions = { "Muted", "Volume" };
     public async Task<WriteResult> InsertVideoAsync(long slideId, string file, string altText, string projectFile, CancellationToken ct = default)

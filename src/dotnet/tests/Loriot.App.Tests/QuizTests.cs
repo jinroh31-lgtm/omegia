@@ -12,7 +12,7 @@ namespace Loriot.App.Tests;
 public class QuizTests
 {
     private static string Dir() { var d = Path.Combine(Path.GetTempPath(), "eaps-quiz-" + Guid.NewGuid().ToString("N")[..8]); Directory.CreateDirectory(d); return d; }
-    private static JsonObject Quiz(string id = "q1") => JsonNode.Parse($$"""{"format":"eapsilon.quiz","version":1,"id":"{{id}}","title":"Titre","lang":"fr","kind":"graded","settings":{},"groups":[{"id":"g","title":"G","mode":"all","questions":[{"id":"a","type":"single","prompt":"P","choices":[]}]}]}""")!.AsObject();
+    private static JsonObject Quiz(string id = "q1") => JsonNode.Parse($$"""{"format":"omegia.quiz","version":1,"id":"{{id}}","title":"Titre","lang":"fr","kind":"graded","settings":{},"groups":[{"id":"g","title":"G","mode":"all","questions":[{"id":"a","type":"single","prompt":"P","choices":[]}]}]}""")!.AsObject();
 
     [Fact]
     public void Quiz_enregistre_liste_copie_avec_ses_medias()
@@ -32,7 +32,7 @@ public class QuizTests
     public void F097_activite_rangee_copiee_et_publiee_seule()
     {
         var d = Dir(); var d2 = Dir(); var st = new QuizStore(d, ContentKind.Activity); var png = new byte[20]; new byte[] { 0x89, 0x50, 0x4E, 0x47 }.CopyTo(png, 0); var r = st.SaveImage(png); Assert.EndsWith(".png", r); Assert.Throws<InvalidDataException>(() => st.SaveImage(new byte[20]));
-        var a = JsonNode.Parse("{\"format\":\"eapsilon.activity\",\"version\":1,\"id\":\"a1\",\"title\":\"Essai\",\"lang\":\"fr\",\"def\":{\"drive\":true},\"items\":[{\"id\":\"e\",\"media\":{\"kind\":\"image\",\"ref\":\"" + r + "\"}}]}")!.AsObject(); st.Save(a);
+        var a = JsonNode.Parse("{\"format\":\"omegia.activity\",\"version\":1,\"id\":\"a1\",\"title\":\"Essai\",\"lang\":\"fr\",\"def\":{\"drive\":true},\"items\":[{\"id\":\"e\",\"media\":{\"kind\":\"image\",\"ref\":\"" + r + "\"}}]}")!.AsObject(); st.Save(a);
         Assert.Equal(("a1", "Essai", 1), Assert.Single(st.List())); Assert.Empty(new QuizStore(d).List()); Assert.Null(new QuizStore(d).Load("a1")); Assert.Throws<InvalidDataException>(() => new QuizStore(d).Save(a));
         var copy = new QuizStore(d2, ContentKind.Activity).CopyFrom(st, "a1"); Assert.NotNull(QuizContent.MediaFile(d2, r)); Assert.NotEqual("a1", (string?)copy["id"]);
         var (model, project) = QuizContent.Standalone(a, ContentKind.Activity); Assert.Equal("a1", (string?)project.Slides["s1"]!["content"]!["activity"]); Assert.Equal(ContentKind.Activity, ContentKind.Of(project.Slides["s1"]!["content"] as JsonObject)); Assert.Equal(ContentKind.Quiz, ContentKind.Of(null));
@@ -43,7 +43,7 @@ public class QuizTests
     public void F122_livre_range_compte_copie_publie_et_reglages()
     {
         var d = Dir(); var d2 = Dir(); var st = new QuizStore(d, ContentKind.Book); var r = st.SaveFile(new byte[] { 1, 2, 3 }, ".webp"); var t = st.SaveFile(new byte[] { 4 }, ".webp");
-        var b = JsonNode.Parse("{\"format\":\"eapsilon.book\",\"version\":1,\"id\":\"b1\",\"title\":\"Guide\",\"lang\":\"fr\",\"pages\":[{\"img\":{\"ref\":\"" + r + "\"},\"thumb\":{\"ref\":\"" + t + "\"}}]}")!.AsObject(); st.Save(b); Assert.Equal(("b1", "Guide", 1), Assert.Single(st.List()));
+        var b = JsonNode.Parse("{\"format\":\"omegia.book\",\"version\":1,\"id\":\"b1\",\"title\":\"Guide\",\"lang\":\"fr\",\"pages\":[{\"img\":{\"ref\":\"" + r + "\"},\"thumb\":{\"ref\":\"" + t + "\"}}]}")!.AsObject(); st.Save(b); Assert.Equal(("b1", "Guide", 1), Assert.Single(st.List()));
         new QuizStore(d2, ContentKind.Book).CopyFrom(st, "b1"); Assert.NotNull(QuizContent.MediaFile(d2, r)); Assert.NotNull(QuizContent.MediaFile(d2, t)); var (model, project) = QuizContent.Standalone(b, ContentKind.Book); project.Slides["s1"]!["content"]!["gate"] = "attempt"; Assert.Equal(ContentKind.Book, ContentKind.Of(project.Slides["s1"]!["content"] as JsonObject)); Assert.False(QuizContent.GradedContent(d, project.Slides["s1"]!["content"] as JsonObject));
         var cfg = PlayerConfigBuilder.Build(project, (model["slides"] as JsonArray)!.OfType<JsonObject>().ToList(), null, "fr", d)["slides"]!["s1"]!["content"]!; Assert.Equal(("book", "b1", "attempt"), ((string)cfg["kind"]!, (string)cfg["book"]!, (string)cfg["gate"]!)); Assert.Equal("text/javascript; charset=utf-8", Mime(d, "a.mjs")); Assert.Equal("application/wasm", Mime(d, "a.wasm")); Directory.Delete(d, true); Directory.Delete(d2, true);
     }
@@ -82,7 +82,7 @@ public class QuizTests
         st.Append("screen", new byte[] { 1, 2, 3 }, "v 1\n"); st.Append("screen", new byte[] { 4, 5 }, "f 2\n"); st.Append("mic", new byte[] { 9 }, "a\n"); var back = VideoStore.FindInterrupted(root)!; Assert.Equal(st.Dir, back.Dir); var l = back.Interrupted(); Assert.Equal(2, l.Count); Assert.Equal((5L, "v 1\nf 2\n"), ((long)l[0]!["size"]!, (string)l[0]!["log"]!));
         var head = new byte[40]; var f = st.Finish("screen", head, 4); Assert.Equal(44, new FileInfo(f).Length); Assert.EndsWith(".mp4", f); Assert.Equal(f, QuizContent.MediaFile(st.Dir, VideoStore.Ref(f))); Assert.Throws<InvalidDataException>(() => st.Finish("mic", head, 99)); Assert.EndsWith(".m4a", st.Finish("mic", head)); Assert.Empty(st.Interrupted()); Assert.Throws<InvalidDataException>(() => st.Append("../x", new byte[1], ""));
         st.Append("export", new byte[] { 7 }, "jamais écrit"); Assert.Empty(Directory.GetFiles(st.Media, "*.log")); var to = Path.Combine(root, "sortie.mp4"); Assert.Equal(to, st.Finish("export", head, null, to)); Assert.Equal(41, new FileInfo(to).Length);
-        Assert.Null(st.Load()); st.Save(JsonNode.Parse("{\"format\":\"eapsilon.video\",\"version\":1,\"id\":\"a\"}")!.AsObject()); Assert.Equal("a", (string?)st.Load()!["id"]); Assert.Throws<InvalidDataException>(() => st.Save(new JsonObject())); File.WriteAllText(st.ProjectFile, "{\"format\":\"eapsilon.video\",\"version\":2}"); Assert.Null(st.Load());
+        Assert.Null(st.Load()); st.Save(JsonNode.Parse("{\"format\":\"omegia.video\",\"version\":1,\"id\":\"a\"}")!.AsObject()); Assert.Equal("a", (string?)st.Load()!["id"]); Assert.Throws<InvalidDataException>(() => st.Save(new JsonObject())); File.WriteAllText(st.ProjectFile, "{\"format\":\"omegia.video\",\"version\":2}"); Assert.Null(st.Load());
         var pic = Path.Combine(root, "Mon Image.PNG"); File.WriteAllBytes(pic, new byte[] { 1, 2, 3 }); var r1 = st.Import(pic, "film"); Assert.StartsWith("media/ajout-", r1); Assert.EndsWith(".png", r1); Assert.Equal(r1, st.Import(pic, "image")); Assert.True(File.Exists(Path.Combine(st.Dir, r1))); Assert.Throws<InvalidDataException>(() => st.Import(pic, "audio")); Assert.Throws<InvalidDataException>(() => st.Import(pic, "autre"));
         var gone = VideoStore.New(root, now); gone.Append("cam", new byte[1], "x"); gone.Drop(VideoStore.Tracks); gone.RemoveIfEmpty(); Assert.False(Directory.Exists(gone.Dir)); st.RemoveIfEmpty(); Assert.True(File.Exists(f)); Directory.Delete(root, true);
     }
@@ -120,7 +120,7 @@ public class QuizTests
     [Fact]
     public void F148_identifiant_stable_et_cible_cmi5()
     {
-        Assert.Equal("urn:eapsilon:ab", Loriot.Publish.Scorm.ActivityPackage.ActivityId("AB")); Assert.Equal(Loriot.Publish.Scorm.LmsTarget.Cmi5, PublishPageController.Target("cmi5")); Assert.True(Loriot.Publish.Scorm.ActivityPackage.Is(PublishPageController.Target("xapi")));
+        Assert.Equal("urn:omegia:ab", Loriot.Publish.Scorm.ActivityPackage.ActivityId("AB")); Assert.Equal(Loriot.Publish.Scorm.LmsTarget.Cmi5, PublishPageController.Target("cmi5")); Assert.True(Loriot.Publish.Scorm.ActivityPackage.Is(PublishPageController.Target("xapi")));
     }
 
     [Fact]

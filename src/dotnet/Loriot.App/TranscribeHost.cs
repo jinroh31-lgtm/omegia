@@ -11,7 +11,7 @@ internal sealed partial class AppHost
     private readonly Transcriber _speech = new(AppPaths.Root); private CancellationTokenSource? _speaking;
     private static bool IsSpeech(JsonObject m) => ((string?)m["type"] ?? "").StartsWith("speech", StringComparison.Ordinal);
 
-    /// <summary>`Eapsilon.exe --diagnostic-voix &lt;son 16 bits 16 kHz mono .wav&gt; &lt;dossier&gt; [modèle]` : transcrit deux fois, note le texte, les durées et le moteur ; ne télécharge rien.</summary>
+    /// <summary>`Omegia.exe --diagnostic-voix &lt;son 16 bits 16 kHz mono .wav&gt; &lt;dossier&gt; [modèle]` : transcrit deux fois, note le texte, les durées et le moteur ; ne télécharge rien.</summary>
     internal async void DiagnoseSpeech(string wav, string folder, string id)
     {
         Directory.CreateDirectory(folder); var o = new List<string>();

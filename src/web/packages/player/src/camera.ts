@@ -1,7 +1,7 @@
 // Intervenant filmé à côté des diapositives (F-036, F-126). La voix reste l'horloge : l'image la suit, et la vidéo est muette.
 import { camAt, type Cam, type CameraView } from '@loriot/narration';
 
-const PREF = 'eapsilon:intervenant', MIN = 12, MAX = 50, clamp = (v: number) => Math.max(MIN, Math.min(MAX, Math.round(v)));
+const PREF = 'omegia:intervenant', MIN = 12, MAX = 50, clamp = (v: number) => Math.max(MIN, Math.min(MAX, Math.round(v)));
 export class Camera {
   readonly root = document.createElement('div');
   private v = document.createElement('video'); private grip = document.createElement('div'); private btn?: HTMLButtonElement;

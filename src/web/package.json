@@ -1,7 +1,7 @@
 {
   "name": "loriot-web",
   "private": true,
-  "description": "Eapsilon — lecteur du module et outils web. Espaces de travail : packages/*.",
+  "description": "Omegia — lecteur du module et outils web. Espaces de travail : packages/*.",
   "workspaces": [
     "packages/*"
   ],

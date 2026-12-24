@@ -15,7 +15,7 @@ function load(start?: string) {
   frame.addEventListener('load', () => {
     if (!start) return;
     const t0 = Date.now(); const poll = () => {
-      const p = (frame!.contentWindow as unknown as { EapsilonPlayer?: { root: HTMLElement; nav: { indexOf(k: string): number }; go(i: number, v: string): void } }).EapsilonPlayer;
+      const p = (frame!.contentWindow as unknown as { OmegiaPlayer?: { root: HTMLElement; nav: { indexOf(k: string): number }; go(i: number, v: string): void } }).OmegiaPlayer;
       if (p?.root.dataset.ready === '1') p.go(p.nav.indexOf(start), 'resume'); else if (Date.now() - t0 < 10000) setTimeout(poll, 50);
     }; poll();
   });

@@ -508,7 +508,7 @@ internal sealed partial class AppHost : IAppHandlers
             _prefs.PublishFolder = folder.Text.Trim(); ApplyPrefs(); w.Say(_s["prefs.saved"]);
         }
         w.Action(_s["prefs.save"], () => Guard("préférences", Save));
-        w.Action(_s["prefs.export"], () => { var d = new Microsoft.Win32.SaveFileDialog { FileName = "eapsilon-preferences.json" }; if (d.ShowDialog(w) == true) Guard("export", () => _prefs.Export(d.FileName)); });
+        w.Action(_s["prefs.export"], () => { var d = new Microsoft.Win32.SaveFileDialog { FileName = "omegia-preferences.json" }; if (d.ShowDialog(w) == true) Guard("export", () => _prefs.Export(d.FileName)); });
         w.Action(_s["prefs.import"], () => { var d = new Microsoft.Win32.OpenFileDialog { Filter = "JSON|*.json" }; if (d.ShowDialog(w) == true) Guard("import", () => { var i = Preferences.Import(d.FileName); (_prefs.Language, _prefs.AutosaveMinutes, _prefs.HistoryQuotaMb, _prefs.PublishFolder, _prefs.Quality) = (i.Language, i.AutosaveMinutes, i.HistoryQuotaMb, i.PublishFolder, i.Quality); ApplyPrefs(); w.Refresh(); }); });
     }));
 
@@ -585,12 +585,12 @@ internal sealed partial class AppHost : IAppHandlers
     private void ExportArchive()
     {
         var s = _session!; s.Save(); var o = Owner();
-        var d = new Microsoft.Win32.SaveFileDialog { FileName = Path.GetFileNameWithoutExtension(s.PresentationPath) + ".eapsilon.zip", Filter = "Eapsilon|*.eapsilon.zip" };
+        var d = new Microsoft.Win32.SaveFileDialog { FileName = Path.GetFileNameWithoutExtension(s.PresentationPath) + ".omegia.zip", Filter = "Omegia|*.omegia.zip" };
         if (d.ShowDialog(o) == true) _ = Run("archive", async () => { await Task.Run(() => ProjectArchive.Export(s.PresentationPath, s.DataDir, d.FileName)); Tell(_s["archive.exported", ("file", d.FileName)]); });
     }
     private void ImportArchive()
     {
-        var o = Owner(); var d = new Microsoft.Win32.OpenFileDialog { Filter = "Eapsilon|*.zip" }; if (d.ShowDialog(o) != true) return;
+        var o = Owner(); var d = new Microsoft.Win32.OpenFileDialog { Filter = "Omegia|*.zip" }; if (d.ShowDialog(o) != true) return;
         var f = new Microsoft.Win32.OpenFolderDialog(); if (f.ShowDialog(o) != true) return;
         _ = Run("import", async () =>
         {

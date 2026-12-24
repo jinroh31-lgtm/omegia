@@ -125,8 +125,8 @@ function wire() {
 }
 const wait = (ok: () => boolean) => new Promise<boolean>(r => { const t0 = Date.now(), poll = () => { if (ok()) r(true); else if (Date.now() - t0 > 15000) r(false); else setTimeout(poll, 40); }; poll(); });
 async function load(start?: string) {
-  p = null; trying = false; const m = app.querySelector<HTMLElement>('.lg-main')!, w = (frame = el('iframe', { title: G('frame'), class: 'lg-frame' })); w.src = `/module/index.html?t=${Date.now()}`; m.replaceChildren(w); if (!(await wait(() => (w.contentWindow as unknown as { EapsilonPlayer?: Player } | null)?.EapsilonPlayer?.root.dataset.ready === '1')) || frame !== w) return;
-  p = (w.contentWindow as unknown as { EapsilonPlayer: Player }).EapsilonPlayer; wire(); say(''); await open(start && slides().some(s => s.key === start) ? start : slides()[0]?.key ?? '');
+  p = null; trying = false; const m = app.querySelector<HTMLElement>('.lg-main')!, w = (frame = el('iframe', { title: G('frame'), class: 'lg-frame' })); w.src = `/module/index.html?t=${Date.now()}`; m.replaceChildren(w); if (!(await wait(() => (w.contentWindow as unknown as { OmegiaPlayer?: Player } | null)?.OmegiaPlayer?.root.dataset.ready === '1')) || frame !== w) return;
+  p = (w.contentWindow as unknown as { OmegiaPlayer: Player }).OmegiaPlayer; wire(); say(''); await open(start && slides().some(s => s.key === start) ? start : slides()[0]?.key ?? '');
 }
 /** Affiche une diapositive telle que PowerPoint la montre : sans règle, pour que les objets cachés plus tard restent visibles ici. */
 async function open(key: string) { if (!p) return; slide = key; mark(''); if (!trying) p.setLogic({ on: false, vars: [], states: {}, rules: [] }); await p.go(p.nav.indexOf(key), 'resume'); render(); }

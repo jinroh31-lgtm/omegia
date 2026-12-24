@@ -35,7 +35,7 @@ public sealed class QuizStore(string contentDir, ContentKind? kind = null)
 
     public void Save(JsonObject quiz)
     {
-        if ((string?)quiz["format"] != Kind.Format || (string?)quiz["id"] is not { Length: > 0 } id) throw new InvalidDataException("quiz : format inattendu");
+        if (Loriot.Project.FormerName.Format(quiz) != Kind.Format || (string?)quiz["id"] is not { Length: > 0 } id) throw new InvalidDataException("quiz : format inattendu");
         if (ReadOnly(quiz)) throw new InvalidOperationException("Quiz d'une version plus récente : lecture seule.");
         var f = QuizContent.FileOf(ContentDir, id, Kind); Directory.CreateDirectory(Path.GetDirectoryName(f)!);
         AtomicFile.Write(f, DeterministicJson.ToBytes(quiz));
@@ -45,7 +45,7 @@ public sealed class QuizStore(string contentDir, ContentKind? kind = null)
     public string SaveVoice(byte[] wav)
     {
         if (wav.Length < 44 || Encoding.ASCII.GetString(wav, 0, 4) != "RIFF" || Encoding.ASCII.GetString(wav, 8, 4) != "WAVE") throw new InvalidDataException("enregistrement illisible");
-        var tmp = Path.Combine(Path.GetTempPath(), "eapsilon-voix-" + Guid.NewGuid().ToString("N") + ".wav");
+        var tmp = Path.Combine(Path.GetTempPath(), "omegia-voix-" + Guid.NewGuid().ToString("N") + ".wav");
         try { File.WriteAllBytes(tmp, wav); return ImportMedia(tmp); } finally { try { File.Delete(tmp); } catch (IOException) { } }
     }
 
@@ -53,21 +53,21 @@ public sealed class QuizStore(string contentDir, ContentKind? kind = null)
     public string SaveSound(byte[] data, string ext)
     {
         if (ext == ".wav") return SaveVoice(data); if (ext != ".m4a" || data.Length < 44) throw new InvalidDataException("son illisible");
-        var tmp = Path.Combine(Path.GetTempPath(), "eapsilon-voix-" + Guid.NewGuid().ToString("N") + ext); try { File.WriteAllBytes(tmp, data); return ImportMedia(tmp); } finally { try { File.Delete(tmp); } catch (IOException) { } }
+        var tmp = Path.Combine(Path.GetTempPath(), "omegia-voix-" + Guid.NewGuid().ToString("N") + ext); try { File.WriteAllBytes(tmp, data); return ImportMedia(tmp); } finally { try { File.Delete(tmp); } catch (IOException) { } }
     }
 
     /// <summary>Média reçu en mémoire, rangé comme un fichier importé.</summary>
     public string SaveFile(byte[] data, string ext)
     {
         if (data.Length == 0 || KindOf("x" + ext) == null) throw new InvalidDataException("média illisible");
-        var tmp = Path.Combine(Path.GetTempPath(), "eapsilon-media-" + Guid.NewGuid().ToString("N") + ext); try { File.WriteAllBytes(tmp, data); return ImportMedia(tmp); } finally { try { File.Delete(tmp); } catch (IOException) { } }
+        var tmp = Path.Combine(Path.GetTempPath(), "omegia-media-" + Guid.NewGuid().ToString("N") + ext); try { File.WriteAllBytes(tmp, data); return ImportMedia(tmp); } finally { try { File.Delete(tmp); } catch (IOException) { } }
     }
 
     /// <summary>Image collée depuis le presse-papiers (capture d'écran), rangée comme un média importé.</summary>
     public string SaveImage(byte[] data)
     {
         var ext = data.Length > 12 && data[0] == 0x89 && data[1] == 0x50 ? ".png" : data.Length > 12 && data[0] == 0xFF && data[1] == 0xD8 ? ".jpg" : throw new InvalidDataException("image illisible");
-        var tmp = Path.Combine(Path.GetTempPath(), "eapsilon-image-" + Guid.NewGuid().ToString("N") + ext);
+        var tmp = Path.Combine(Path.GetTempPath(), "omegia-image-" + Guid.NewGuid().ToString("N") + ext);
         try { File.WriteAllBytes(tmp, data); return ImportMedia(tmp); } finally { try { File.Delete(tmp); } catch (IOException) { } }
     }
 
@@ -82,7 +82,7 @@ public sealed class QuizStore(string contentDir, ContentKind? kind = null)
     }
 
     // ------------------------------------------------------------------ personnages (F-091) : fichier autonome, photos comprises
-    public const string CastFormat = "eapsilon.character";
+    public const string CastFormat = "omegia.character";
     public void ExportCast(string file, JsonObject cast)
     {
         var media = new JsonObject(); foreach (var r in QuizContent.MediaRefs(cast).Distinct(StringComparer.Ordinal)) if (QuizContent.MediaFile(ContentDir, r) is { } f) media[r] = System.Convert.ToBase64String(File.ReadAllBytes(f));
@@ -91,13 +91,13 @@ public sealed class QuizStore(string contentDir, ContentKind? kind = null)
     private string Restore(string name, byte[] data)
     {
         var ext = Path.GetExtension(name).ToLowerInvariant(); if (!Images.Contains(ext) || data.Length == 0) throw new InvalidDataException("image illisible");
-        var tmp = Path.Combine(Path.GetTempPath(), "eapsilon-image-" + Guid.NewGuid().ToString("N") + ext); try { File.WriteAllBytes(tmp, data); return ImportMedia(tmp); } finally { try { File.Delete(tmp); } catch (IOException) { } }
+        var tmp = Path.Combine(Path.GetTempPath(), "omegia-image-" + Guid.NewGuid().ToString("N") + ext); try { File.WriteAllBytes(tmp, data); return ImportMedia(tmp); } finally { try { File.Delete(tmp); } catch (IOException) { } }
     }
     public JsonObject? ImportCast(string file)
     {
         try
         {
-            if (new FileInfo(file).Length > 200_000_000 || JsonNode.Parse(File.ReadAllText(file)) is not JsonObject o || (string?)o["format"] != CastFormat || o["cast"] is not JsonObject cast) return null;
+            if (new FileInfo(file).Length > 200_000_000 || JsonNode.Parse(File.ReadAllText(file)) is not JsonObject o || Loriot.Project.FormerName.Format(o) != CastFormat || o["cast"] is not JsonObject cast) return null;
             var map = new Dictionary<string, string>(StringComparer.Ordinal); foreach (var (r, d) in (o["media"] as JsonObject) ?? new()) map[r] = Restore(r, System.Convert.FromBase64String((string?)d ?? ""));
             var c = (JsonObject)cast.DeepClone(); if (c["photos"] is JsonObject p) foreach (var k in p.Select(x => x.Key).ToList()) if (p[k] is JsonObject m && (string?)m["ref"] is { } r && map.TryGetValue(r, out var n)) m["ref"] = n; else p.Remove(k);
             return c;
@@ -120,7 +120,7 @@ public sealed class QuizStore(string contentDir, ContentKind? kind = null)
 /// <summary>Thème de quiz (F-084) : couleurs seulement, contrôlées à la lecture ; fichier `.theme.json` échangeable entre postes.</summary>
 public static class QuizTheme
 {
-    public const string Format = "eapsilon.quiz-theme";
+    public const string Format = "omegia.quiz-theme";
     private static readonly System.Text.RegularExpressions.Regex Hex = new("^#[0-9A-Fa-f]{6}$");
     public static JsonObject Clean(JsonObject? t)
     {
@@ -132,7 +132,7 @@ public static class QuizTheme
     public static void Save(string file, JsonObject theme) => AtomicFile.Write(file, DeterministicJson.ToBytes(new JsonObject { ["format"] = Format, ["version"] = 1, ["theme"] = Clean(theme) }));
     public static JsonObject? Load(string file)
     {
-        try { return File.Exists(file) && JsonNode.Parse(File.ReadAllText(file)) is JsonObject o && (string?)o["format"] == Format ? Clean(o["theme"] as JsonObject) : null; }
+        try { return File.Exists(file) && JsonNode.Parse(File.ReadAllText(file)) is JsonObject o && Loriot.Project.FormerName.Format(o) == Format ? Clean(o["theme"] as JsonObject) : null; }
         catch (System.Text.Json.JsonException) { return null; }
     }
     /// <summary>Accent 1 et fond clair (ou sombre) du thème de la présentation convertie ; null si la conversion n'a pas eu lieu.</summary>

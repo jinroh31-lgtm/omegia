@@ -21,13 +21,13 @@ export interface Speed { id: string; a: number; b: number; k: number }
 export interface Cue { id: string; t: number; ms: number; text: string }
 export interface Sound { id: string; t: number; ms: number; ref: string; name: string; vol: number }
 export interface VideoFile {
-  format: 'eapsilon.video'; version: 1; id: string; title: string; w: number; h: number; ms: number;
+  format: 'omegia.video'; version: 1; id: string; title: string; w: number; h: number; ms: number;
   src: Partial<Record<SourceKind, Source>>; cuts: Range[]; notes: Note[]; zooms: Zoom[]; holds: Hold[]; speeds: Speed[]; cues: Cue[]; sounds: Sound[];
   /** transition de toutes les coupes, et exceptions repérées par un instant du passage coupé */ join: Trans; joins: (Trans & { t: number })[]; fade: { in: number; out: number }; burn: boolean;
   /** image filmée rognée (les annotations restent en fraction de l'image rognée) */ crop: Crop | null; patches: Patch[]; /** pistes masquées : exclues de la vidéo */ off: Lane[]; /** pistes verrouillées */ lock: Lane[];
   cam: { on: boolean; x: number; y: number; w: number; shape: 'rect' | 'round'; turn: number }; show: { clicks: boolean; keys: boolean }; color: string; vol: { mic: number; sys: number };
 }
-export const emptyVideo = (id: string, title: string): VideoFile => ({ format: 'eapsilon.video', version: 1, id, title, w: 1280, h: 720, ms: 0, src: {}, cuts: [], notes: [], zooms: [], holds: [], speeds: [], cues: [], sounds: [], join: { kind: 'none', ms: 500 }, joins: [], fade: { in: 0, out: 0 }, burn: true, crop: null, patches: [], off: [], lock: [], cam: { on: true, x: 0.98, y: 0.97, w: 0.22, shape: 'rect', turn: 0 }, show: { clicks: true, keys: true }, color: '#006a67', vol: { mic: 1, sys: 0.8 } });
+export const emptyVideo = (id: string, title: string): VideoFile => ({ format: 'omegia.video', version: 1, id, title, w: 1280, h: 720, ms: 0, src: {}, cuts: [], notes: [], zooms: [], holds: [], speeds: [], cues: [], sounds: [], join: { kind: 'none', ms: 500 }, joins: [], fade: { in: 0, out: 0 }, burn: true, crop: null, patches: [], off: [], lock: [], cam: { on: true, x: 0.98, y: 0.97, w: 0.22, shape: 'rect', turn: 0 }, show: { clicks: true, keys: true }, color: '#006a67', vol: { mic: 1, sys: 0.8 } });
 
 /** Plages triées, bornées et fusionnées. */
 export function merge(r: Range[], max = Infinity): Range[] { const o: Range[] = []; for (const [a, b] of r.map(([x, y]) => [Math.max(0, Math.min(x, y)), Math.min(max, Math.max(x, y))] as Range).filter(x => x[1] - x[0] >= 1).sort((p, q) => p[0] - q[0])) { const l = o[o.length - 1]; if (l && a <= l[1]) l[1] = Math.max(l[1], b); else o.push([a, b]); } return o; }

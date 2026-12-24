@@ -1,4 +1,4 @@
-/* Feuille du rendu de diapositive (Eapsilon). Aucune URL distante, aucune police à URL. */
+/* Feuille du rendu de diapositive (Omegia). Aucune URL distante, aucune police à URL. */
 html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
 #lrt-root { position: relative; }
 .lrt-slide { position: relative; overflow: hidden; contain: layout paint; transform-origin: 0 0; }

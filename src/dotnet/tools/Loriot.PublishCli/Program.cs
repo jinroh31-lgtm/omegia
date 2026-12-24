@@ -4,7 +4,7 @@ using Loriot.Publish.Checks;
 using Loriot.Publish.Module;
 using Loriot.Publish.Scorm;
 
-// eapsilon-publish --model m.json --project p.json --runtime dir --out dir [--assets map.json] [--lms none|scorm12|scorm2004-2|scorm2004-3|scorm2004-4] [--validate] [--check]
+// omegia-publish --model m.json --project p.json --runtime dir --out dir [--assets map.json] [--lms none|scorm12|scorm2004-2|scorm2004-3|scorm2004-4] [--validate] [--check]
 var a = new Dictionary<string, string>();
 for (var i = 0; i < args.Length; i++)
     if (args[i].StartsWith("--", StringComparison.Ordinal)) a[args[i][2..]] = i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal) ? args[++i] : "true";

@@ -15,7 +15,7 @@ public static class CustomXmlLink
 
     public static string BuildPart(string projectId, string dataFolderName) =>
         new XDocument(new XElement(XName.Get("project", Namespace),
-            new XAttribute(XNamespace.Xmlns + "eapsilon", Namespace),
+            new XAttribute(XNamespace.Xmlns + "omegia", Namespace),
             new XAttribute("id", projectId), new XAttribute("dataFolder", dataFolderName))).ToString(SaveOptions.DisableFormatting);
 
     /// <summary>

@@ -58,8 +58,8 @@ public sealed class PublishRefusedException(string code, string detail) : Except
 public sealed class ModulePublisher
 {
     public const string ManifestName = "LORIOT-MANIFEST.json";
-    public const string AuthorStart = "<!-- eapsilon:ajouts-auteur:debut -->";
-    public const string AuthorEnd = "<!-- eapsilon:ajouts-auteur:fin -->";
+    public const string AuthorStart = "<!-- omegia:ajouts-auteur:debut -->";
+    public const string AuthorEnd = "<!-- omegia:ajouts-auteur:fin -->";
     public const int MaxWindowsPath = 259;
 
     private readonly ISceneProvider _scene;
@@ -108,7 +108,7 @@ public sealed class ModulePublisher
             ScormManifest.SanitizeId(meta.Identifier, out var changed);
             if (changed) notes.Add("identifiantCorrige");
             string? lomFile = null;
-            if (ScormManifest.Is2004(o.Lms)) { lomFile = "eapsilon-metadata.xml"; files[lomFile] = Xml(ScormManifest.Lom(meta)); }
+            if (ScormManifest.Is2004(o.Lms)) { lomFile = "omegia-metadata.xml"; files[lomFile] = Xml(ScormManifest.Lom(meta)); }
             foreach (var (name, bytes) in ScormManifest.SchemaFiles(o.Lms)) files[name] = bytes;
             files["imsmanifest.xml"] = Xml(ScormManifest.Build(o.Lms, meta, files.Keys.ToList(), "index.html", lomFile));
             }
@@ -119,7 +119,7 @@ public sealed class ModulePublisher
         var inventory = new JsonArray();
         foreach (var (p, b) in files)
             inventory.Add(new JsonObject { ["path"] = p, ["size"] = b.Length, ["sha256"] = Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant() });
-        files[ManifestName] = DeterministicJson.ToBytes(new JsonObject { ["tool"] = "Eapsilon", ["version"] = o.ToolVersion, ["files"] = inventory });
+        files[ManifestName] = DeterministicJson.ToBytes(new JsonObject { ["tool"] = "Omegia", ["version"] = o.ToolVersion, ["files"] = inventory });
         var full = Path.GetFullPath(o.OutputDir);
         var tooLong = files.Keys.Where(p => Path.Combine(full, p).Length > MaxWindowsPath).ToList();
         if (tooLong.Count > 0) throw new PublishRefusedException("pathTooLong", tooLong[0]);
@@ -177,7 +177,7 @@ public sealed class ModulePublisher
         var std = o.Lms switch { LmsTarget.Scorm12 => "scorm12", LmsTarget.None => null, LmsTarget.Xapi => "xapi", LmsTarget.Cmi5 => "cmi5", _ => "scorm2004" };
         var course = new JsonObject
         {
-            ["format"] = "loriot.course", ["version"] = 1, ["title"] = title, ["lang"] = lang, ["product"] = "Eapsilon",
+            ["format"] = "loriot.course", ["version"] = 1, ["title"] = title, ["lang"] = lang, ["product"] = "Omegia",
             ["slideSize"] = v.Model["slideSize"]?.DeepClone(), ["slides"] = courseSlides,
             ["capabilities"] = new JsonArray(caps.Select(c => (JsonNode)c).ToArray()),
         };
@@ -204,7 +204,7 @@ public sealed class ModulePublisher
         if (!Directory.Exists(dir))
         {
             // Première publication : dossier temporaire voisin puis renommage ; annulation = dossier temporaire supprimé.
-            var tmp = dir + ".eapsilon-tmp-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(3)).ToLowerInvariant();
+            var tmp = dir + ".omegia-tmp-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(3)).ToLowerInvariant();
             try
             {
                 foreach (var (p, b) in files) { ct.ThrowIfCancellationRequested(); WriteFile(Path.Combine(tmp, p), b); }
@@ -311,6 +311,7 @@ public sealed class ModulePublisher
     {
         if (!File.Exists(index)) return "";
         var t = File.ReadAllText(index);
+        if (!t.Contains(AuthorStart, StringComparison.Ordinal)) t = t.Replace(FormerName.Of(AuthorStart), AuthorStart, StringComparison.Ordinal).Replace(FormerName.Of(AuthorEnd), AuthorEnd, StringComparison.Ordinal);
         var a = t.IndexOf(AuthorStart, StringComparison.Ordinal); var b = t.IndexOf(AuthorEnd, StringComparison.Ordinal);
         return a >= 0 && b > a ? t[(a + AuthorStart.Length)..b].Trim('\n') : "";
     }
@@ -330,7 +331,7 @@ public sealed class ModulePublisher
         sb.Append("<!DOCTYPE html>\n<html lang=\"").Append(H(lang)).Append("\">\n<head>\n<meta charset=\"utf-8\">\n")
           .Append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n")
           .Append("<meta http-equiv=\"Content-Security-Policy\" content=\"").Append(csp).Append("\">\n")
-          .Append("<meta name=\"generator\" content=\"Eapsilon\">\n")
+          .Append("<meta name=\"generator\" content=\"Omegia\">\n")
           .Append("<title>").Append(H(title)).Append("</title>\n")
           .Append("<link rel=\"stylesheet\" href=\"").Append(css).Append("\">\n")
           .Append("<script src=\"").Append(boot).Append("\" data-runtime=\"").Append(lrt).Append("\" data-lrt-caps=\"").Append(string.Join(',', caps)).Append("\" defer></script>\n")
@@ -377,7 +378,7 @@ public sealed class ModulePublisher
     private static string Licences(IReadOnlyList<string> extra)
     {
         var sb = new StringBuilder();
-        sb.Append("Eapsilon — runtime du module publié (licence MIT). Aucune dépendance d'exécution tierce.\n\n");
+        sb.Append("Omegia — runtime du module publié (licence MIT). Aucune dépendance d'exécution tierce.\n\n");
         foreach (var e in extra) sb.Append(e).Append("\n\n");
         return sb.ToString();
     }

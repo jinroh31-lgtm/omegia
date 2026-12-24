@@ -10,7 +10,7 @@ const targets = [['PresentationModel', 'loriot-model.schema.json', 'https://sche
 let stale = 0;
 for (const [type, file, id] of targets) {
   const s = createGenerator({ path: resolve(root, 'packages/model-types/src/index.ts'), skipTypeCheck: true, type, expose: 'export', topRef: true, additionalProperties: false, sortProps: true }).createSchema(type);
-  const out = { $schema: 'http://json-schema.org/draft-07/schema#', $id: id, title: `Eapsilon — ${type}`, ...s, $schema_note: undefined };
+  const out = { $schema: 'http://json-schema.org/draft-07/schema#', $id: id, title: `Omegia — ${type}`, ...s, $schema_note: undefined };
   delete out.$schema_note;
   const text = JSON.stringify(out, null, 2) + '\n';
   const p = resolve(root, '../schema', file);

@@ -8,7 +8,7 @@ namespace Loriot.Publish.Module;
 /// </summary>
 public static class NarrationContent
 {
-    public const string Format = "eapsilon.narration";
+    public const string Format = "omegia.narration";
     public const int Version = 1;
     public static string FileOf(string contentDir) => Path.Combine(contentDir, "contents", "narration.json");
 

@@ -47,7 +47,7 @@ public static class Protection
     {
         var o = Of(p); var pw = o?["password"] as JsonObject; var domains = ((o?["domains"] as JsonArray) ?? new()).Select(x => (string?)x).OfType<string>().ToList();
         if (o == null || (pw == null && o["from"] == null && o["until"] == null && domains.Count == 0)) return false;
-        var l = new JsonObject { ["format"] = "eapsilon.lock", ["version"] = 1, ["lang"] = lang }; foreach (var k in new[] { "from", "until" }) if ((string?)o[k] is { Length: > 0 } d) l[k] = d; if (domains.Count > 0) l["domains"] = new JsonArray(domains.Select(x => (JsonNode)x).ToArray());
+        var l = new JsonObject { ["format"] = "omegia.lock", ["version"] = 1, ["lang"] = lang }; foreach (var k in new[] { "from", "until" }) if ((string?)o[k] is { Length: > 0 } d) l[k] = d; if (domains.Count > 0) l["domains"] = new JsonArray(domains.Select(x => (JsonNode)x).ToArray());
         if (pw != null)
         {
             var master = Convert.FromBase64String((string)pw["key"]!); byte[] enc = HMACSHA256.HashData(master, "chiffrement"u8), mac = HMACSHA256.HashData(master, "controle"u8);
@@ -58,7 +58,7 @@ public static class Protection
             }
             foreach (var path in files.Keys.Where(k => k.StartsWith("data/", StringComparison.Ordinal) && !k.StartsWith("data/x/", StringComparison.Ordinal)).ToList()) { var (key, json) = Raw(files[path]); files[path] = Wrap(key, path, Encoding.UTF8.GetBytes(json), enc, mac); }
             files["data/vault.js"] = Wrap("vault", "vault", Encoding.UTF8.GetBytes(DeterministicJson.ToText(map)), enc, mac);
-            l["password"] = new JsonObject { ["salt"] = (string?)pw["salt"], ["iterations"] = (int?)pw["iterations"], ["check"] = Convert.ToBase64String(HMACSHA256.HashData(mac, "eapsilon"u8)[..16]) };
+            l["password"] = new JsonObject { ["salt"] = (string?)pw["salt"], ["iterations"] = (int?)pw["iterations"], ["check"] = Convert.ToBase64String(HMACSHA256.HashData(mac, "eapsilon"u8 /* étiquette de calcul, jamais affichée : la changer rendrait faux les mots de passe déjà enregistrés */)[..16]) };
         }
         files["data/lock.js"] = ModulePublisher.Put("lock", l); return true;
     }

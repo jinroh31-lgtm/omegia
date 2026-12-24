@@ -9,7 +9,7 @@ namespace Loriot.Publish.Module;
 /// </summary>
 public sealed record ContentKind(string Prop, string Format, string Suffix, string Folder)
 {
-    public static readonly ContentKind Quiz = new("quiz", "eapsilon.quiz", ".quiz.json", "q"), Activity = new("activity", "eapsilon.activity", ".activity.json", "a"), Dialogue = new("dialogue", "eapsilon.dialogue", ".dialogue.json", "d"), Book = new("book", "eapsilon.book", ".book.json", "b");
+    public static readonly ContentKind Quiz = new("quiz", "omegia.quiz", ".quiz.json", "q"), Activity = new("activity", "omegia.activity", ".activity.json", "a"), Dialogue = new("dialogue", "omegia.dialogue", ".dialogue.json", "d"), Book = new("book", "omegia.book", ".book.json", "b");
     public static readonly ContentKind[] All = { Quiz, Activity, Dialogue, Book };
     /// <summary>Nature du contenu attaché à une diapositive ; quiz par défaut (projets d'avant les activités).</summary>
     public static ContentKind Of(JsonObject? content) => content?["activity"] is not null ? Activity : content?["dialogue"] is not null ? Dialogue : content?["book"] is not null ? Book : Quiz;
@@ -18,7 +18,7 @@ public sealed record ContentKind(string Prop, string Format, string Suffix, stri
 /// <summary>Lecture et publication des contenus attachés : quiz et activités partagent le même rangement.</summary>
 public static class QuizContent
 {
-    public const string Format = "eapsilon.quiz";
+    public const string Format = "omegia.quiz";
     public const string Suffix = ".quiz.json";
 
     public static string FileOf(string contentDir, string id, ContentKind? kind = null) => Path.Combine(contentDir, "contents", ModulePublisher.SafeName(id) + (kind ?? ContentKind.Quiz).Suffix);
@@ -29,7 +29,7 @@ public static class QuizContent
     {
         if (contentDir == null || string.IsNullOrEmpty(id)) return null;
         var f = FileOf(contentDir, id, kind);
-        try { return File.Exists(f) && JsonNode.Parse(File.ReadAllText(f)) is JsonObject o && (string?)o["format"] == (kind ?? ContentKind.Quiz).Format ? o : null; }
+        try { return File.Exists(f) && JsonNode.Parse(File.ReadAllText(f)) is JsonObject o && FormerName.Format(o) == (kind ?? ContentKind.Quiz).Format ? o : null; }
         catch (System.Text.Json.JsonException) { return null; }
     }
 

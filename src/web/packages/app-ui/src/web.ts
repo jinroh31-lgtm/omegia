@@ -74,7 +74,7 @@ function drag(b: HTMLElement, id: string) {
 }
 const wait = (ok: () => boolean) => new Promise<boolean>(r => { const t0 = Date.now(), poll = () => { if (ok()) r(true); else if (Date.now() - t0 > 15000) r(false); else setTimeout(poll, 40); }; poll(); });
 async function load(start?: string) {
-  p = null; const m = app.querySelector<HTMLElement>('.lg-main')!, w = (frame = el('iframe', { title: Q('frame'), class: 'lg-frame', tabindex: '-1' })); m.querySelector('.lg-frame')?.remove(); w.src = `/module/index.html?t=${Date.now()}`; m.prepend(w); fit(); const pl = () => (w.contentWindow as unknown as { EapsilonPlayer?: Player } | null)?.EapsilonPlayer; if (!(await wait(() => pl()?.root.dataset.ready === '1')) || frame !== w) return;
+  p = null; const m = app.querySelector<HTMLElement>('.lg-main')!, w = (frame = el('iframe', { title: Q('frame'), class: 'lg-frame', tabindex: '-1' })); m.querySelector('.lg-frame')?.remove(); w.src = `/module/index.html?t=${Date.now()}`; m.prepend(w); fit(); const pl = () => (w.contentWindow as unknown as { OmegiaPlayer?: Player } | null)?.OmegiaPlayer; if (!(await wait(() => pl()?.root.dataset.ready === '1')) || frame !== w) return;
   p = pl()!; const k = slide && p.nav.indexOf(slide) >= 0 ? slide : start && p.nav.indexOf(start) >= 0 ? start : p.course.slides[0]?.key ?? ''; if (p.nav.current !== p.nav.indexOf(k)) await p.go(p.nav.indexOf(k), 'resume'); p.pause(); if (k !== slide) { slide = k; cur = list()[0]?.id ?? ''; } shown = new Map(list().map(i => [i.id, files(i)])); say(''); apply(); render(); fit();
 }
 undoRedoKeys(() => steps.undo(), () => steps.redo());

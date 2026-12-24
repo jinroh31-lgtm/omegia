@@ -64,7 +64,7 @@ internal class ToolWindow : Window
     /// <summary>Logo de l'application, à côté de l'exécutable ; absent : icône par défaut, jamais d'échec.</summary>
     protected static class Logo
     {
-        public static readonly ImageSource? Icon = Load("eapsilon.ico"), Big = Load("eapsilon-144.png");
+        public static readonly ImageSource? Icon = Load("omegia.ico"), Big = Load("omegia-144.png");
         private static ImageSource? Load(string f) { try { var i = System.Windows.Media.Imaging.BitmapFrame.Create(new Uri(Path.Combine(AppPaths.Bin, "theme", f)), System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad); i.Freeze(); return i; } catch (Exception e) when (e is IOException or NotSupportedException or UriFormatException or UnauthorizedAccessException) { Log.Error("logo", e); return null; } }
     }
     protected readonly Strings S;

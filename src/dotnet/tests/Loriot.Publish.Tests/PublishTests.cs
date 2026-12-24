@@ -95,7 +95,7 @@ public class PublishTests
     public void F156_un_seul_paquet_pour_deux_langues_images_ecrites_une_fois(LmsTarget lms)
     {
         using var t = new TmpDir(); var model = Paths.SampleModel(); var p = Project(model);
-        string Media(string dir, string text) { Directory.CreateDirectory(Path.Combine(t.P(dir), "media")); Directory.CreateDirectory(Path.Combine(t.P(dir), "contents")); File.WriteAllText(Path.Combine(t.P(dir), "media", "voix.wav"), text); File.WriteAllText(Path.Combine(t.P(dir), "contents", "narration.json"), "{\"format\":\"eapsilon.narration\",\"version\":1,\"slides\":{\"" + (string)model["slides"]![0]!["key"]! + "\":{\"track\":{\"ref\":\"media/voix.wav\",\"ms\":1000}}}}"); return t.P(dir); }
+        string Media(string dir, string text) { Directory.CreateDirectory(Path.Combine(t.P(dir), "media")); Directory.CreateDirectory(Path.Combine(t.P(dir), "contents")); File.WriteAllText(Path.Combine(t.P(dir), "media", "voix.wav"), text); File.WriteAllText(Path.Combine(t.P(dir), "contents", "narration.json"), "{\"format\":\"omegia.narration\",\"version\":1,\"slides\":{\"" + (string)model["slides"]![0]!["key"]! + "\":{\"track\":{\"ref\":\"media/voix.wav\",\"ms\":1000}}}}"); return t.P(dir); }
         var o = new PublishOptions { OutputDir = t.P("m"), RuntimeDir = Paths.Runtime, Lms = lms, PresentationDir = Paths.Fixtures, ContentDir = Media("fr", "voix française"), Versions = new[] { Version("en", p, Media("en", "english voice")) } };
         var one = Pub(t.P("seul"), lms); var r = new ModulePublisher(Paths.Scene()).Publish(model, p, o); Assert.Empty(ScormValidator.Validate(r.ModuleDir, lms));
         string[] Rel(string d, string sub) => Directory.Exists(Path.Combine(d, sub)) ? Directory.GetFiles(Path.Combine(d, sub), "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(d, f)).Order().ToArray() : Array.Empty<string>();
@@ -163,7 +163,7 @@ public class PublishTests
         foreach (var f in new[] { "piste.m4a", "source.wav", "fond.mp3" }) File.WriteAllBytes(Path.Combine(content, "media", f), new byte[50]);
         JsonObject Slide(string text) => JsonNode.Parse("{\"timing\":{\"main\":[],\"interactive\":[]},\"layers\":[],\"notes\":{\"paragraphs\":[{\"runs\":[{\"text\":\"" + text + "\"}]},{\"runs\":[{\"text\":\"b\"}]}]}}")!.AsObject();
         Assert.Equal("a\nb", NarrationContent.Notes(Slide("a"))); var model = Paths.SampleModel(); var keys = ((JsonArray)model["slides"]!).Select(s => (string)s!["key"]!).ToList(); var k = keys[0];
-        void Write(string slide) => File.WriteAllText(NarrationContent.FileOf(content), "{\"format\":\"eapsilon.narration\",\"version\":1,\"slides\":{\"" + k + "\":" + slide + "},\"music\":[{\"ref\":\"media/fond.mp3\",\"from\":\"" + k + "\",\"to\":\"" + keys[^1] + "\",\"volume\":0.4,\"duck\":10},{\"ref\":\"../x.mp3\"}]}");
+        void Write(string slide) => File.WriteAllText(NarrationContent.FileOf(content), "{\"format\":\"omegia.narration\",\"version\":1,\"slides\":{\"" + k + "\":" + slide + "},\"music\":[{\"ref\":\"media/fond.mp3\",\"from\":\"" + k + "\",\"to\":\"" + keys[^1] + "\",\"volume\":0.4,\"duck\":10},{\"ref\":\"../x.mp3\"}]}");
         Write("{\"clips\":[{\"ref\":\"media/source.wav\"}],\"track\":{\"ref\":\"media/piste.m4a\",\"ms\":2000},\"tail\":500,\"marks\":[{\"k\":\"x\",\"t\":900}]}");
         var p = Project(model); var o = t.P("m"); new ModulePublisher(Paths.Scene()).Publish(model, p, new PublishOptions { OutputDir = o, RuntimeDir = Paths.Runtime, PresentationDir = Paths.Fixtures, ContentDir = content });
         Assert.True(File.Exists(Path.Combine(o, "media", "piste.m4a"))); Assert.False(File.Exists(Path.Combine(o, "media", "source.wav"))); Assert.True(File.Exists(Path.Combine(o, "media", "fond.mp3"))); var cfg = PlayerConfigBuilder.Build(p, ((JsonArray)model["slides"]!).OfType<JsonObject>().ToList(), null, "fr", content);
@@ -253,7 +253,7 @@ public class PublishTests
         Assert.StartsWith("LRT.put(\"course\",\"", course);
         var json = JsonNode.Parse(Regex.Match(course, "^LRT.put\\(\"course\",(\".*\")\\);\\n$", RegexOptions.Singleline).Groups[1].Value.Let(s => System.Text.Json.JsonSerializer.Deserialize<string>(s)!))!;
         Assert.Equal("Titre saisi", (string?)json["slides"]![1]!["title"]);
-        Assert.Equal("Eapsilon", (string?)json["product"]);
+        Assert.Equal("Omegia", (string?)json["product"]);
         var player = File.ReadAllText(Path.Combine(r.ModuleDir, "data", "player.js"));
         Assert.Contains("\\u0022locked\\u0022:true", player.Replace(" ", ""));
         Assert.Contains("limited", player);

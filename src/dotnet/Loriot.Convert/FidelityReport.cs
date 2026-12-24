@@ -15,7 +15,7 @@ public sealed class FidelitySlide { public string Slide { get; set; } = ""; publ
 
 public sealed class FidelityReport
 {
-    public string Format { get; set; } = "loriot.fidelity-report"; public int Version { get; set; } = 1; public string Product { get; set; } = "Eapsilon";
+    public string Format { get; set; } = "loriot.fidelity-report"; public int Version { get; set; } = 1; public string Product { get; set; } = "Omegia";
     public string ConverterVersion { get; set; } = Converter.Version; public string? HostBuild { get; set; } public string PresentationFingerprint { get; set; } = "";
     public FidelitySummary Summary { get; set; } = new(); public List<FidelitySlide> Slides { get; set; } = new();
 
@@ -53,8 +53,8 @@ public sealed class FidelityReport
         static string E(string? s) => WebUtility.HtmlEncode(s ?? "");
         var label = new Dictionary<string, string> { ["exact"] = "exact", ["approx"] = "approché", ["fallback"] = "remplacé par repli", ["unsupported"] = "non pris en charge" };
         var sb = new StringBuilder();
-        sb.Append("<!doctype html>\n<html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Rapport de fidélité — Eapsilon</title></head><body>\n");
-        sb.Append($"<h1>Rapport de fidélité</h1>\n<p>Eapsilon {E(ConverterVersion)}{(HostBuild != null ? $", PowerPoint {E(HostBuild)}" : "")}. Exact : {Summary.Exact} ; approché : {Summary.Approx} ; remplacé par repli : {Summary.Fallback} ; non pris en charge : {Summary.Unsupported}.</p>\n");
+        sb.Append("<!doctype html>\n<html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Rapport de fidélité — Omegia</title></head><body>\n");
+        sb.Append($"<h1>Rapport de fidélité</h1>\n<p>Omegia {E(ConverterVersion)}{(HostBuild != null ? $", PowerPoint {E(HostBuild)}" : "")}. Exact : {Summary.Exact} ; approché : {Summary.Approx} ; remplacé par repli : {Summary.Fallback} ; non pris en charge : {Summary.Unsupported}.</p>\n");
         sb.Append("<p>Les statuts viennent de la conversion ; aucun écart n'est chiffré pour un élément non mesuré par le banc.</p>\n");
         foreach (var s in Slides)
         {

@@ -12,7 +12,7 @@ public sealed record ArchiveProblem(string Entry, string Reason);
 /// </summary>
 public static class ProjectArchive
 {
-    public const string ManifestName = "eapsilon-archive.json";
+    public const string ManifestName = "omegia-archive.json";
     public const long MaxEntryBytes = 8L * 1024 * 1024 * 1024;
     public const int MaxEntries = 100_000;
 
@@ -42,7 +42,7 @@ public static class ProjectArchive
             var m = zip.CreateEntry(ManifestName);
             m.LastWriteTime = fixedTime;
             using var ms = m.Open();
-            ms.Write(DeterministicJson.ToBytes(new JsonObject { ["format"] = "eapsilon.archive", ["version"] = 1, ["entries"] = entries }));
+            ms.Write(DeterministicJson.ToBytes(new JsonObject { ["format"] = "omegia.archive", ["version"] = 1, ["entries"] = entries }));
         }
         File.Move(tmp, zipPath, overwrite: true);
     }
@@ -54,7 +54,7 @@ public static class ProjectArchive
         try
         {
             using var zip = ZipFile.OpenRead(zipPath);
-            var manifestEntry = zip.GetEntry(ManifestName);
+            var manifestEntry = zip.GetEntry(ManifestName) ?? zip.GetEntry(FormerName.Of(ManifestName));
             if (manifestEntry == null) { problems.Add(new ArchiveProblem(ManifestName, "inventaire absent")); return problems; }
             JsonObject manifest;
             using (var s = manifestEntry.Open()) manifest = JsonNode.Parse(s) as JsonObject ?? throw new InvalidDataException();
@@ -65,7 +65,7 @@ public static class ProjectArchive
             var presentations = 0;
             foreach (var e in zip.Entries)
             {
-                if (e.FullName == ManifestName) continue;
+                if (e.FullName == ManifestName || e.FullName == FormerName.Of(ManifestName)) continue;
                 if (!IsSafe(e.FullName)) { problems.Add(new ArchiveProblem(e.FullName, "chemin refusé")); continue; }
                 if (e.Length > MaxEntryBytes) { problems.Add(new ArchiveProblem(e.FullName, "taille excessive")); continue; }
                 if (!expected.TryGetValue(e.FullName, out var exp)) { problems.Add(new ArchiveProblem(e.FullName, "absent de l'inventaire")); continue; }
@@ -120,7 +120,7 @@ public static class ProjectArchive
         foreach (var e in zip.Entries)
         {
             string target;
-            if (e.FullName == ManifestName) continue;
+            if (e.FullName == ManifestName || e.FullName == FormerName.Of(ManifestName)) continue;
             if (e == pres) target = presPath;
             else if (e.FullName.StartsWith("project/", StringComparison.Ordinal)) target = Path.Combine(dataDir, e.FullName["project/".Length..]);
             else continue;

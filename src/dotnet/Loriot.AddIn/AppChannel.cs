@@ -38,9 +38,9 @@ namespace Loriot.AddIn
 
         public void Start()
         {
-            _thread = new Thread(Run) { IsBackground = true, Name = "eapsilon-canal" };
+            _thread = new Thread(Run) { IsBackground = true, Name = "omegia-canal" };
             _thread.Start();
-            new Thread(Pump) { IsBackground = true, Name = "eapsilon-envoi" }.Start();
+            new Thread(Pump) { IsBackground = true, Name = "omegia-envoi" }.Start();
         }
 
         /// <summary>Notification à envoyer (fil quelconque, non bloquant). Les messages en trop sont abandonnés.</summary>
@@ -137,7 +137,7 @@ namespace Loriot.AddIn
             catch { return null; }
         }
 
-        /// <summary>Chemin de l'application : %LOCALAPPDATA%\loriot\current.txt → app\&lt;ver&gt;\app\Eapsilon.exe (§8.1).</summary>
+        /// <summary>Chemin de l'application : %LOCALAPPDATA%\loriot\current.txt → app\&lt;ver&gt;\app\Omegia.exe (§8.1).</summary>
         internal static string? AppPath()
         {
             var la = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -149,13 +149,13 @@ namespace Loriot.AddIn
                     var ver = File.ReadAllText(cur).Trim();
                     if (ver.Length > 0 && ver.IndexOfAny(Path.GetInvalidFileNameChars()) < 0)
                     {
-                        var exe = Path.Combine(la, "loriot", "app", ver, "app", "Eapsilon.exe");
+                        var exe = Path.Combine(la, "loriot", "app", ver, "app", "Omegia.exe");
                         if (File.Exists(exe)) return exe;
                     }
                 }
                 // Repli : application voisine du complément (paquet de déploiement).
                 var here = Path.GetDirectoryName(typeof(AppChannel).Assembly.Location) ?? "";
-                var sib = Path.GetFullPath(Path.Combine(here, "..", "app", "Eapsilon.exe"));
+                var sib = Path.GetFullPath(Path.Combine(here, "..", "app", "Omegia.exe"));
                 return File.Exists(sib) ? sib : null;
             }
             catch { return null; }

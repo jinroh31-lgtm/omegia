@@ -207,7 +207,7 @@ export interface CoursePayload {
 }
 
 export const EMU_PER_PX = 9525;
-export const PRODUCT_NAME = 'Eapsilon';
+export const PRODUCT_NAME = 'Omegia';
 
 // ---------- IF-6 : rapport de fidélité (fidelity-report.json) ----------
 export interface BenchRef { family: string; caseKind: string; runId: string; benchVersion: string; hostBuild: string; metric: string; value: number; unit: string }

@@ -89,7 +89,7 @@ internal sealed partial class AppHost
 /// <summary>Fenêtre « Intervenants » (F-061).</summary>
 internal sealed partial class AppHost
 {
-    private const string PeopleFormat = "eapsilon.people";
+    private const string PeopleFormat = "omegia.people";
     private JsonArray PeopleFor(ProjectSession s, bool share) => new(SpeakerContent.Items(s.Document).Select(d =>
     {
         var o = (JsonObject)d.DeepClone(); foreach (var k in new[] { "photo", "logo" }) if ((string?)o[k] is { } r) { var f = QuizContent.MediaFile(s.DataDir, r); if (f == null || !LogoTypes.ContainsKey(Path.GetExtension(f))) o.Remove(k); else o[k + "Src"] = DataUri(File.ReadAllBytes(f), Path.GetExtension(f)); if (share) o.Remove(k); }
@@ -125,12 +125,12 @@ internal sealed partial class AppHost
                         }
                     case "export":
                         {
-                            var d = new Microsoft.Win32.SaveFileDialog { FileName = _s["people.file"] + ".eapsilon-people", Filter = _s["people.type"] + "|*.eapsilon-people", InitialDirectory = Path.GetDirectoryName(s.PresentationPath) }; if (d.ShowDialog(w) != true) break;
+                            var d = new Microsoft.Win32.SaveFileDialog { FileName = _s["people.file"] + ".omegia-people", Filter = _s["people.type"] + "|*.omegia-people", InitialDirectory = Path.GetDirectoryName(s.PresentationPath) }; if (d.ShowDialog(w) != true) break;
                             AtomicFile.Write(d.FileName, DeterministicJson.ToBytes(new JsonObject { ["format"] = PeopleFormat, ["version"] = 1, ["people"] = PeopleFor(s, true) })); Said(_s["people.exported", ("file", d.FileName)]); break;
                         }
                     case "import":
                         {
-                            var d = new Microsoft.Win32.OpenFileDialog { Filter = _s["people.type"] + "|*.eapsilon-people" }; if (s.ReadOnly || d.ShowDialog(w) != true) break; var l = ReadPeople(s, d.FileName); if (l == null) Said(_s["people.bad"], true); else { w.Post(new JsonObject { ["type"] = "imported", ["people"] = l }); Said(_s["people.imported", ("n", l.Count)]); } break;
+                            var d = new Microsoft.Win32.OpenFileDialog { Filter = _s["people.type"] + "|*.omegia-people;*.eapsilon-people" }; if (s.ReadOnly || d.ShowDialog(w) != true) break; var l = ReadPeople(s, d.FileName); if (l == null) Said(_s["people.bad"], true); else { w.Post(new JsonObject { ["type"] = "imported", ["people"] = l }); Said(_s["people.imported", ("n", l.Count)]); } break;
                         }
                 }
             });
@@ -142,7 +142,7 @@ internal sealed partial class AppHost
     {
         try
         {
-            if (new FileInfo(file).Length > 60_000_000 || JsonNode.Parse(File.ReadAllText(file)) is not JsonObject f || (string?)f["format"] != PeopleFormat || f["people"] is not JsonArray src) return null; var o = new JsonArray();
+            if (new FileInfo(file).Length > 60_000_000 || JsonNode.Parse(File.ReadAllText(file)) is not JsonObject f || FormerName.Format(f) != PeopleFormat || f["people"] is not JsonArray src) return null; var o = new JsonArray();
             foreach (var p in src.OfType<JsonObject>().Take(100))
             {
                 var x = new JsonObject { ["id"] = "p" + Guid.NewGuid().ToString("N")[..8] }; foreach (var k in SpeakerContent.Texts) if (p[k] is JsonValue v && v.TryGetValue<string>(out var t)) x[k] = t;

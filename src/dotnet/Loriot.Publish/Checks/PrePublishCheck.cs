@@ -267,7 +267,7 @@ public static class CheckMessages
         ["actionNotKept"] = ("Action « {what} » non reprise dans le module.", "Action “{what}” is not kept in the module."),
         ["narrationOnQuiz"] = ("Cette diapositive porte un quiz : sa narration ne sera pas jouée.", "This slide holds a quiz: its narration will not play."),
         ["narrationNotReady"] = ("La narration n'a pas été enregistrée jusqu'au bout : ouvrez l'éditeur de narration et enregistrez.", "The narration was not fully saved: open the narration editor and save."),
-        ["hostNarrationTwice"] = ("Deux voix joueraient ensemble : celle de PowerPoint et celle d'Eapsilon. Ouvrez la narration, « Reprendre de PowerPoint… », et choisissez.", "Two voices would play together: PowerPoint's and Eapsilon's. Open the narration, “Take from PowerPoint…”, and choose."),
+        ["hostNarrationTwice"] = ("Deux voix joueraient ensemble : celle de PowerPoint et celle d'Omegia. Ouvrez la narration, « Reprendre de PowerPoint… », et choisissez.", "Two voices would play together: PowerPoint's and Omegia's. Open the narration, “Take from PowerPoint…”, and choose."),
         ["cameraMissing"] = ("La vidéo de l'intervenant est introuvable : {file}.", "The presenter video cannot be found: {file}."),
         ["advanceShort"] = ("L'avance automatique est réglée à {a} s, mais les animations durent {b} s : la diapositive attendra leur fin. Réglez la durée à {b} s pour lever l'ambiguïté.", "Automatic advance is set to {a} s but the animations last {b} s: the slide will wait for them. Set the duration to {b} s to make this explicit."),
         ["narrationMissing"] = ("Le fichier de narration est introuvable : {file}.", "The narration file cannot be found: {file}."),

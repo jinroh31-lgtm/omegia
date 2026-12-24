@@ -11,7 +11,7 @@ describe('F-144 calculs en JavaScript identiques à une bibliothèque de référ
   it('AES-256-CBC', async () => { for (const n of [0, 1, 15, 16, 17, 4096, 5001]) { const k = u(randomBytes(32)), iv = u(randomBytes(16)), m = randomBytes(n), c = createCipheriv('aes-256-cbc', k, iv), e = u(Buffer.concat([c.update(m), c.final()])); expect(hex(cbcJs(k, iv, e))).toBe(m.toString('hex')); expect(hex(await cbc(k, iv, e))).toBe(m.toString('hex')); } });
 });
 describe('F-144 dates, sites, essais', () => {
-  const l = (x: Partial<LockFile>): LockFile => ({ format: 'eapsilon.lock', version: 1, lang: 'fr', ...x }), at = (s: string) => new Date(s);
+  const l = (x: Partial<LockFile>): LockFile => ({ format: 'omegia.lock', version: 1, lang: 'fr', ...x }), at = (s: string) => new Date(s);
   it('bornes de dates à l’heure de l’appareil', () => { const x = l({ from: '2027-01-04T08:30', until: '2027-01-05T18:00' }); expect(refusal(x, at('2027-01-04T08:29'), '')).toBe('dates'); expect(refusal(x, at('2027-01-04T08:30'), '')).toBeNull(); expect(refusal(x, at('2027-01-05T18:01'), '')).toBe('dates'); });
   it('site, sous-domaine, ressemblance trompeuse, ouverture locale', () => { const x = l({ domains: ['exemple.fr'] }), n = at('2027-01-01T00:00'); expect(refusal(x, n, 'exemple.fr')).toBeNull(); expect(refusal(x, n, 'cours.Exemple.fr')).toBeNull(); expect(refusal(x, n, 'pas-exemple.fr')).toBe('place'); expect(refusal(x, n, 'exemple.fr.autre.com')).toBe('place'); expect(refusal(x, n, '')).toBe('place'); });
   it('attente croissante, bornée', () => expect([0, 1, 2, 3, 4, 5, 6, 9].map(pause)).toEqual([0, 0, 0, 2, 4, 8, 16, 30]));

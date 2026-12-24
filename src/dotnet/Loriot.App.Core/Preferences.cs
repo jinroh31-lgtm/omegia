@@ -36,14 +36,14 @@ public sealed class Preferences
 
     public JsonObject ToJson() => new()
     {
-        ["format"] = "eapsilon.preferences", ["version"] = 1, ["language"] = Language, ["autosaveMinutes"] = AutosaveMinutes,
+        ["format"] = "omegia.preferences", ["version"] = 1, ["language"] = Language, ["autosaveMinutes"] = AutosaveMinutes,
         ["historyQuotaMb"] = HistoryQuotaMb, ["publishFolder"] = PublishFolder, ["quality"] = Quality,
         ["recent"] = new JsonArray(Recent.Select(r => (JsonNode)r).ToArray()),
     };
 
     public static Preferences FromJson(JsonObject o)
     {
-        if ((string?)o["format"] != "eapsilon.preferences") throw new InvalidDataException("format");
+        if (Loriot.Project.FormerName.Format(o) != "omegia.preferences") throw new InvalidDataException("format");
         var p = new Preferences
         {
             Language = (string?)o["language"] is "fr" or "en" or "host" ? (string)o["language"]! : "host",

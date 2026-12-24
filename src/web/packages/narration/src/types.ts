@@ -29,13 +29,13 @@ export interface SlideNarration {
 export interface Music { id: string; ref: string; name: string; from: string; to: string; volume: number; duck: number; loop: boolean }
 export interface Captions { on?: boolean; size?: 1 | 1.25 | 1.5; style?: 'dark' | 'light'; pos?: 'bottom' | 'top' }
 export interface Term { term: string; say: string }
-export interface NarrationFile { format: 'eapsilon.narration'; version: 1; slides: Record<string, SlideNarration>; music: Music[]; dict: Term[]; captions: Captions; camera?: CameraView }
+export interface NarrationFile { format: 'omegia.narration'; version: 1; slides: Record<string, SlideNarration>; music: Music[]; dict: Term[]; captions: Captions; camera?: CameraView }
 
 /** Forme publiée d'une diapositive narrée (data/player.js). */
 export interface PublishedNarration { src?: string; ms: number; auto: boolean; marks?: Mark[]; joins?: string[]; delays?: Record<string, number>; cues?: Cue[]; cams?: Cam[]; drop?: string[] }
 export interface PublishedMusic { src: string; slides: string[]; volume: number; duck: number; loop: boolean }
 
-export const emptyFile = (): NarrationFile => ({ format: 'eapsilon.narration', version: 1, slides: {}, music: [], dict: [], captions: {} });
+export const emptyFile = (): NarrationFile => ({ format: 'omegia.narration', version: 1, slides: {}, music: [], dict: [], captions: {} });
 export const trackMs = (s: SlideNarration) => Math.max(0, ...s.clips.map(c => c.at + clipMs(c)));
 const len = (r: Range[] | undefined, a: number, b: number) => merge(r ?? []).reduce((n, [x, y]) => n + Math.max(0, Math.min(b, y) - Math.max(a, x)), 0);
 /** Plages triées et fusionnées. */

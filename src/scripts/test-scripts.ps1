@@ -15,12 +15,12 @@ function global:Unblock-File { process { } }
 & "$here/deploy.ps1" -Version $Version -Source $Dist -WhatIf | Out-Null
 if (Test-Path "$box/loriot") { throw '-WhatIf a écrit' }
 & "$here/deploy.ps1" -Version $Version -Source $Dist
-if (-not (Test-Path "$box/loriot/app/$Version/app/Eapsilon.exe") -or (Get-Content -Raw "$box/loriot/current.txt") -ne $Version) { throw 'déploiement incomplet' }
+if (-not (Test-Path "$box/loriot/app/$Version/app/Omegia.exe") -or (Get-Content -Raw "$box/loriot/current.txt") -ne $Version) { throw 'déploiement incomplet' }
 $again = $false; try { & "$here/deploy.ps1" -Version $Version -Source $Dist } catch { $again = $true }
 if (-not $again) { throw 'second déploiement accepté' }
 Remove-Item -Recurse -Force "$box/loriot"
 $bad = Join-Path $box 'altere'; New-Item -ItemType Directory $bad | Out-Null
-Copy-Item "$Dist/SHA256SUMS" $bad; Set-Content "$bad/eapsilon-$Version.zip" 'x'
+Copy-Item "$Dist/SHA256SUMS" $bad; Set-Content "$bad/omegia-$Version.zip" 'x'
 $ref = $false; try { & "$here/deploy.ps1" -Version $Version -Source $bad } catch { $ref = $_.Exception.Message -match 'Empreinte' }
 if (-not $ref -or (Test-Path "$box/loriot")) { throw 'paquet altéré accepté' }
 Remove-Item -Recurse -Force $box

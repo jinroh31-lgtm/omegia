@@ -52,7 +52,7 @@ public static class LanguagePack
 
         var o = new JsonObject
         {
-            ["format"] = "eapsilon.langs", ["version"] = 1, ["title"] = all[0].Title, ["projectId"] = main.ProjectId,
+            ["format"] = "omegia.langs", ["version"] = 1, ["title"] = all[0].Title, ["projectId"] = main.ProjectId,
             ["structureVersion"] = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join('|', all.Select(a => a.Lang + ":" + a.Structure)))))[..12].ToLowerInvariant(), ["list"] = list,
         };
         if (lms != LmsTarget.None)

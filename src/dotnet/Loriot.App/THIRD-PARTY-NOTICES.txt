@@ -1,4 +1,4 @@
-Eapsilon — avis de licences des éléments tiers livrés avec l'application.
+Omegia — avis de licences des éléments tiers livrés avec l'application.
 
 - Microsoft Edge WebView2 SDK (Microsoft.Web.WebView2) : licence de type BSD-3-Clause fournie avec le paquet.
 - .NET 8 (runtime autonome) : MIT, © .NET Foundation et contributeurs.

@@ -43,8 +43,8 @@ namespace Loriot.AddIn
     public static class RibbonModel
     {
         public const string Ns = "http://schemas.microsoft.com/office/2009/07/customui";
-        public const string TabId = "eapsilonTab";
-        public const string TabLabel = "Eapsilon";
+        public const string TabId = "omegiaTab";
+        public const string TabLabel = "Omegia";
         /// <summary>Touche d'onglet provisoire sur deux caractères (§1.15) ; table définitive après le relevé P-01.</summary>
         public const string TabKeytip = "ZE";
 

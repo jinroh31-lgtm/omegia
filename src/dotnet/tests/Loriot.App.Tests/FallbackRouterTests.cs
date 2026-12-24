@@ -64,7 +64,7 @@ public class FallbackRouterTests
         var part = r.Handle(LocalRouter.Origin + "/module/index.html", "bytes=2-4");
         Assert.Equal(206, part.Status); Assert.Equal("234", System.Text.Encoding.UTF8.GetString(part.Body));
         var big = new byte[LocalRouter.MaxPart + 10]; big[^1] = 7; File.WriteAllBytes(Path.Combine(dir, "g.mp4"), big); var open = r.Handle(LocalRouter.Origin + "/module/g.mp4", "bytes=0-"); Assert.Equal(LocalRouter.MaxPart, open.Body.Length); Assert.Contains($"bytes 0-{LocalRouter.MaxPart - 1}/{big.Length}", open.Headers); var tail = r.Handle(LocalRouter.Origin + "/module/g.mp4", $"bytes={LocalRouter.MaxPart}-"); Assert.Equal(10, tail.Body.Length); Assert.Equal(7, tail.Body[^1]); Assert.Equal(416, r.Handle(LocalRouter.Origin + "/module/g.mp4", $"bytes={big.Length}-").Status);
-        foreach (var bad in new[] { "https://exemple.org/module/index.html", "http://eapsilon.example/module/index.html", "file:///etc/passwd" }) Assert.Equal(403, r.Handle(bad).Status);
+        foreach (var bad in new[] { "https://exemple.org/module/index.html", "http://omegia.example/module/index.html", "file:///etc/passwd" }) Assert.Equal(403, r.Handle(bad).Status);
         Assert.NotEqual(200, r.Handle(LocalRouter.Origin + "/module/%2e%2e/%2e%2e/etc/passwd").Status);
         Assert.NotEqual(200, r.Handle(LocalRouter.Origin + "/module/..%5csecret").Status);
         Assert.Equal(404, r.Handle(LocalRouter.Origin + "/autre/index.html").Status);

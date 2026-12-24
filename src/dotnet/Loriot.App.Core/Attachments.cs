@@ -48,7 +48,7 @@ public static class Attachments
 public sealed class LinkProbe : IDisposable
 {
     private readonly HttpClient _http;
-    public LinkProbe(HttpMessageHandler? h = null) { _http = new HttpClient(h ?? new SocketsHttpHandler { UseCookies = false, MaxAutomaticRedirections = 8, ConnectTimeout = TimeSpan.FromSeconds(8) }) { Timeout = TimeSpan.FromSeconds(15) }; _http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; Eapsilon)"); }
+    public LinkProbe(HttpMessageHandler? h = null) { _http = new HttpClient(h ?? new SocketsHttpHandler { UseCookies = false, MaxAutomaticRedirections = 8, ConnectTimeout = TimeSpan.FromSeconds(8) }) { Timeout = TimeSpan.FromSeconds(15) }; _http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; Omegia)"); }
     /// <returns>ok, refused (n'accepte pas d'être encadrée), gone (404 ou 410), unreachable (pas de réponse, ou réponse qui ne prouve rien)</returns>
     public async Task<string> Check(string url, CancellationToken ct = default)
     {

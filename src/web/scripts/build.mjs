@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, 'dist/runtime');
 rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
 const h = (b) => createHash('sha256').update(b).digest('hex').slice(0, 10);
-const HEADER = '/*! Eapsilon — runtime du module (licence MIT). Aucune dépendance tierce. */';
+const HEADER = '/*! Omegia — runtime du module (licence MIT). Aucune dépendance tierce. */';
 
 const r = await build({
   entryPoints: [resolve(root, 'packages/bench-page/src/shell.ts')], bundle: true, format: 'iife', target: 'es2020',

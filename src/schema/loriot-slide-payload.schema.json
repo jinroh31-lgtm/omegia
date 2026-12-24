@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://schema.invalid/loriot/slide/1",
-  "title": "Eapsilon — SlidePayload",
+  "title": "Omegia — SlidePayload",
   "$ref": "#/definitions/SlidePayload",
   "definitions": {
     "SlidePayload": {

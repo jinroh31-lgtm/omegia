@@ -12,5 +12,5 @@ if [ -f "$SRC/../out/bench-win-x64/loriot-bench.exe" ]; then cp -r "$SRC/../out/
 cp "$SRC"/scripts/{register-addin,unregister-addin}.ps1 "$OUT/scripts/"
 find "$OUT" -name '*.pdb' -delete
 if [ -d "$OUT/app/runtimes" ]; then find "$OUT/app/runtimes" -mindepth 1 -maxdepth 2 -type d \( -name 'linux-*' -o -name 'macos-*' -o -name 'win-arm64' -o -name 'win-x86' \) -prune -exec rm -rf {} +; fi
-test -f "$OUT/app/stable-diffusion.dll" && test -f "$OUT/app/runtimes/vulkan/win-x64/whisper.dll" && test -f "$OUT/app/Eapsilon.exe" && test -f "$OUT/app/web/player-runtime/runtime-manifest.json" && test -f "$OUT/app/theme/Tokens.Clair.xaml"
+test -f "$OUT/app/stable-diffusion.dll" && test -f "$OUT/app/runtimes/vulkan/win-x64/whisper.dll" && test -f "$OUT/app/Omegia.exe" && test -f "$OUT/app/web/player-runtime/runtime-manifest.json" && test -f "$OUT/app/theme/Tokens.Clair.xaml"
 echo "$OUT"

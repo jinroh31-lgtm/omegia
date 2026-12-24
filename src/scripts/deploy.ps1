@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-  Déploiement d'Eapsilon pour l'utilisateur courant (architecture §8.1). Aucun droit administrateur, aucun téléchargement.
+  Déploiement d'Omegia pour l'utilisateur courant (architecture §8.1). Aucun droit administrateur, aucun téléchargement.
   Actions : M2 (copie des binaires sous %LOCALAPPDATA%\loriot\app\<version>), M3 (Unblock-File sur ces fichiers).
   N'inscrit PAS le complément : voir scripts\register-addin.ps1 (M4). -WhatIf montre sans rien écrire.
 #>
@@ -12,11 +12,11 @@ param(
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 if (-not $Source) { $Source = Split-Path -Parent $MyInvocation.MyCommand.Path }
-$zip = Join-Path $Source "eapsilon-$Version.zip"
+$zip = Join-Path $Source "omegia-$Version.zip"
 $sums = Join-Path $Source 'SHA256SUMS'
 foreach ($f in @($zip, $sums)) { if (-not (Test-Path -LiteralPath $f)) { throw "Fichier absent : $f" } }
-$line = Get-Content -LiteralPath $sums | Where-Object { $_ -match "\s\*?eapsilon-$([regex]::Escape($Version))\.zip$" } | Select-Object -First 1
-if (-not $line) { throw "SHA256SUMS ne contient pas eapsilon-$Version.zip" }
+$line = Get-Content -LiteralPath $sums | Where-Object { $_ -match "\s\*?omegia-$([regex]::Escape($Version))\.zip$" } | Select-Object -First 1
+if (-not $line) { throw "SHA256SUMS ne contient pas omegia-$Version.zip" }
 $expected = ($line -split '\s+')[0]
 $actual = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
 if ($actual -ne $expected) { throw 'Empreinte du paquet différente : déploiement refusé.' }
@@ -24,7 +24,7 @@ if ($actual -ne $expected) { throw 'Empreinte du paquet différente : déploieme
 $root = Join-Path $env:LOCALAPPDATA 'loriot'
 $target = Join-Path (Join-Path $root 'app') $Version
 if (Test-Path -LiteralPath $target) { throw "La version $Version est déjà déployée : $target (supprimez ce dossier pour la réinstaller)." }
-if (-not $PSCmdlet.ShouldProcess($target, "Extraire Eapsilon $Version")) { return }
+if (-not $PSCmdlet.ShouldProcess($target, "Extraire Omegia $Version")) { return }
 
 $tmp = "$target.partiel"
 if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force }
@@ -46,5 +46,5 @@ try {
 }
 catch { if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force }; throw }
 [System.IO.File]::WriteAllText((Join-Path $root 'current.txt'), $Version)
-Write-Output "Eapsilon $Version déployé : $target ($n fichiers vérifiés)."
+Write-Output "Omegia $Version déployé : $target ($n fichiers vérifiés)."
 Write-Output "Étape suivante, PowerPoint fermé : & '$target\scripts\register-addin.ps1' -Version $Version"

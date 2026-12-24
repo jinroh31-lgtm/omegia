@@ -36,7 +36,7 @@ public class ConvertTests
         Assert.Equal("unsupported", item.Status); Assert.Contains("aucun code", item.Reason);
         Assert.Equal(256, item.SelectRef.SlideId); Assert.Equal(4, item.SelectRef.ShapeId);
         Assert.Contains("non pris en charge", r.Report.ToHtml());
-        Assert.Contains("Eapsilon", r.Report.ToHtml());
+        Assert.Contains("Omegia", r.Report.ToHtml());
     }
 
     [Fact]

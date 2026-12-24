@@ -1,4 +1,4 @@
-Eapsilon — avis de licences des ressources tierces redistribuées (polices et icônes)
+Omegia — avis de licences des ressources tierces redistribuées (polices et icônes)
 À livrer tel quel avec le module publié (lrt/LICENCES.txt) et l'application (THIRD-PARTY-NOTICES.txt).
 
 ==================== atkinson-hyperlegible-next (SIL OFL 1.1) ====================

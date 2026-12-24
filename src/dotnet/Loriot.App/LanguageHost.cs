@@ -60,7 +60,7 @@ internal sealed partial class AppHost
         try { return pipe.Run(copy, projectId, ReadHidden(copy)); } finally { try { File.Delete(copy); } catch (IOException) { } }
     }
 
-    /// <summary>`Eapsilon.exe --diagnostic-langues &lt;présentation&gt; &lt;dossier&gt; [autres présentations]` : module SCORM 1.2 multilingue, sans question ; les projets ne sont pas modifiés.</summary>
+    /// <summary>`Omegia.exe --diagnostic-langues &lt;présentation&gt; &lt;dossier&gt; [autres présentations]` : module SCORM 1.2 multilingue, sans question ; les projets ne sont pas modifiés.</summary>
     public void DiagnoseLanguages(string file, string dir, IReadOnlyList<string> others) => _ = Task.Run(async () =>
     {
         dir = Path.GetFullPath(dir); file = Path.GetFullPath(file); Directory.CreateDirectory(dir); var clock = System.Diagnostics.Stopwatch.StartNew(); var o = new JsonObject();

@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Complément COM partagé d'Eapsilon : net48 AnyCPU, zéro dépendance, contrats IF-2 inclus en source. -->
+  <!-- Complément COM partagé d'Omegia : net48 AnyCPU, zéro dépendance, contrats IF-2 inclus en source. -->
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>Loriot.AddIn</AssemblyName>

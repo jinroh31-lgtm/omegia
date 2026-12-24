@@ -71,7 +71,7 @@ export interface QuizSettings {
   accent?: string; theme?: QuizTheme;
 }
 export interface QuizFile {
-  format: 'eapsilon.quiz'; version: 1; id: string; title: string; lang: 'fr' | 'en'; kind: 'graded' | 'survey';
+  format: 'omegia.quiz'; version: 1; id: string; title: string; lang: 'fr' | 'en'; kind: 'graded' | 'survey';
   intro: { show: boolean; title: string; text: string };
   settings: QuizSettings; groups: Group[];
   /** bilan de contrôle écrit par l'éditeur, lu par la publication */ check?: { errors: string[]; warnings: string[] };

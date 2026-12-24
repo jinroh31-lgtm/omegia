@@ -305,7 +305,7 @@ export class Shell {
   /** Joue les règles d'un événement ; vrai si elles emmènent ailleurs. */
   private rules(on: 'click' | 'hover' | 'enter' | 'end' | 'next', obj?: string): boolean {
     if (!this.logic || this.filming) return false; if (on === 'click' || on === 'hover' || on === 'next') this.logic.fresh();
-    const to = this.logic.fire(on, { slide: this.nav.slides[this.nav.current]?.key, obj }); if (this.logic.looped) { this.root.dataset.logic = 'loop'; console.warn('Eapsilon : des règles se relancent sans fin, elles ont été arrêtées.'); return false; }
+    const to = this.logic.fire(on, { slide: this.nav.slides[this.nav.current]?.key, obj }); if (this.logic.looped) { this.root.dataset.logic = 'loop'; console.warn('Omegia : des règles se relancent sans fin, elles ont été arrêtées.'); return false; }
     return this.follow(to);
   }
   private follow(to: string | null): boolean {
@@ -654,13 +654,13 @@ export class Shell {
   /** Vitesse (F-130, I-30) : animations, transitions, voix, fond sonore, sous-titres et médias de la diapositive ensemble. */
   setSpeed(r: number, save = true) {
     this.rate = SPEEDS.includes(r) ? r : 1; this.engine.setRate(this.rate); this.voice.speed(this.rate); this.cam.rate = this.rate; this.speedStage(); if (this.speedSel) this.speedSel.value = String(this.rate);
-    if (save) try { localStorage.setItem('eapsilon:vitesse', String(this.rate)); } catch { /* stockage indisponible */ }
+    if (save) try { localStorage.setItem('omegia:vitesse', String(this.rate)); } catch { /* stockage indisponible */ }
   }
   private speedStage() { for (const m of Array.from(this.stage.querySelectorAll('audio, video')) as HTMLMediaElement[]) if (m.playbackRate !== this.rate) { m.defaultPlaybackRate = this.rate; m.playbackRate = this.rate; m.preservesPitch = true; } }
   private speedControl() {
     if (this.cfg.speed === false) return []; const s = this.speedSel = el('select', 'lp-speed', { 'aria-label': this.t('speed'), title: this.t('speed') }); for (const r of SPEEDS) s.append(new Option(`${r.toLocaleString(this.cfg.lang)}×`, String(r)));
     s.addEventListener('change', () => this.setSpeed(Number(s.value))); s.addEventListener('keydown', ev => { if (ev.key !== 'Tab' && ev.key !== 'Escape') ev.stopPropagation(); });
-    let r = 1; try { r = Number(localStorage.getItem('eapsilon:vitesse') ?? 1); } catch { /* idem */ } this.setSpeed(r, false); return [s];
+    let r = 1; try { r = Number(localStorage.getItem('omegia:vitesse') ?? 1); } catch { /* idem */ } this.setSpeed(r, false); return [s];
   }
   private muteStage(m: boolean) { for (const x of Array.from(this.stage.querySelectorAll('audio, video')) as HTMLMediaElement[]) x.muted = m; }
   /** Pilotage par l'éditeur de narration (même origine) : la diapositive est rechargée avec les réglages en cours, à l'instant voulu. */
@@ -733,7 +733,7 @@ export class Shell {
     if (!this.langs?.switched && !this.lms.hasStatus()) this.lms.report({ completed: false, passed: null });
   }
 
-  private localKey() { return `eapsilon:${this.cfg.projectId}:${this.cfg.structureVersion}:local`; }
+  private localKey() { return `omegia:${this.cfg.projectId}:${this.cfg.structureVersion}:local`; }
 
   private async readSaved(): Promise<ResumeState | null> {
     if (this.langs) return decodeState(this.langs.read());
@@ -850,7 +850,7 @@ export async function startPlayer(mount = document.getElementById('lrt-root')) {
   if (mount.dataset.lock) { await unlock(mount); }
   if (mount.dataset.langs) return startLanguages(mount, langs => new Shell(mount, { langs }));
   const s = new Shell(mount);
-  (window as unknown as { EapsilonPlayer: Shell }).EapsilonPlayer = s;
+  (window as unknown as { OmegiaPlayer: Shell }).OmegiaPlayer = s;
   await s.start();
   return s;
 }

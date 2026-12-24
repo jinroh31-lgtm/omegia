@@ -121,7 +121,7 @@ internal sealed partial class AppHost
         _conv = null; if (made > 0) { s.Save(); _settings?.Push(); Post("preview", new JsonObject { ["type"] = "stale" }); } return made < slides.Count ? new() { ["made"] = made, ["error"] = _s["ai.inserted.some", ("n", made), ("t", slides.Count)] } : new() { ["made"] = made };
     }
 
-    /// <summary>`Eapsilon.exe --diagnostic-ia &lt;adresse&gt; &lt;modèle&gt; &lt;dossier&gt;` : les quatre fonctions sur un texte d'essai, avec un modèle local seulement ; réglages de l'auteur inchangés.</summary>
+    /// <summary>`Omegia.exe --diagnostic-ia &lt;adresse&gt; &lt;modèle&gt; &lt;dossier&gt;` : les quatre fonctions sur un texte d'essai, avec un modèle local seulement ; réglages de l'auteur inchangés.</summary>
     public void DiagnoseAi(string url, string model, string dir) => _ = Task.Run(async () =>
     {
         dir = Path.GetFullPath(dir); Directory.CreateDirectory(dir); var o = new JsonObject { ["modele"] = model }; var set = new AiSettings { Mode = AiMode.Local, Url = url.TrimEnd('/'), Model = model };

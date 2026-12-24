@@ -148,8 +148,8 @@ public class PreferencesAndStringsTests
         var dir = Path.Combine(Path.GetTempPath(), "eaps-editors-" + Guid.NewGuid().ToString("N")[..6]);
         Directory.CreateDirectory(dir);
         Assert.Equal(new[] { "course" }, EditorCatalog.Discover(dir, l => l == 1).Select(t => t.Id));
-        File.WriteAllText(Path.Combine(dir, "test.json"), """{"format":"eapsilon.editor","id":"test","label":{"fr":"Contenu de test","en":"Test content"},"lot":1}""");
-        File.WriteAllText(Path.Combine(dir, "quiz.json"), """{"format":"eapsilon.editor","id":"quiz","label":{"fr":"Quiz"},"lot":3}""");
+        File.WriteAllText(Path.Combine(dir, "test.json"), """{"format":"omegia.editor","id":"test","label":{"fr":"Contenu de test","en":"Test content"},"lot":1}""");
+        File.WriteAllText(Path.Combine(dir, "quiz.json"), """{"format":"omegia.editor","id":"quiz","label":{"fr":"Quiz"},"lot":3}""");
         var types = EditorCatalog.Discover(dir, l => l == 1);
         Assert.Equal(new[] { "course", "test" }, types.Select(t => t.Id)); // quiz (L3) non livré : absent (D-12)
         Assert.Equal(new[] { "course" }, EditorCatalog.Discover(dir, l => l == 1, safeMode: true).Select(t => t.Id));

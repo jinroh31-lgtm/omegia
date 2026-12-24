@@ -1,4 +1,4 @@
-/* Amorce ES5 du module Eapsilon (architecture §1.5, D-17). Aucune syntaxe ES2015+ (vérifiée au build).
+/* Amorce ES5 du module Omegia (architecture §1.5, D-17). Aucune syntaxe ES2015+ (vérifiée au build).
    Teste les capacités exigées ; charge le runtime ou révèle la page d'information statique. */
 (function () {
   'use strict';

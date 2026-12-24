@@ -11,7 +11,7 @@ using Loriot.Ipc;
 namespace Loriot.AddIn
 {
     /// <summary>
-    /// Complément COM partagé d'Eapsilon (net48, AnyCPU, HKCU). Mince : ruban piloté par l'état poussé,
+    /// Complément COM partagé d'Omegia (net48, AnyCPU, HKCU). Mince : ruban piloté par l'état poussé,
     /// relais des événements de l'hôte, lancement de l'application. Aucune fenêtre, aucune attente sur le fil de l'hôte,
     /// toute exception capturée à la frontière COM (architecture §1.1).
     /// </summary>

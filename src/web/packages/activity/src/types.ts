@@ -13,7 +13,7 @@ export interface ModelDef {
 }
 export interface Item { id: string; title: string; text: string; media?: MediaRef; /** centre du repère, en fraction de l'image */ x?: number; y?: number; when?: string; group?: string; level?: number }
 export interface ActivityFile {
-  format: 'eapsilon.activity'; version: 1; id: string; title: string; lang: 'fr' | 'en'; model: string; /** copie du modèle : le module n'a pas besoin de le connaître */ def?: ModelDef;
+  format: 'omegia.activity'; version: 1; id: string; title: string; lang: 'fr' | 'en'; model: string; /** copie du modèle : le module n'a pas besoin de le connaître */ def?: ModelDef;
   showTitle: boolean; intro: string; nav: 'free' | 'linear'; drive?: boolean; numbering: 'num' | 'alpha' | 'none'; theme?: QuizTheme; image?: MediaRef; items: Item[]; check?: { errors: string[]; warnings: string[] };
 }
 export interface ActivitySaved { cur: number; seen: string[] }
@@ -25,6 +25,6 @@ export const validModel = (m: unknown): m is ModelDef => { const d = m as ModelD
 export const modelOf = (f: ActivityFile, extra: ModelDef[] = []): ModelDef => [...MODELS, ...extra].find(m => m.id === f.model) ?? (validModel(f.def) ? f.def : MODELS[0]);
 export function normalize(f: Partial<ActivityFile>): ActivityFile {
   const clamp = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : undefined);
-  return { ...f, format: 'eapsilon.activity', version: 1, id: f.id ?? '', title: f.title ?? '', lang: f.lang === 'en' ? 'en' : 'fr', model: f.model ?? 'accordion', showTitle: f.showTitle ?? true, intro: f.intro ?? '', nav: f.nav === 'linear' ? 'linear' : 'free', numbering: f.numbering ?? 'num',
+  return { ...f, format: 'omegia.activity', version: 1, id: f.id ?? '', title: f.title ?? '', lang: f.lang === 'en' ? 'en' : 'fr', model: f.model ?? 'accordion', showTitle: f.showTitle ?? true, intro: f.intro ?? '', nav: f.nav === 'linear' ? 'linear' : 'free', numbering: f.numbering ?? 'num',
     items: (f.items ?? []).map(i => ({ ...i, title: i.title ?? '', text: i.text ?? '', x: clamp(i.x), y: clamp(i.y), level: Math.max(0, Math.min(3, Math.round(i.level ?? 0))) })) };
 }

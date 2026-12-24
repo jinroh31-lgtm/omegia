@@ -15,7 +15,7 @@ internal sealed partial class AppHost
     private readonly ModelStore _painter = new(Path.Combine(AppPaths.Root, "modeles-images")); private bool PainterReady => Painter.Files.All(_painter.Has);
     private static readonly HashSet<string> ImageMessages = new() { "imgState", "imgGet", "imgForget", "imgSettings", "imgMake", "imgInsert", "imgSave" };
     private static ProcessStartInfo PainterProcess() => new(Environment.ProcessPath!, "--peindre");
-    /// <summary>`Eapsilon.exe --peindre` : processus de calcul, piloté par l'application (voir Painter.Work).</summary>
+    /// <summary>`Omegia.exe --peindre` : processus de calcul, piloté par l'application (voir Painter.Work).</summary>
     internal static int PaintWorker() { var i = new StreamReader(Console.OpenStandardInput(), new System.Text.UTF8Encoding(false)); var o = new StreamWriter(Console.OpenStandardOutput(), new System.Text.UTF8Encoding(false)); return Painter.Work(Path.Combine(AppPaths.Root, "modeles-images"), i, o, Path.Combine(AppContext.BaseDirectory, "stable-diffusion.dll")); }
 
     private JsonObject ImageState() { var v = Native.GraphicsMemory(); return new() { ["type"] = "images", ["settings"] = _ai.Images.ToJson(), ["host"] = _ai.Images.Host, ["hasKey"] = _ai.Images.Host.Length > 0 && _secrets.Get(_ai.Images.SecretName) != null, ["service"] = AiSettings.Presets.First(p => p.Id == "openai").Url, ["model"] = Painter.Model, ["here"] = PainterReady, ["size"] = Painter.Size, ["got"] = _painter.Got(Painter.Files), ["translator"] = _ai.OnThisComputer ? _ai.Model : null, ["gpu"] = v >= Painter.Vram, ["vram"] = v }; }
@@ -88,7 +88,7 @@ internal sealed partial class AppHost
         finally { _asking.Remove(w); w.Closed -= Stop; c.Dispose(); }
     }
 
-    /// <summary>`Eapsilon.exe --diagnostic-image &lt;dossier&gt; &lt;description&gt;` : une image par le moteur local ; ne télécharge rien.</summary>
+    /// <summary>`Omegia.exe --diagnostic-image &lt;dossier&gt; &lt;description&gt;` : une image par le moteur local ; ne télécharge rien.</summary>
     internal async void DiagnosePicture(string folder, string prompt)
     {
         Directory.CreateDirectory(folder); var o = new List<string> { $"mémoire graphique : {Native.GraphicsMemory() / 1e9:0.0} Go", $"modèle présent : {PainterReady}" };

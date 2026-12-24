@@ -1,6 +1,6 @@
 // Aspect des sous-titres (F-203) : réglé par l'auteur, ajustable par l'apprenant ; le même choix sert à la voix, aux questions, aux activités et aux vidéos.
 export interface CapLook { size?: number; style?: 'dark' | 'light'; pos?: 'bottom' | 'top' }
-export const CAP_KEY = 'eapsilon:son';
+export const CAP_KEY = 'omegia:son';
 const FR = { open: 'Aspect des sous-titres', size: 'Taille', style: 'Fond', pos: 'Place', s1: 'Petite', s2: 'Normale', s3: 'Grande', s4: 'Très grande', dark: 'Sombre', light: 'Clair', bottom: 'En bas', top: 'En haut', back: 'Réglages du cours', try: 'Exemple de sous-titre' };
 const EN: typeof FR = { open: 'Caption appearance', size: 'Size', style: 'Background', pos: 'Place', s1: 'Small', s2: 'Normal', s3: 'Large', s4: 'Very large', dark: 'Dark', light: 'Light', bottom: 'Bottom', top: 'Top', back: 'Course settings', try: 'Sample caption' };
 const SIZES = [0.85, 1, 1.3, 1.6], T = (k: keyof typeof FR) => (document.documentElement.lang.startsWith('en') ? EN : FR)[k];

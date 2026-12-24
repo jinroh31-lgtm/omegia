@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Application de bureau Eapsilon : WPF (ossature, écrans simples) + WebView2 (écrans riches, aperçu, LMS simulé).
+  <!-- Application de bureau Omegia : WPF (ossature, écrans simples) + WebView2 (écrans riches, aperçu, LMS simulé).
        Publication autonome win-x64 ; interface écrite en code (aucun XAML compilé) ; jetons XAML générés chargés à l'exécution. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -8,14 +8,14 @@
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>Eapsilon</AssemblyName>
+    <AssemblyName>Omegia</AssemblyName>
     <RootNamespace>Loriot.App</RootNamespace>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishReadyToRun>false</PublishReadyToRun>
     <InvariantGlobalization>false</InvariantGlobalization>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>..\..\..\design\logo\eapsilon.ico</ApplicationIcon>
+    <ApplicationIcon>..\..\..\design\logo\omegia.ico</ApplicationIcon>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
   <ItemGroup>
@@ -31,7 +31,7 @@
     <Content Include="..\..\web\dist\player-runtime\**\*.*" Link="web\player-runtime\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\web\dist\lms-sim\**\*.*" Link="web\lms-sim\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\tables\provisional\presets.csv" Link="tables\presets.csv" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="..\..\..\design\logo\eapsilon.ico;..\..\..\design\logo\eapsilon-144.png" Link="theme\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\design\logo\omegia.ico;..\..\..\design\logo\omegia-144.png" Link="theme\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="host-theme.json;THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -6,5 +6,5 @@
   Écart assumé par rapport à §3.2 (« source de vérité = JSON Schema ») : l'outil génère dans l'autre sens ; le schéma committé reste l'artefact publié et vérifié.
 - **Types C#** : `src/dotnet/Loriot.Model/` (mêmes noms de propriétés en camelCase, sérialisation déterministe §3.3).
 - Unités : EMU, 60 000es de degré, 100 000 = 100 %, millisecondes. Couleurs : chaîne `RRGGBBAA` (sRGB, résolue à la conversion).
-- Ajouts compatibles par rapport au §3.2 (écrits explicitement) : `Fill`, `Line`, `PathCommand`, `Action`, `VisualEffects`, `PictureNode`, `TableNode`, `ChartNode`, `MathNode`, `StaticObjectNode` détaillés ; `FallbackSegmentRef.asset/columns/frames` (planche de sprites publiée) ; `PRODUCT_NAME = "Eapsilon"`.
+- Ajouts compatibles par rapport au §3.2 (écrits explicitement) : `Fill`, `Line`, `PathCommand`, `Action`, `VisualEffects`, `PictureNode`, `TableNode`, `ChartNode`, `MathNode`, `StaticObjectNode` détaillés ; `FallbackSegmentRef.asset/columns/frames` (planche de sprites publiée) ; `PRODUCT_NAME = "Omegia"`.
 - Toute rupture passe par une note de révision dans `coordination.md` et `architecture.md`.

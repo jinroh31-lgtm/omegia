@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-  Désinscription du complément Eapsilon : supprime exactement les clés écrites par register-addin.ps1 (HKCU, deux vues).
+  Désinscription du complément Omegia : supprime exactement les clés écrites par register-addin.ps1 (HKCU, deux vues).
   -RestoreFrom <dossier> réimporte une sauvegarde .reg. Les données et les projets ne sont pas touchés. -WhatIf disponible.
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
@@ -24,4 +24,4 @@ if ($RestoreFrom) {
         if ($PSCmdlet.ShouldProcess($f.FullName, 'Réimporter')) { & reg.exe import $f.FullName "/reg:$v"; if ($LASTEXITCODE -ne 0) { throw "Réimport impossible : $($f.Name)" } }
     }
 }
-Write-Output 'Complément Eapsilon désinscrit.'
+Write-Output 'Complément Omegia désinscrit.'

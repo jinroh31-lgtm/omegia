@@ -1,14 +1,14 @@
 <Project>
-  <!-- Eapsilon — réglages communs à toute la solution (architecture §5). -->
+  <!-- Omegia — réglages communs à toute la solution (architecture §5). -->
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <Deterministic>true</Deterministic>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <Company>Eapsilon (usage personnel)</Company>
-    <Product>Eapsilon</Product>
-    <Version>0.34.0</Version>
+    <Company>Omegia (usage personnel)</Company>
+    <Product>Omegia</Product>
+    <Version>0.35.0</Version>
     <NeutralLanguage>fr</NeutralLanguage>
     <SatelliteResourceLanguages>fr;en</SatelliteResourceLanguages>
     <!-- Les sorties de compilation restent sous src/ (aucun chemin absolu). -->

@@ -53,7 +53,7 @@ public sealed class ImageClient(ImageSettings s, string? key, AiLog? log = null,
 public sealed class ImageSettings
 {
     public string Mode { get; set; } = "none"; public string Url { get; set; } = ""; public string Model { get; set; } = "";
-    public string Host => Uri.TryCreate(Url, UriKind.Absolute, out var u) ? u.Authority : ""; public string SecretName => "Eapsilon/ia/" + Host;
+    public string Host => Uri.TryCreate(Url, UriKind.Absolute, out var u) ? u.Authority : ""; public string SecretName => "Omegia/ia/" + Host;
     public string? Problem() => Mode != "service" ? null : !Uri.TryCreate(Url, UriKind.Absolute, out var u) || u.Scheme is not ("http" or "https") || u.UserInfo.Length > 0 || u.Query.Length > 0 ? "url" : u.Scheme == "https" || AiSettings.IsPrivate(u.Host) ? null : "https";
     public static ImageSettings From(JsonObject? o) => new() { Mode = (string?)o?["mode"] switch { "local" => "local", "service" => "service", _ => "none" }, Url = ((string?)o?["url"] ?? "").Trim().TrimEnd('/'), Model = ((string?)o?["model"] ?? "").Trim() };
     public JsonObject ToJson() => new() { ["mode"] = Mode, ["url"] = Url, ["model"] = Model };

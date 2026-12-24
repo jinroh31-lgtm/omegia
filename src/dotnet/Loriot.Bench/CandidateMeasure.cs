@@ -135,7 +135,7 @@ public static class Measure
         var (rates, regressions) = Verdict.Rates(results, reference);
         var report = new JsonObject
         {
-            ["format"] = "loriot.bench-report", ["product"] = "Eapsilon", ["benchVersion"] = Program.Version, ["thresholds"] = JsonSerializer.SerializeToNode(t),
+            ["format"] = "loriot.bench-report", ["product"] = "Omegia", ["benchVersion"] = Program.Version, ["thresholds"] = JsonSerializer.SerializeToNode(t),
             ["rates"] = new JsonObject(rates.OrderBy(k => k.Key, StringComparer.Ordinal).Select(kv => KeyValuePair.Create(kv.Key, (JsonNode?)JsonValue.Create(Math.Round(kv.Value, 4))))),
             ["regressions"] = new JsonArray(regressions.Select(x => (JsonNode?)JsonValue.Create(x)).ToArray()), ["cases"] = rows,
         };

@@ -25,7 +25,7 @@ const alias = {
   '@loriot/narration': resolve(root, 'packages/narration/src/index.ts'),
   '@loriot/player': resolve(root, 'packages/player/src/index.ts'),
 };
-const HEADER = '/*! Eapsilon — runtime du module (licence MIT). Aucune dépendance tierce. */';
+const HEADER = '/*! Omegia — runtime du module (licence MIT). Aucune dépendance tierce. */';
 async function bundle(entry) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', target: 'es2020', write: false, legalComments: 'eof', banner: { js: HEADER }, minify: true, alias });
   return Buffer.from(r.outputFiles[0].contents);

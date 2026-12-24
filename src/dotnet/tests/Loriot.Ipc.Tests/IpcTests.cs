@@ -161,7 +161,7 @@ public class RibbonTests
             if (e.Name.LocalName == "menu" && e.Parent?.Name.LocalName == "splitButton") continue;
             Assert.False(string.IsNullOrEmpty((string?)e.Attribute("keytip")), "keytip manquant : " + e.Attribute("id"));
         }
-        Assert.Equal("Eapsilon", (string?)x.Descendants(ns + "tab").Single().Attribute("label"));
+        Assert.Equal("Omegia", (string?)x.Descendants(ns + "tab").Single().Attribute("label"));
     }
 
     [Fact]

@@ -3,7 +3,7 @@ import { plain, contrast, readable, THEMES, themeVars, check, draw, displayOrder
 
 const ids = (...v: string[]): Answer => ({ t: 'ids', v }); const text = (v: string): Answer => ({ t: 'text', v });
 const quiz = (qs: Question[], s: Partial<QuizSettings> = {}, kind: QuizFile['kind'] = 'graded'): QuizFile =>
-  normalize({ format: 'eapsilon.quiz', version: 1, id: 'q', title: 'T', lang: 'fr', kind, intro: { show: false, title: '', text: '' }, settings: s as QuizSettings, groups: [{ id: 'g1', title: 'G', mode: 'all', questions: qs }] });
+  normalize({ format: 'omegia.quiz', version: 1, id: 'q', title: 'T', lang: 'fr', kind, intro: { show: false, title: '', text: '' }, settings: s as QuizSettings, groups: [{ id: 'g1', title: 'G', mode: 'all', questions: qs }] });
 const mk = (id: string, x: Partial<Question> = {}): Question => ({ id, type: 'single', prompt: 'P ' + id, choices: [{ id: 'a', text: 'A', correct: true }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }], ...x });
 const multi = (partial: Question['partial']): Question => ({ id: 'm', type: 'multiple', prompt: 'P', partial, points: 10, choices: 'abcde'.split('').map((id, i) => ({ id, text: id, correct: i < 2, points: i < 2 ? 5 : -2 })) });
 

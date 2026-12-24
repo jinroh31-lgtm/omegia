@@ -39,10 +39,10 @@ internal sealed partial class AppHost
     private void NewBook(Window owner)
     {
         var d = BookDialog(); if (d.ShowDialog(owner) != true) return; var name = Path.GetFileNameWithoutExtension(d.FileName) + " - " + _s["book.folder"]; var dir = Fresh(Path.Combine(Path.GetDirectoryName(d.FileName)!, name));
-        try { Directory.CreateDirectory(dir); } catch (Exception x) when (x is IOException or UnauthorizedAccessException) { dir = Fresh(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Eapsilon", name)); Directory.CreateDirectory(dir); }
+        try { Directory.CreateDirectory(dir); } catch (Exception x) when (x is IOException or UnauthorizedAccessException) { dir = Fresh(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Omegia", name)); Directory.CreateDirectory(dir); }
         EditQuiz(new QuizStore(dir, ContentKind.Book), null, null, null, false); var e = _quizzes[^1]; e.Picked = d.FileName; e.Window.Post(new JsonObject { ["type"] = "auto" }); e.Window.Say(_s["book.where", ("dir", dir)]);
     }
-    /// <summary>`Eapsilon.exe --diagnostic-livre &lt;document&gt; &lt;dossier&gt;` : conversion complète sans question, livre et compte rendu dans le dossier.</summary>
+    /// <summary>`Omegia.exe --diagnostic-livre &lt;document&gt; &lt;dossier&gt;` : conversion complète sans question, livre et compte rendu dans le dossier.</summary>
     public void DiagnoseBook(string file, string dir)
     {
         RefreshTheme(); Directory.CreateDirectory(dir); var clock = System.Diagnostics.Stopwatch.StartNew(); var store = new Loriot.App.QuizStore(Path.GetFullPath(dir), ContentKind.Book); EditQuiz(store, null, null, null, false); var e = _quizzes[^1]; e.Picked = Path.GetFullPath(file);

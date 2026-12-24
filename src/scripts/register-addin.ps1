@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-  Inscription du complément Eapsilon pour l'utilisateur courant (architecture §8.2, action M4) : HKCU seulement, deux vues
+  Inscription du complément Omegia pour l'utilisateur courant (architecture §8.2, action M4) : HKCU seulement, deux vues
   du registre pour la classe COM. Sauvegarde préalable des clés de même nom. -WhatIf montre sans rien écrire.
   Annulation : unregister-addin.ps1.
 #>
@@ -56,9 +56,9 @@ foreach ($view in @([Microsoft.Win32.RegistryView]::Registry64, [Microsoft.Win32
 if ($PSCmdlet.ShouldProcess("HKCU\$addin", 'Déclarer le complément à PowerPoint')) {
     $k = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($addin)
     try {
-        $k.SetValue('FriendlyName', 'Eapsilon')
-        $k.SetValue('Description', 'Complément Eapsilon pour PowerPoint')
+        $k.SetValue('FriendlyName', 'Omegia')
+        $k.SetValue('Description', 'Complément Omegia pour PowerPoint')
         $k.SetValue('LoadBehavior', 3, [Microsoft.Win32.RegistryValueKind]::DWord)
     } finally { $k.Close() }
-    Write-Output "Complément Eapsilon $Version inscrit pour l'utilisateur courant. Ouvrez PowerPoint : l'onglet « Eapsilon » doit apparaître."
+    Write-Output "Complément Omegia $Version inscrit pour l'utilisateur courant. Ouvrez PowerPoint : l'onglet « Omegia » doit apparaître."
 }
