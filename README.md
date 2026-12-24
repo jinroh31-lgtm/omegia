@@ -47,6 +47,8 @@ Omegia n'envoie aucune statistique. Il n'utilise le réseau que pour ce que vous
 
 Version 0.35.0 : utilisable, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
 
+**Essayé sur Moodle :** un module SCORM 1.2 avec quiz (ouverture, reprise, note, réponses enregistrées).
+
 **Pas encore essayé en conditions réelles :** suivi xAPI et cmi5 avec un vrai serveur, services d'IA en ligne, lecture des vidéos en ligne. Les paquets SCORM sont contrôlés par des tests automatiques et sur un simulateur de plateforme.
 
 **Limites connues :**
