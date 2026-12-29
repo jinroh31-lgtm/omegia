@@ -34,7 +34,7 @@ L'interface, le cours et le guide existent en français et en anglais : Omegia s
 | Diapositives | Animations, transitions, déclencheurs, graphiques, tableaux, SmartArt, WordArt, équations, sons et vidéos |
 | Contenus | Quiz (types de questions variés, barème, embranchements, import de tableau), quatorze modèles d'activités (dont page à faire défiler, tri, jeu à points et simulation de logiciel), dialogues à choix, livres à feuilleter, pages web, documents joints |
 | Voix et vidéo | Enregistrement synchronisé, voix de synthèse de Windows, caméra, capture et montage d'écran, sous-titres, cours exporté en MP4 |
-| Logique | Variables, conditions et règles |
+| Parcours | Schéma à blocs : diapositives à déplacer et à relier, choix, conditions, messages, tirage au sort, fins ; variables et règles |
 | Présentation | Habillage du lecteur, intervenants, plan avec vignettes, notes, glossaire, filigrane |
 | Langues | Traduction d'un cours et module unique en plusieurs langues (lecteur en français et en anglais) |
 | Travail à plusieurs | Version à relire et remarques rassemblées sans serveur, archive de projet, historique |
@@ -44,8 +44,9 @@ L'interface, le cours et le guide existent en français et en anglais : Omegia s
 
 | | |
 |---|---|
+| ![Parcours](docs/captures/parcours.png) | ![Règles](docs/captures/logique-regles.png) |
 | ![Dialogue](docs/captures/dlg.png) | ![Livre](docs/captures/livre-tourne.png) |
-| ![Règles](docs/captures/logique-regles.png) | ![Habillage](docs/captures/habillage-editeur.png) |
+| ![Relecture](docs/captures/relecture.png) | ![Habillage](docs/captures/habillage-editeur.png) |
 | ![Graphiques 3D](docs/captures/graphiques-3d.png) | ![Aperçu image par image](docs/captures/image-par-image.png) |
 | ![Activité](docs/captures/act-gallery.png) | ![Ordre de lecture](docs/captures/lecture.png) |
 
@@ -57,7 +58,7 @@ Omegia n'envoie aucune statistique. Il n'utilise le réseau que pour ce que vous
 
 ## État du projet
 
-Version 1.1.0 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
+Version 1.2.0 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
 
 **Essayé sur de vraies plateformes :** Moodle 5.2 avec un compte d'étudiant (SCORM 1.2, SCORM 2004 2e, 3e et 4e éditions, AICC, H5P : ouverture, reprise, réponses, note, achèvement) ; base de suivi xAPI de référence de l'ADL (reprise, réponses, réussite, fermeture).
 

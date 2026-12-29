@@ -150,6 +150,8 @@
  "ribbon.cmdDocuments": "Documents",
  "ribbon.cmdWebPage": "Web page",
  "look.logoBig": "This image is larger than 2 MB. Choose a lighter one: a logo 400 pixels wide is enough.",
+ "module.scenario": "Path…",
+ "scenario.newSlide": "New slide",
  "module.logic": "Variables and conditions…",
  "module.speed": "Let learners choose the playback speed",
  "module.step": "Previous and Next move by animation step",

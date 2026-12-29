@@ -126,7 +126,7 @@ internal sealed partial class AppHost : IAppHandlers
     {
         var l = new HostLink(h, OnWrite) { Session = s, Hello = h };
         l.Gateway.BusyChanged += b => _ui.InvokeAsync(() => { if (b != HostBusyReason.None) foreach (var w in _windows.Values) w.Say(_s["ribbon.tip.hostBusy", ("reason", b)]); });
-        l.Tracker.SlideListChanged += ids => { if (l == _link) _settings?.OnHostSlides(ids); };
+        l.Tracker.SlideListChanged += ids => { if (l == _link) { _settings?.OnHostSlides(ids); PushScenario(); } };
         l.Tracker.SlideLeft += id => _ = Run("empreinte", () => CheckSlide(l, id));
         l.Tracker.PresentationClosing += _ => { if (_imports.Count > 0) return; Guard("enregistrement", () => _session?.AutosaveTick()); };
         _links.Add(l); _link = l;
@@ -216,7 +216,7 @@ internal sealed partial class AppHost : IAppHandlers
     {
         if (_session == null) return;
         SaveQuizDrafts(); SaveNarrationDraft();
-        foreach (var k in new[] { "comments", "settings", "publish", "preview", "logic", "look", "fidelity", "module", "history", "docs", "web", "people", "alt" }) if (_windows.TryGetValue(k, out var w)) w.Close();
+        foreach (var k in new[] { "comments", "settings", "publish", "preview", "logic", "scenario", "look", "fidelity", "module", "history", "docs", "web", "people", "alt" }) if (_windows.TryGetValue(k, out var w)) w.Close();
         Guard("fermeture du projet", () => _session.Dispose());
         _session = null; _settings = null; _conv = null; _pipe = null; _fallback = null;
     }
@@ -260,7 +260,7 @@ internal sealed partial class AppHost : IAppHandlers
         _converting = true;
         try
         {
-            Post("preview", new JsonObject { ["type"] = "converting" }); foreach (var k in new[] { "logic", "look", "web" }) Post(k, new JsonObject { ["type"] = "converting" });
+            Post("preview", new JsonObject { ["type"] = "converting" }); foreach (var k in new[] { "logic", "scenario", "look", "web" }) Post(k, new JsonObject { ["type"] = "converting" });
             var (session, pipe, link) = (_session, _pipe, _link);
             var id = session.Document.ProjectId; var copy = Path.Combine(pipe.CacheDir(id), "travail.pptx");
             HostBridge.OmSnapshot? om = null;
@@ -275,7 +275,7 @@ internal sealed partial class AppHost : IAppHandlers
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            Log.Error("conversion", e); foreach (var k in new[] { "preview", "logic", "look", "web" }) Post(k, new JsonObject { ["type"] = "error", ["detail"] = e.GetType().Name });
+            Log.Error("conversion", e); foreach (var k in new[] { "preview", "logic", "scenario", "look", "web" }) Post(k, new JsonObject { ["type"] = "error", ["detail"] = e.GetType().Name });
             Tell(_s["error.generic", ("e", e.GetType().Name)]); return false;
         }
         finally { _converting = false; }
@@ -292,7 +292,7 @@ internal sealed partial class AppHost : IAppHandlers
             {
                 var n = l.Tracker.SlideIds.ToList().IndexOf(left) + 1;
                 _settings?.Notify(new Notice("settings.slideChanged", new Dictionary<string, object> { ["n"] = n }));
-                Post("preview", new JsonObject { ["type"] = "stale" }); foreach (var k in new[] { "logic", "look", "web" }) Post(k, new JsonObject { ["type"] = "stale" });
+                Post("preview", new JsonObject { ["type"] = "stale" }); foreach (var k in new[] { "logic", "scenario", "look", "web" }) Post(k, new JsonObject { ["type"] = "stale" });
             }
             _light[f.SlideId] = f.Hash;
         }
@@ -341,6 +341,7 @@ internal sealed partial class AppHost : IAppHandlers
                     case "cmdDocuments": ShowDocs(); break;
                     case "cmdWebPage": await ShowWeb(c.ActiveSlideId); break;
                     case "cmdLogic": await ShowLogic(null); break;
+                    case "cmdScenario": await ShowScenario(); break;
                     case "cmdCheck": await ShowPublish(true); break;
                     case "cmdPublish": await ShowPublish(false); break;
                     case "cmdCourseVideo": await OpenCourseVideo(); break;
@@ -584,6 +585,7 @@ internal sealed partial class AppHost : IAppHandlers
             w.Toggle(_s["module.notes"], Is("indexNotes", false), v => Set("indexNotes", v));
             var pct = w.Input(_s["module.completion"], doc.Course["completion"]?["percent"]?.ToJsonString() ?? "100");
             pct.LostFocus += (_, _) => { if (int.TryParse(pct.Text, out var n)) Set("completion", new JsonObject { ["kind"] = "slides", ["percent"] = Math.Clamp(n, 1, 100) }); };
+            w.Action(_s["module.scenario"], () => _ = Run("parcours", ShowScenario));
             w.Action(_s["module.logic"], () => _ = Run("variables", () => ShowLogic(null)));
             QuizCriteria(w, doc, Set);
             var u = w.Action(undo.CanUndo ? _s["undo.label", ("action", _s[undo.UndoLabel!])] : _s["undo.label", ("action", "—")], () => { undo.Undo(); w.Refresh(); PushRibbon(); });

@@ -1,5 +1,6 @@
 export * from './config';
 export * from './logic';
+export * from './scenario';
 export * from './look';
 export * from './attach';
 export * from './speaker';

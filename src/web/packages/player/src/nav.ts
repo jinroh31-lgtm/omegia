@@ -16,9 +16,14 @@ export class NavModel {
   /** Condition du quiz attaché remplie ? (F-058) — renseigné par la coquille */
   gateOpen: (key: string) => boolean = () => true;
 
+  /** Parcours scénarisé : l'ordre des diapositives ne compte plus. `trail` : chemin suivi (le retour le remonte) ; `grant` : destination que le parcours vient d'ouvrir. */
+  path: { peek(key: string): string | null } | null = null;
+  trail: string[] = []; grant = -1;
+
   constructor(readonly slides: NavSlide[], readonly cfg: PlayerConfig) {}
   /** Un quiz conditionnel non satisfait se trouve-t-il avant la destination ? */
   private gated(target: number): boolean {
+    if (this.path) { const s = this.slides[this.current], c = s && this.settings(this.current).content; return !!c && c.gate !== 'none' && !this.gateOpen(s.key) && target !== this.grant && !this.known(target); }
     for (let j = 0; j < target; j++) { const c = this.settings(j).content; if (c && c.gate !== 'none' && !this.slides[j].hidden && !this.gateOpen(this.slides[j].key)) return true; }
     return false;
   }
@@ -40,8 +45,9 @@ export class NavModel {
     for (let j = from + dir; j >= 0 && j < this.slides.length; j += dir) if (!this.slides[j].hidden) return j;
     return null;
   }
-  nextTarget(i = this.current) { return this.resolve(this.settings(i).nav?.next, i, 1); }
-  prevTarget(i = this.current) { return this.resolve(this.settings(i).nav?.prev, i, -1); }
+  private known(i: number) { const k = this.slides[i].key; return this.seen.has(k) || this.trail.includes(k); }
+  nextTarget(i = this.current) { if (this.path) { const k = this.slides[i] && this.path.peek(this.slides[i].key), j = k ? this.indexOf(k) : -1; return j < 0 ? null : j; } return this.resolve(this.settings(i).nav?.next, i, 1); }
+  prevTarget(i = this.current) { if (this.path) { const j = this.trail.length ? this.indexOf(this.trail[this.trail.length - 1]) : -1; return j < 0 ? null : j; } return this.resolve(this.settings(i).nav?.prev, i, -1); }
 
   /** Navigation permise ? (null = oui, sinon motif du refus, annoncé à l'apprenant). */
   check(target: number | null, via: NavVia): Refusal | null {
@@ -54,6 +60,7 @@ export class NavModel {
     if (this.locked() && !internal) return 'locked';
     const key = this.slides[target].key;
     if (this.cfg.navigation === 'free' || this.seen.has(key) || target === this.current) return null;
+    if (this.path) return target === this.grant || internal || this.known(target) ? null : 'notSeen';
     const isNext = target === this.nextTarget();
     if (this.cfg.navigation === 'limited') return isNext ? null : 'notSeen';
     // en avant seulement : avancer une fois la diapositive courante vue
@@ -61,7 +68,9 @@ export class NavModel {
     return 'notSeen';
   }
 
-  enter(i: number) {
+  enter(i: number, via?: NavVia) {
+    if (this.path && this.current >= 0 && via !== 'resume' && i !== this.current) { const k = this.slides[this.current].key; if (via === 'prev') this.trail.pop(); else { this.trail.push(k); if (this.trail.length > 60) this.trail.shift(); } }
+    this.grant = -1;
     if (this.current >= 0) this.history.push(this.current);
     this.current = i; this.currentEnded = false;
   }

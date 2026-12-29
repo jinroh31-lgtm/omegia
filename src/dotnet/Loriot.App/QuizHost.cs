@@ -43,7 +43,7 @@ internal sealed partial class AppHost
         EditQuiz(store, _session, id, key, id != null);
     }
 
-    private void EditQuiz(QuizStore store, ProjectSession? session, string? id, string? slideKey, bool placed)
+    private void EditQuiz(QuizStore store, ProjectSession? session, string? id, string? slideKey, bool placed, string? where = null)
     {
         if (id != null && _quizzes.FirstOrDefault(x => x.Id == id && x.Store.ContentDir == store.ContentDir && x.Store.Kind == store.Kind) is { } open) { open.Window.Front(); return; }
         var kind = store.Kind.Prop; var quiz = id == null ? null : store.Load(id);
@@ -53,7 +53,7 @@ internal sealed partial class AppHost
         var e = new QuizEditing { Store = store, Window = win, Session = session, Id = id, SlideKey = slideKey, Placed = placed }; _quizzes.Add(e);
         win.Message += m => _ = Run("quiz", () => QuizMessage(e, m));
         win.Closing += (_, a) => QuizClosing(e, a); win.Closed += (_, _) => _quizzes.Remove(e);
-        e.Attach = AttachOf(e); win.Post(Init(e, quiz, quiz == null));
+        e.Attach = AttachOf(e); if (where != null && e.Attach != null) e.Attach["where"] = where; win.Post(Init(e, quiz, quiz == null));
     }
 
     private JsonObject? AttachOf(QuizEditing e)
@@ -92,7 +92,7 @@ internal sealed partial class AppHost
             case "save": e.Draft = m["file"]?.DeepClone() as JsonObject; e.Attach = m["attach"]?.DeepClone() as JsonObject; e.Saving = SaveQuiz(e); await e.Saving; break;
             case "close": e.Asked = false; var how = (string?)m["answer"]; if (how is "save" or "discard") await CloseQuiz(e, how == "save"); break;
             case "detach":
-                if (e is { Session: { } s, SlideKey: { } key } && _session == s) { _settings!.Service.Undo.Do("action.quiz", _ => (s.Document.Slides[key] as JsonObject)?.Remove("content")); _settings.Push(); e.Placed = false; e.Attach = AttachOf(e); w.Post(new JsonObject { ["type"] = "saved", ["attach"] = e.Attach?.DeepClone() }); Post("preview", new JsonObject { ["type"] = "stale" }); }
+                if (e is { Session: { } s, SlideKey: { } key } && _session == s) { _settings!.Service.Undo.Do("action.quiz", _ => (s.Document.Slides[key] as JsonObject)?.Remove("content")); _settings.Push(); PushScenario(); e.Placed = false; e.Attach = AttachOf(e); w.Post(new JsonObject { ["type"] = "saved", ["attach"] = e.Attach?.DeepClone() }); Post("preview", new JsonObject { ["type"] = "stale" }); }
                 break;
             case "pickMedia":
                 {
@@ -194,7 +194,7 @@ internal sealed partial class AppHost
     {
         _settings!.Service.Undo.Do("action.quiz", _ => s.Document.Slide(key)["content"] = new JsonObject
         { ["kind"] = kind.Prop, [kind.Prop] = id, ["gate"] = (string?)a?["gate"] ?? "none", ["onPass"] = a?["onPass"]?.DeepClone() ?? new JsonObject { ["kind"] = "next" }, ["onFail"] = a?["onFail"]?.DeepClone() ?? new JsonObject { ["kind"] = "next" } });
-        s.Save(); _settings.Push();
+        s.Save(); _settings.Push(); PushScenario();
     }
 
     /// <summary>Fermeture avec des modifications : la page demande (jamais de boîte modale, F-205). Seconde demande : on enregistre et on ferme.</summary>

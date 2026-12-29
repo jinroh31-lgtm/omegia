@@ -61,6 +61,34 @@ Cette fenêtre montre tout le cours dans un tableau. Sélectionnez une ou plusie
 - **Réussite du module** : tous les quiz notés réussis, ou une moyenne à atteindre. Un quiz peut servir de **pré-test** : le réussir achève le module.
 - D'autres cases règlent les miniatures du plan, les notes visibles par l'apprenant, le choix de la vitesse et le passage par étape d'animation.
 
+### Parcours : le schéma du cours
+
+**Parcours** montre le cours sous forme de schéma. Chaque diapositive est un bloc, relié au suivant par un trait. Vous déplacez les blocs, vous changez les liens et vous intercalez des choix ou des conditions.
+
+![Un parcours avec un choix, un quiz et une condition](parcours.png)
+
+1. À la première ouverture, le schéma reprend l'ordre actuel de vos diapositives.
+2. Glissez un bloc depuis la gauche. Lâché sur un trait, il s'intercale.
+3. Pour relier deux blocs, tirez un trait depuis le point à droite du premier jusqu'au second. Lâché dans le vide, le trait propose d'ajouter un bloc.
+4. Cliquez sur un bloc pour le régler à droite. **Mène à** permet aussi de choisir la suite dans une liste.
+5. Cliquez sur **Essayer** : le cours se joue à droite et le bloc atteint est entouré.
+
+Les blocs :
+
+- **Choix de l'apprenant** pose une question ; chaque réponse ouvre une voie.
+- **Message** affiche un texte avant de continuer.
+- **Condition** envoie vers « Oui » ou « Non » selon la note d'un quiz, une diapositive vue ou une variable.
+- **Points et variables** ajoute des points ou retient une information.
+- **Au hasard** tire une voie au sort, en commençant par celles qui n'ont pas été vues.
+- **Fin** arrête le parcours et transmet le résultat. Il peut y en avoir plusieurs, réussies ou non.
+- **Quiz, Activité, Dialogue, Livre** créent le contenu et sa diapositive dans PowerPoint. Un quiz et un dialogue ont deux sorties, « Réussi » et « Échoué ».
+
+Déplacer un bloc ne change pas l'ordre des diapositives dans PowerPoint. Le schéma s'applique au cours dès votre première modification ; décochez **Utiliser ce parcours dans le cours** pour revenir à l'ordre des diapositives. Avec **Suivre le chemin prévu**, l'apprenant ne peut pas sauter d'étapes par le plan.
+
+Dans un parcours, le module est achevé quand l'apprenant atteint une fin. Seuls les quiz rencontrés comptent dans la note. La liste **À revoir** signale les blocs que rien n'atteint et les sorties sans suite.
+
+Au clavier : Tab passe d'un bloc à l'autre, les flèches le déplacent, Entrée ouvre ses réglages, Suppr le retire. Ctrl et la molette changent l'échelle.
+
 ### Règles : variables et conditions
 
 **Règles** sert aux cours à plusieurs chemins : retenir une réponse, compter des points, montrer un objet au bon moment.
@@ -355,6 +383,12 @@ Ouvrez **Aide > Mises à jour**. Omegia ne cherche une nouvelle version que si v
 Décrivez ce que vous avez fait, avec la version de Windows et de PowerPoint, sur la page du projet : github.com/jinroh31-lgtm/omegia. Le journal d'Omegia aide à comprendre une erreur ; un bouton de la fenêtre **Aide** l'ouvre. Ne joignez pas de présentation confidentielle.
 
 ## Nouveautés
+
+### Version 1.2
+
+- Parcours : le cours dessiné sous forme de schéma, avec des diapositives à déplacer et à relier, des choix, des conditions, des messages, un tirage au sort et plusieurs fins.
+- Essai du parcours à côté du schéma, avec le chemin suivi mis en évidence.
+- Les règles « l'apprenant demande la suite » s'appliquent aussi quand il clique sur la diapositive ou utilise un raccourci clavier.
 
 ### Version 1.1
 

@@ -75,7 +75,7 @@ function segments(host: HTMLElement, label: string, v: string, options: [string,
   const id = 'e' + ++seq, g = el('div', { class: 'segments', role: 'radiogroup', 'aria-labelledby': id }); host.append(el('p', { class: 'label', id }, label), g);
   options.forEach(([k, t], i) => { const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(k === v), tabindex: k === v ? '0' : '-1' }, t); b.dataset.k = sel + label + k; b.addEventListener('click', () => { edit(() => set(k)); refocus(b.dataset.k!); }); b.addEventListener('keydown', e => { const d = ['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 0; if (d) { e.preventDefault(); const n = options[(i + d + options.length) % options.length][0]; edit(() => set(n)); refocus(sel + label + n); } }); g.appendChild(b); });
 }
-const refocus = (k: string) => (Array.from(app.querySelectorAll<HTMLElement>('[data-k]')).find(x => x.dataset.k === k))?.focus();
+const refocus = (k: string) => (Array.from(app.querySelectorAll<HTMLElement>('[data-k]')).find(x => x.dataset.k === k))?.focus({ preventScroll: true });
 function section(host: HTMLElement, title: string) { const s = el('section', { class: 'qe-s' }); s.appendChild(el('h2', {}, title)); host.appendChild(s); return s; }
 
 /** Liste modifiable (réponses, éléments, paires…) : ajout en fin de liste, suppression, ordre aux flèches (Alt+↑/↓). */
@@ -102,9 +102,9 @@ function mediaBlock(host: HTMLElement, get: () => MediaRef | undefined, set: (m:
 function render() {
   const keep = (document.activeElement as HTMLElement | null)?.dataset?.k, scroll = app.querySelector('.qe-main')?.scrollTop ?? 0, prev = app.dataset.sel;
   if (!app.querySelector('.qe-bar')) app.append(el('header', { class: 'qe-bar', role: 'toolbar', 'aria-label': 'Quiz' }), el('div', { id: 'status', class: 'qe-status', role: 'status' }), el('nav', { class: 'qe-list', 'aria-label': L('questions') }), el('main', { class: 'qe-main' }), el('aside', { class: 'qe-side' }));
-  renderBar(); renderList(); const main = app.querySelector<HTMLElement>('.qe-main')!, side = app.querySelector<HTMLElement>('.qe-side')!; main.replaceChildren(); side.replaceChildren();
+  renderBar(); renderList(); const main = app.querySelector<HTMLElement>('.qe-main')!, side = app.querySelector<HTMLElement>('.qe-side')!, told = prev === sel && !!main.querySelector('.qe-prob:not([hidden])'); main.replaceChildren(); side.replaceChildren();
   const q = byId(sel), g = f.groups.find(x => x.id === sel); if (q && multi.size > 1) group2(main); else if (q) { if (tab === 'layout' && q.type !== 'info') layoutTab(main, q); else question(main, q); props(side, q); } else if (g) group(main, g); else if (sel === 'intro') intro(main); else if (sel === 'results') results(main); else if (sel === 'attach' && init.attach) attach(main, init.attach); else settings(main);
-  showProblems(); app.dataset.sel = sel; if (init.readOnly) for (const x of Array.from(app.querySelectorAll<HTMLInputElement>('.qe-main :is(input,select,textarea,button), .qe-side :is(input,select,textarea,button)'))) x.disabled = true;
+  if (told) drawProblems(); showProblems(); app.dataset.sel = sel; /* liste déjà affichée : remise aussitôt, sinon la page saute */ if (init.readOnly) for (const x of Array.from(app.querySelectorAll<HTMLInputElement>('.qe-main :is(input,select,textarea,button), .qe-side :is(input,select,textarea,button)'))) x.disabled = true;
   if (prev === sel) { main.scrollTop = scroll; if (keep) refocus(keep); }
 }
 let msg = '';

@@ -61,6 +61,34 @@ This window shows the whole course in a table. Select one or more rows: the sett
 - **Success**: all scored quizzes passed, or an average to reach. A quiz can serve as a **pre-test**: passing it completes the module.
 - Other boxes control thumbnails in the outline, notes shown to learners, playback speed and stepping through animations.
 
+### Path: the course as a diagram
+
+**Path** shows the course as a diagram. Each slide is a block, linked to the next one by a line. You move blocks, change links and insert choices or conditions.
+
+![A path with a choice, a quiz and a condition](parcours.png)
+
+1. The first time you open it, the diagram follows the current order of your slides.
+2. Drag a block from the left. Dropped on a line, it is inserted there.
+3. To link two blocks, draw a line from the dot on the right of the first one to the second. Dropped in an empty spot, the line offers to add a block.
+4. Click a block to set it up on the right. **Leads to** also lets you choose what comes next from a list.
+5. Click **Try it**: the course plays on the right and the block reached is outlined.
+
+The blocks:
+
+- **Learner's choice** asks a question; each answer opens a way.
+- **Message** shows a text before moving on.
+- **Condition** leads to "Yes" or "No" depending on a quiz score, a slide that was seen or a variable.
+- **Points and variables** adds points or keeps a piece of information.
+- **At random** draws one way, starting with those that have not been seen.
+- **End** stops the path and sends the result. There can be several, passed or failed.
+- **Quiz, Activity, Dialogue, Book** create the content and its slide in PowerPoint. A quiz and a dialogue have two exits, "Passed" and "Failed".
+
+Moving a block does not change the slide order in PowerPoint. The diagram applies to the course from your first change; clear **Use this path in the course** to go back to the slide order. With **Keep to the planned path**, learners cannot skip steps from the outline.
+
+In a path, the module is complete when the learner reaches an end. Only the quizzes met count towards the score. The **To review** list points out blocks that nothing leads to and exits that lead nowhere.
+
+With the keyboard: Tab goes from block to block, arrows move it, Enter opens its settings, Delete removes it. Ctrl and the wheel change the zoom.
+
 ### Rules: variables and conditions
 
 **Rules** are for courses with several paths: remembering an answer, counting points, showing an object at the right moment.
@@ -334,6 +362,12 @@ Open **Help > Updates**. Omegia looks for a new version only when you click **Lo
 Describe what you did, with your versions of Windows and PowerPoint, on the project page: github.com/jinroh31-lgtm/omegia. The Omegia log helps to understand an error; a button in the **Help** window opens it. Do not attach a confidential presentation.
 
 ## What is new
+
+### Version 1.2
+
+- Path: the course drawn as a diagram, with slides to move and link, choices, conditions, messages, random draws and several ends.
+- Trial of the path next to the diagram, with the way followed highlighted.
+- Rules on "the learner asks to continue" also apply when clicking the slide or using a keyboard shortcut.
 
 ### Version 1.1
 

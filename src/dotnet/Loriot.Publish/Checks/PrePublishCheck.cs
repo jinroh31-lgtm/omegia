@@ -165,6 +165,7 @@ public static class PrePublishCheck
         if ((int?)project.Course["look"]?["low"] is > 0) Add(Severity.Warning, "lookContrast", null, null);
         AttachCheck.Run(project, slides, ctx.ContentDir, (sev, code, slide, args) => Add(sev, code, slide, null, args));
         LogicCheck.Run(project, slides, keys, (code, slide, n) => Add(Severity.Warning, code, slide, null, ("n", n.ToString(System.Globalization.CultureInfo.InvariantCulture))));
+        ScenarioCheck.Run(project, slides, (code, slide) => Add(Severity.Warning, code, slide, null));
         // polices non incorporables
         foreach (var f in ((model["fonts"] as JsonArray) ?? new JsonArray()).OfType<JsonObject>())
             if ((bool?)f["embeddable"] == false) Add(Severity.Info, "fontSubstitution", null, null, ("font", (string?)f["name"] ?? ""));
@@ -238,6 +239,11 @@ public static class CheckMessages
         ["logicObject"] = ("Règle {n} : elle vise un objet qui n'est plus sur la diapositive (« Variables et conditions »).", "Rule {n} points to an object that is no longer on the slide (“Variables and conditions”)."),
         ["logicSlide"] = ("Règle {n} : elle mène à une diapositive supprimée (« Variables et conditions »).", "Rule {n} leads to a deleted slide (“Variables and conditions”)."),
         ["logicVar"] = ("Règle {n} : il lui manque une variable, un objet ou une action (« Variables et conditions »).", "Rule {n} lacks a variable, an object or an action (“Variables and conditions”)."),
+        ["pathStart"] = ("Parcours : le départ ne mène à aucune diapositive.", "Path: the start leads to no slide."),
+        ["pathEnd"] = ("Parcours : aucune « Fin » n'est atteinte, le cours ne sera pas marqué comme terminé.", "Path: no “End” is reached, the course will not be marked as completed."),
+        ["pathGone"] = ("Parcours : une diapositive du schéma a été supprimée, elle sera traversée.", "Path: a slide of the diagram was deleted, it will be passed through."),
+        ["pathLost"] = ("Parcours : aucun chemin ne mène à cette diapositive.", "Path: no way leads to this slide."),
+        ["pathOpen"] = ("Parcours : une sortie ne mène nulle part.", "Path: an exit leads nowhere."),
         ["docMissing"] = ("Document joint introuvable : « {title} » (« Documents »).", "Attached document not found: “{title}” (“Documents”)."),
         ["docAddress"] = ("Lien joint « {title} » : son adresse n'est pas valable (« Documents »).", "Attached link “{title}”: its address is not valid (“Documents”)."),
         ["docGone"] = ("Lien joint « {title} » : la page n'existe plus à cette adresse.", "Attached link “{title}”: the page no longer exists at this address."),

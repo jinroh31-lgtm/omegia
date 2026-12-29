@@ -11,7 +11,8 @@ import { BookView, type BookFile, type BookSaved } from '@loriot/book';
 import { ActivityView, type ActivityFile, type ActivitySaved } from '@loriot/activity';
 import { interactions, QuizView, type QuizFile, type QuizResult, type QuizRun, type QuizSaved } from '@loriot/quiz';
 import { defaultConfig, type SlideContent, type ContentTarget, type PlayerConfig, type SlideSettings } from './config';
-import { Logic, LogicView, type LogicFile, type LogicSaved } from './logic';
+import { type LVar, Logic, LogicView, type LogicFile, type LogicSaved } from './logic';
+import { Scenario, type EndResult, type PathSaved, type ScenarioFile, type SNode, type Stop } from './scenario';
 import { docsName, DocsPanel, WebLayer, type WebItem } from './attach';
 import { NotesPanel } from './notes';
 import { ReviewPanel } from './review';
@@ -117,13 +118,13 @@ export class Shell {
     document.documentElement.lang = this.cfg.lang;
     document.title = this.course.title;
     this.voice.attach(this.cfg, this.t, () => this.engine.current, () => this.blocked()); this.engine.source = () => this.voice.clock(this.playing);
-    this.setLogic(this.cfg.logic);
+    this.setPath(this.cfg.scenario); this.setLogic(this.cfg.logic);
     this.build();
     this.engine.on(e => this.onEngine(e));
     await this.connectLms();
     const resumed = await this.tryResume();
     if (!resumed) {
-      const first = this.nav.slides[0]?.hidden ? this.nav.linear(-1, 1) ?? 0 : 0;
+      const first = this.first();
       await this.show(first, { via: 'resume', transition: false });
       if (this.cfg.autoStart) this.play(); else this.startScreen();
     }
@@ -245,7 +246,9 @@ export class Shell {
     this.outlineList.replaceChildren();
     this.course.slides.forEach((s, i) => {
       // Masquées : absentes du plan (F-051) ; une recherche ne les fait pas apparaître non plus.
-      if (s.hidden || (keys && !keys.has(s.key))) return;
+      if ((s.hidden && !this.path) || (keys && !keys.has(s.key))) return;
+      // Parcours : le plan montre le chemin fait, pas les branches que l'apprenant n'a pas prises.
+      if (this.path && this.cfg.navigation !== 'free' && i !== this.nav.current && !this.nav.seen.has(s.key) && !this.nav.trail.includes(s.key)) return;
       const li = el('li', 'lp-outline-item');
       const b = el('button', 'lp-outline-link', { type: 'button' });
       const n = el('span', 'lp-outline-n', { 'aria-hidden': 'true' }, String(this.nav.rank(i)));
@@ -300,8 +303,8 @@ export class Shell {
 
   /** Pose les règles (au départ, à la reprise, ou depuis l'éditeur qui les essaie). */
   setLogic(f: LogicFile | undefined, saved?: LogicSaved) {
-    this.cfg.logic = f; this.view = null;
-    this.logic = f?.on ? new Logic(f, { lang: this.cfg.lang, yes: this.t('logic.yes'), no: this.t('logic.no'), seen: k => this.nav.seen.has(k), passed: k => { const r = this.quizzes.get(k)?.r; return !!r && r.ok !== false; }, changed: () => { this.view?.refresh(); this.onLogic?.(); void this.persist(); }, say: t => this.note(t) }, saved) : null;
+    if (this.cfg.scenario?.on && !f?.on) f = { on: true, vars: f?.vars ?? [], states: {}, rules: [] }; this.cfg.logic = f; this.view = null;
+    this.logic = f?.on ? new Logic(f, { lang: this.cfg.lang, yes: this.t('logic.yes'), no: this.t('logic.no'), seen: k => this.nav.seen.has(k), passed: k => { const r = this.quizzes.get(k)?.r; return !!r && r.ok !== false; }, score: k => this.quizzes.get(k)?.r?.pc ?? 0, changed: () => { this.view?.refresh(); this.onLogic?.(); void this.persist(); }, say: t => this.note(t) }, saved) : null;
   }
   /** Joue les règles d'un événement ; vrai si elles emmènent ailleurs. */
   private rules(on: 'click' | 'hover' | 'enter' | 'end' | 'next', obj?: string): boolean {
@@ -310,8 +313,60 @@ export class Shell {
     return this.follow(to);
   }
   private follow(to: string | null): boolean {
-    if (!to) return false; if (to === 'end') { this.endModule(); return true; } const i = to === 'next' ? this.nav.nextTarget() : to === 'prev' ? this.nav.prevTarget() : this.nav.indexOf(to); if (i === null || i < 0) return false; void this.go(i, 'link'); return true;
+    if (!to) return false; if (to === 'end') { this.endModule(); return true; } if (to === 'next' && this.path) { void this.travel(this.path.from(this.nav.slides[this.nav.current].key, this.quizzes.get(this.nav.slides[this.nav.current].key)?.r?.ok === false)); return true; } const i = to === 'next' ? this.nav.nextTarget() : to === 'prev' ? this.nav.prevTarget() : this.nav.indexOf(to); if (i === null || i < 0) return false; void this.go(i, 'link'); return true;
   }
+
+  // ------------------------------------------------------------------ parcours scénarisé
+  path: Scenario | null = null; /** fin atteinte (« » : sans avis), null avant */ private ended: EndResult | null = null; onPath: ((slide: string) => void) | null = null;
+  /** Pose le parcours (au départ, ou depuis l'éditeur qui l'essaie). */
+  setPath(f: ScenarioFile | undefined) {
+    this.cfg.scenario = f; this.nav.trail = []; this.nav.grant = -1; this.ended = null;
+    this.path = f?.on ? new Scenario(f, { has: k => this.nav.indexOf(k) >= 0, judged: k => ['quiz', 'dialogue'].includes(this.cfg.slides[k]?.content?.kind ?? ''), seen: k => this.nav.seen.has(k), logic: () => this.logic }) : null;
+    this.nav.path = this.path ? { peek: k => { const s = this.path!.from(k, false, false); return s.kind === 'slide' ? s.slide : null; } } : null;
+  }
+  /** Première diapositive : celle du parcours, sinon la première qui n'est pas masquée. */
+  private first(): number {
+    if (this.path) { let s = this.path.start(); for (let k = 0; k < 20 && s.kind === 'ask'; k++) s = this.path.answer(s.node.id, s.node.kind === 'ask' ? s.node.options[0].id : 'next'); if (s.kind === 'slide') return this.nav.indexOf(s.slide); }
+    return this.nav.slides[0]?.hidden ? this.nav.linear(-1, 1) ?? 0 : 0;
+  }
+  /** Étape en cours et part du chemin parcourue, au plus court jusqu'à une fin. */
+  private along() { const k = this.nav.slides[this.nav.current]?.key ?? '', n = this.nav.trail.length + 1, left = this.path!.left(k); return { n, left, part: n / (n + left + (left ? 0 : 0.25)) }; }
+  /** Avancer : règles d'abord, puis parcours ou ordre des diapositives. `ok` : résultat du quiz que l'apprenant vient de finir. */
+  private async onward(via: NavVia, ok?: boolean | null) {
+    if (this.busy) return; const open = this.frame.querySelector<HTMLElement>('.lp-ask h2'); if (open) { open.focus(); return; } const asked = via === 'next' || via === 'keyboard', key = this.nav.slides[this.nav.current]?.key ?? '';
+    if (this.nav.locked() && asked) { this.refuse('locked'); return; }
+    if (this.path && ok === undefined) { const c = this.settings().content, r = this.quizzes.get(key)?.r; if (c && !r && (c.kind === 'quiz' || c.kind === 'dialogue' || c.gate !== 'none')) { this.refuse('quiz'); return; } ok = r ? r.ok : null; }
+    if (this.rules('next')) return;
+    if (!this.path) { await this.go(this.nav.nextTarget(), via); return; }
+    if (!this.path.holds(key)) { const t = this.nav.trail.length ? this.nav.prevTarget() : this.first(); this.nav.grant = t ?? -1; await this.go(t, 'prev'); return; } // diapositive hors du parcours, ouverte par un lien : retour au chemin
+    await this.travel(this.path.from(key, ok === false));
+  }
+  private async travel(s: Stop) {
+    if (s.kind === 'slide') { this.nav.grant = this.nav.indexOf(s.slide); if (this.nav.grant === this.nav.current) { await this.replay(); return; } await this.go(this.nav.grant, 'advance'); }
+    else if (s.kind === 'ask') this.ask(s.node); else if (s.kind === 'end') this.arrive(s.node);
+    else if (s.kind === 'loop') { this.root.dataset.logic = 'loop'; console.warn('Omegia : le parcours tourne en rond, il a été arrêté.'); this.refuse('disabled'); }
+    else if (this.quizzes.get(this.nav.slides[this.nav.current].key)?.r?.ok === false) this.refuse('quiz'); else { this.finish(''); this.refuse('outOfRange'); }
+  }
+  private panel(title: string, text: string, buttons: [string, string, () => void][], back: boolean) {
+    this.frame.querySelector('.lp-ask')?.remove(); const box = el('div', 'lp-ask', { role: 'dialog', 'aria-labelledby': 'lp-ask-t' }), h = el('h2', undefined, { id: 'lp-ask-t', tabindex: '-1' }, this.fill(title)), shut = () => { box.remove(); this.stage.inert = !!this.settings().content; };
+    box.append(h); if (text.trim()) box.append(el('p', undefined, {}, this.fill(text))); const l = el('div', 'lp-ask-b'); for (const [cls, t, fn] of buttons) { const b = el('button', cls, { type: 'button' }, this.fill(t)); b.addEventListener('click', ev => { ev.stopPropagation(); shut(); fn(); }); l.append(b); } box.append(l);
+    const quit = () => { shut(); this.stage.focus?.(); }; if (back) { const b = el('button', 'lp-ask-back', { type: 'button' }, this.t('path.back')); b.addEventListener('click', ev => { ev.stopPropagation(); quit(); }); box.append(b); box.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.stopPropagation(); quit(); } }); }
+    box.addEventListener('click', ev => ev.stopPropagation()); this.stage.inert = true; this.frame.appendChild(box); h.focus();
+  }
+  private ask(n: Extract<SNode, { kind: 'ask' | 'message' }>) {
+    const go = (p: string) => () => { this.logic?.fresh(); void this.travel(this.path!.answer(n.id, p)); }; this.onPath?.('#' + n.id);
+    if (n.kind === 'message') this.panel(n.text, '', [['lp-btn-primary', this.t('path.continue'), go('next')]], true); else this.panel(n.text || this.t('path.choose'), '', n.options.map(o => ['lp-btn-secondary lp-ask-o', o.label, go(o.id)]), true);
+  }
+  private finish(r: EndResult) { if (this.ended !== 'pass') this.ended = r; this.nav.markEnded(); this.checkCompletion(); this.updateUi(); void this.persist(); }
+  /** Fin du parcours : bilan transmis, puis l'apprenant choisit de fermer ou de recommencer. */
+  private arrive(n: Extract<SNode, { kind: 'end' }>) {
+    this.onPath?.('#' + n.id); this.pause(); this.finish(n.result); this.root.dataset.end = n.id;
+    this.panel(this.t('path.end'), n.text, [['lp-btn-primary', this.t('path.close'), () => this.endModule()], ['lp-btn-secondary', this.t('path.again'), () => { void this.restart(); }]], true);
+  }
+  private async restart() { this.memo.clear(); this.nav.seen.clear(); this.nav.trail = []; delete this.root.dataset.end; if (this.logic) this.setLogic(this.cfg.logic); await this.show(this.first(), { via: 'resume', transition: false }); this.play(); this.stage.focus?.(); }
+
+  /** Essai dans l'éditeur : le parcours en cours d'écriture, depuis le départ, sans rien garder de l'essai précédent. */
+  async rehearse(f: ScenarioFile, vars: LVar[]) { const l = this.cfg.logic; this.quizzes.clear(); this.setPath({ ...f, on: true }); this.setLogic({ on: true, vars, states: l?.states ?? {}, rules: l?.rules ?? [] }); this.frame.querySelector('.lp-ask')?.remove(); await this.restart(); }
 
   private async show(i: number, o: { via: NavVia; transition?: boolean; forceFinal?: boolean; restore?: Memo }) {
     this.busy = true;
@@ -319,7 +374,7 @@ export class Shell {
       const prev = this.engine.current;
       if (prev && this.nav.current >= 0) this.memo.set(this.nav.slides[this.nav.current].key, prev.state());
       this.quiz?.dispose(); this.quiz = null; this.act?.dispose(); this.act = null; this.talk?.dispose(); this.talk = null; this.book?.dispose(); this.book = null; this.web?.dispose(); this.web = null;
-      this.nav.enter(i); this.arrange(); this.frame.querySelector('.lp-note')?.remove(); this.view = null;
+      this.nav.enter(i, o.via); this.arrange(); this.frame.querySelector('.lp-note')?.remove(); this.frame.querySelector('.lp-ask')?.remove(); this.onPath?.(this.course.slides[i].key); this.view = null;
       const key = this.course.slides[i].key;
       const payload = await LRT.get<SlidePayload>(`s/${key}`);
       this.assets = { ...this.assets, ...payload.assets }; this.notes?.set(payload.slide.notes);
@@ -384,7 +439,7 @@ export class Shell {
       lang: this.cfg.lang, mediaUrl: r => r, learnerName: this.lms?.learnerName(), saved: memo.s,
       onChange: s => { memo.s = s; if (this.logic && this.quiz) this.logic.absorb(this.quiz.run.s.vars); window.clearTimeout(this.quizSave); this.quizSave = window.setTimeout(() => void this.persist(), 400); },
       onDone: (r, run) => this.quizDone(key, r, run),
-      onContinue: r => { const t: ContentTarget = r.passed === false ? c.onFail : c.onPass; void this.quizGo(t); },
+      onContinue: r => { const t: ContentTarget = r.passed === false ? c.onFail : c.onPass; void this.quizGo(t, r.passed); },
     });
     if (memo.r) this.nav.currentEnded = true;
     this.frame.appendChild(this.quiz.root); this.quiz.start();
@@ -407,7 +462,7 @@ export class Shell {
   private async openDialogue(key: string, c: SlideContent) {
     const file = await LRT.get<DialogueFile>(`d/${c.dialogue}`), memo: QuizMemo & { n?: number } = this.quizzes.get(key) ?? {}; this.quizzes.set(key, memo); if (memo.r) this.nav.currentEnded = true;
     const done = (r: DialogueResult, path: Step[]) => { memo.n = (memo.n ?? 0) + 1; this.contentDone(key, { percent: r.percent, passed: r.passed, raw: r.raw, max: r.max }, choices(file, path, `${key}_${memo.n}`)); };
-    this.talk = new DialogueView(file, { lang: this.cfg.lang, saved: memo.s as unknown as DialogueSaved | undefined, onDone: done, onContinue: r => void this.quizGo(r.passed === false ? c.onFail : c.onPass), onChange: s => { memo.s = s as unknown as QuizSaved; window.clearTimeout(this.quizSave); this.quizSave = window.setTimeout(() => void this.persist(), 400); } });
+    this.talk = new DialogueView(file, { lang: this.cfg.lang, saved: memo.s as unknown as DialogueSaved | undefined, onDone: done, onContinue: r => void this.quizGo(r.passed === false ? c.onFail : c.onPass, r.passed), onChange: s => { memo.s = s as unknown as QuizSaved; window.clearTimeout(this.quizSave); this.quizSave = window.setTimeout(() => void this.persist(), 400); } });
     this.frame.appendChild(this.talk.root); this.talk.start();
   }
   private quizDone(key: string, r: QuizResult, run: QuizRun) { this.contentDone(key, r, interactions(run, `${key}_${this.quizzes.get(key)!.s?.used ?? 1}`)); }
@@ -419,7 +474,8 @@ export class Shell {
     this.nav.markEnded(); this.checkCompletion(); this.updateUi(); void this.persist();
     this.root.dataset.quiz = r.passed === null ? 'done' : r.passed ? 'passed' : 'failed';
   }
-  private async quizGo(t: ContentTarget) {
+  private async quizGo(t: ContentTarget, ok: boolean | null) {
+    if (this.path) { await this.onward('advance', ok); return; }
     if (t.kind === 'stay') return;
     if (t.kind === 'end') { this.endModule(); return; }
     if (t.kind === 'next' && this.rules('next')) return;
@@ -429,15 +485,17 @@ export class Shell {
   }
   /** Bilan du module : achèvement (diapositives, quiz notés compris), réussite et note (moyenne des quiz notés, 0 si non fait). */
   outcome(): Outcome {
-    const g = Object.entries(this.cfg.slides).filter(([k, s]) => s.content?.graded && this.nav.indexOf(k) >= 0).map(([k]) => this.quizzes.get(k)?.r), s = this.cfg.success ?? { kind: 'all' as const };
-    let completed = this.nav.completed(), passed: boolean | null = null;
-    const main = Object.keys(this.cfg.slides).filter(k => this.cfg.slides[k].content?.graded && k !== s.pretest && this.nav.indexOf(k) >= 0).map(k => this.quizzes.get(k)?.r);
+    const met = (k: string) => !this.path || this.quizzes.has(k); // parcours : seuls comptent les quiz rencontrés
+    const g = Object.entries(this.cfg.slides).filter(([k, s]) => s.content?.graded && this.nav.indexOf(k) >= 0 && met(k)).map(([k]) => this.quizzes.get(k)?.r), s = this.cfg.success ?? { kind: 'all' as const };
+    let completed = this.path ? this.ended !== null : this.nav.completed(), passed: boolean | null = null;
+    const main = Object.keys(this.cfg.slides).filter(k => this.cfg.slides[k].content?.graded && k !== s.pretest && this.nav.indexOf(k) >= 0 && met(k)).map(k => this.quizzes.get(k)?.r);
     const pre = s.pretest ? this.quizzes.get(s.pretest)?.r : undefined, use = main.length ? main : g, avg = use.length ? use.reduce((a, r) => a + (r?.pc ?? 0), 0) / use.length : 0;
     if (use.length && use.every(Boolean)) passed = s.kind === 'average' ? avg + 1e-9 >= (s.percent ?? 80) : use.every(r => r!.ok !== false);
-    if (use.length && !use.every(Boolean)) completed = false;                  // un quiz retenu non fait n'achève pas le module
+    if (use.length && !use.every(Boolean) && !this.path) completed = false;                  // un quiz retenu non fait n'achève pas le module
     let score = use.some(Boolean) ? avg : undefined;
+    if (this.path && completed && (this.ended === 'pass' || this.ended === 'fail')) passed = this.ended === 'pass';
     if (pre?.ok) { completed = true; passed = true; score = Math.max(score ?? 0, pre.pc); }
-    return { completed, passed, ...(score === undefined ? {} : { score: { raw: score, min: 0, max: 100 } }), progress: completed ? 1 : this.nav.visible.length ? this.nav.seenVisibleCount() / this.nav.visible.length : 0 };
+    return { completed, passed, ...(score === undefined ? {} : { score: { raw: score, min: 0, max: 100 } }), progress: completed ? 1 : this.path ? this.along().part : this.nav.visible.length ? this.nav.seenVisibleCount() / this.nav.visible.length : 0 };
   }
 
   private prefetch(i: number) {
@@ -473,10 +531,10 @@ export class Shell {
     if (this.act && this.settings().content?.drive && this.act.advance(1)) return;
     // Navigation par étape (F-132) : d'abord les étapes de la diapositive (avance prévue par la diapositive).
     if (!this.attached && this.cfg.stepNavigation && this.engine.current && this.engine.current.step < this.engine.current.stepCount - 1) { this.forward(); return; }
-    if (!this.nav.locked() && this.rules('next')) return;
-    await this.go(this.nav.nextTarget(), 'next');
+    await this.onward('next');
   }
   async prev() {
+    const open = this.frame.querySelector<HTMLElement>('.lp-ask-back'); if (open) { open.click(); return; }
     if (this.act && this.settings().content?.drive && this.act.advance(-1)) return;
     const back = !this.attached && this.cfg.stepNavigation ? this.voice.prevMark() : null; if (back !== null) { this.jump(back); return; }
     if (!this.attached && this.cfg.stepNavigation && this.engine.current && this.engine.step(-1)) { this.stepAt.set(this.engine.current.step, -Infinity); this.updateUi(); return; }
@@ -517,14 +575,14 @@ export class Shell {
     if (!this.engine.current) return;
     if (this.engine.current.step < this.engine.current.stepCount - 1 ? this.forward() : false) return;
     const mode = this.settings().advance?.mode ?? 'click';
-    if (mode === 'click' || mode === 'both') void this.go(this.nav.nextTarget(), 'advance');
+    if (mode === 'click' || mode === 'both') void this.onward('advance');
   }
 
   private onAction(a: Action) {
     const find = (k: string) => this.nav.indexOf(k);
     switch (a.kind) {
       case 'slide': void this.go(find(a.slide), 'link'); break;
-      case 'next': void this.go(this.nav.nextTarget(), 'link'); break;
+      case 'next': void this.onward('link'); break;
       case 'prev': void this.go(this.nav.prevTarget(), 'link'); break;
       case 'first': void this.go(this.nav.linear(-1, 1), 'link'); break;
       case 'last': void this.go(this.nav.linear(this.nav.slides.length, -1), 'link'); break;
@@ -577,7 +635,7 @@ export class Shell {
     if (e.type === 'sound') { if (e.stop) this.fx.stop(); const u = e.media ? this.assets[e.media] : undefined; if (u && !this.filming) this.fx.play(u, !!e.loop, this.playing); return; }
     const p = this.engine.current; if (!p) return;
     if (e.type === 'stepChanged') { this.stepAt.set(e.step, p.time); this.updateUi(); void this.persist(); }
-    if (e.type === 'slideEnded' && e.reason === 'auto' && !this.settings().advance && !this.attached && !this.voice.on && !this.rules('next')) void this.go(this.nav.nextTarget(), 'advance');
+    if (e.type === 'slideEnded' && e.reason === 'auto' && !this.settings().advance && !this.attached && !this.voice.on) void this.onward('advance');
   }
 
   /** Fin de la diapositive : étapes parcourues + chronologie de la dernière étape terminée (I-27). */
@@ -603,8 +661,8 @@ export class Shell {
           this.updateUi(); void this.persist(); this.checkCompletion();
           const adv = this.settings().advance;
           if (this.rules('end')) { /* une règle emmène ailleurs */ }
-          else if (this.voice.on && !this.attached) { if (this.voice.auto && this.playing && !this.rules('next')) void this.go(this.nav.nextTarget(), 'advance'); }
-          else if (adv && (adv.mode === 'auto' || adv.mode === 'both') && adv.afterMs !== undefined && this.playing && !this.attached && !this.rules('next')) void this.go(this.nav.nextTarget(), 'advance');
+          else if (this.voice.on && !this.attached) { if (this.voice.auto && this.playing) void this.onward('advance'); }
+          else if (adv && (adv.mode === 'auto' || adv.mode === 'both') && adv.afterMs !== undefined && this.playing && !this.attached) void this.onward('advance');
         }
         this.updateLock(); this.voice.tick(this.playing); this.cam.tick(this.voice.at, this.playing && this.voice.moving);
         if (this.voice.on && performance.now() - this.barAt > 200) { this.barAt = performance.now(); this.timeBar(); }
@@ -642,7 +700,7 @@ export class Shell {
     switch (a) {
       case 'nextStep': void this.next(); break;
       case 'prevStep': void this.prev(); break;
-      case 'nextSlide': void this.go(this.nav.nextTarget(), 'keyboard'); break;
+      case 'nextSlide': void this.onward('keyboard'); break;
       case 'prevSlide': void this.go(this.nav.prevTarget(), 'keyboard', { forceFinal: true }); break;
       case 'playPause': this.togglePlay(); break;
       case 'replay': void this.replay(); break;
@@ -712,13 +770,14 @@ export class Shell {
     this.root.dataset.slide = this.course.slides[i]?.key ?? '';
     this.root.dataset.step = String(p?.step ?? -1);
     this.review?.set(this.course.slides[i]?.key ?? '', i + 1, this.course.slides[i]?.title ?? '');
-    if (this.counter) this.counter.textContent = this.course.slides[i]?.hidden ? this.t('counter.hidden') : this.t('counter', { n: this.nav.rank(i), total: this.nav.visible.length });
+    const way = this.path ? this.along() : null;
+    if (this.counter) this.counter.textContent = way ? this.t('path.step', { n: way.n }) : this.course.slides[i]?.hidden ? this.t('counter.hidden') : this.t('counter', { n: this.nav.rank(i), total: this.nav.visible.length });
     if (this.courseBar) {
-      const n = this.nav.seenVisibleCount(), total = this.nav.visible.length;
+      const n = way ? way.n : this.nav.seenVisibleCount(), total = way ? way.n + way.left : this.nav.visible.length, said = !way ? this.t('progress.course', { n, total }) : this.ended !== null ? this.t('path.done') : this.t(way.left ? 'path.progress' : 'path.last', { n, k: way.left });
       this.courseBar.setAttribute('aria-valuemax', String(total)); this.courseBar.setAttribute('aria-valuenow', String(n));
-      this.courseBar.setAttribute('aria-valuetext', this.t('progress.course', { n, total }));
-      this.courseBar.setAttribute('aria-label', this.t('progress.course', { n, total }));
-      (this.courseBar.firstElementChild as HTMLElement).style.width = `${total ? (100 * n) / total : 0}%`;
+      this.courseBar.setAttribute('aria-valuetext', said);
+      this.courseBar.setAttribute('aria-label', said);
+      (this.courseBar.firstElementChild as HTMLElement).style.width = `${way ? 100 * (this.ended !== null ? 1 : way.part) : total ? (100 * n) / total : 0}%`;
     }
     if (this.voice.muted) this.muteStage(true);
     this.speedStage(); this.voice.video(!!this.stage.querySelector('.lmedia-cc'));
@@ -764,13 +823,14 @@ export class Shell {
     const apply = async () => {
       for (const k of st.seen) if (this.nav.indexOf(k) >= 0) this.nav.seen.add(k);
       for (const [k, m] of Object.entries((st.x?.q ?? {}) as Record<string, QuizMemo>)) if (this.cfg.slides[k]?.content) this.quizzes.set(k, m);
+      const w = st.x?.p as PathSaved | undefined; if (this.path) { this.nav.trail = (w?.t ?? []).filter(k => this.nav.indexOf(k) >= 0); this.ended = w?.e === undefined ? null : w.e === 'done' ? '' : w.e; }
       if (st.x?.l) this.setLogic(this.cfg.logic, st.x.l as LogicSaved);
       if (compatible) for (const [k, step, tr] of st.memo) this.memo.set(k, { step, triggers: tr });
       await this.show(i, { via: 'resume', transition: false, restore: compatible ? { step: st.k, triggers: st.memo.find(m => m[0] === st.s)?.[2] ?? [] } : undefined });
       if (this.cfg.autoStart) this.play(); else this.updatePlay();
     };
     if (this.cfg.resume === 'auto' || this.langs?.switched) { await apply(); return true; }
-    const first = this.nav.slides[0]?.hidden ? this.nav.linear(-1, 1) ?? 0 : 0;
+    const first = this.first();
     await this.show(first, { via: 'resume', transition: false });
     this.resumeDialog(st, i, apply);
     return true;
@@ -812,7 +872,7 @@ export class Shell {
       const memo: [string, number, string[]][] = [];
       for (const [k, m] of this.memo) if (k !== this.nav.slides[i].key) memo.push([k, m.step, m.triggers]);
       const cur = p.state(); memo.push([this.nav.slides[i].key, cur.step, cur.triggers]);
-      const st: ResumeState = { v: this.cfg.structureVersion, s: this.nav.slides[i].key, k: cur.step, seen: [...this.nav.seen], memo, seq: ++this.seq, ...(this.quizzes.size || this.logic?.saved() ? { x: { ...(this.quizzes.size ? { q: Object.fromEntries(this.quizzes) } : {}), ...(this.logic?.saved() ? { l: this.logic.saved() } : {}) } } : {}) };
+      const st: ResumeState = { v: this.cfg.structureVersion, s: this.nav.slides[i].key, k: cur.step, seen: [...this.nav.seen], memo, seq: ++this.seq, ...(this.quizzes.size || this.logic?.saved() || this.path ? { x: { ...(this.path ? { p: { t: this.nav.trail, ...(this.ended === null ? {} : { e: this.ended || 'done' }) } satisfies PathSaved } : {}), ...(this.quizzes.size ? { q: Object.fromEntries(this.quizzes) } : {}), ...(this.logic?.saved() ? { l: this.logic.saved() } : {}) } } : {}) };
       const budget = this.langs ? this.langs.budget : this.lms ? (SUSPEND_LIMIT as Record<string, number>)[this.cfg.lms!.standard === 'aicc' ? 'scorm12' : this.cfg.lms!.standard] ?? 1_000_000 : 1_000_000;
       const { data } = await encodeWithinBudget(st, budget);
       if (this.langs) this.langs.write(st.s, data, this.cfg.resume !== 'off');

@@ -78,6 +78,7 @@ namespace Loriot.AddIn
                 tipFr: "Ouvrez ou créez une présentation pour régler ses diapositives.", tipEn: "Open or create a presentation to set up its slides."),
             C("cmdModuleSettings", "grpNavigation", "tree-structure", "Réglages du module", "Module settings", "M"),
             C("cmdNavigationType", "grpNavigation", "signpost", "Navigation", "Navigation", "N"),
+            C("cmdScenario", "grpNavigation", "path", "Parcours", "Path", "ZS", large: true, lot: 8, tipFr: "Dessiner le parcours de l'apprenant : déplacer et relier les diapositives, ajouter des choix, des conditions et des activités", tipEn: "Draw the learner's path: move and link slides, add choices, conditions and activities"),
             C("cmdLogic", "grpNavigation", "git-branch", "Règles", "Rules", "6", lot: 8, tipFr: "Variables et conditions : cours à plusieurs chemins, points, objets qui changent", tipEn: "Variables and conditions: courses with several paths, points, objects that change"),
             C("cmdSpeakers", "grpNavigation", "identification-card", "Intervenants", "Presenters", "7", lot: 8, tipFr: "Qui parle sur chaque diapositive : nom, photo, présentation", tipEn: "Who speaks on each slide: name, photo, introduction"),
             C("cmdDocuments", "grpNavigation", "paperclip", "Documents", "Documents", "D", lot: 8, tipFr: "Fichiers et liens que l'apprenant peut ouvrir à tout moment", tipEn: "Files and links the learner can open at any time"),

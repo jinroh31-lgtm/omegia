@@ -6,7 +6,7 @@ export type VarType = 'text' | 'number' | 'bool';
 export type Value = string | number | boolean;
 export interface LVar { id: string; name: string; type: VarType; init: Value }
 export type Op = 'eq' | 'ne' | 'lt' | 'le' | 'gt' | 'ge' | 'has' | 'empty' | 'filled';
-/** `v` : identifiant d'une variable, « seen:<diapositive> » (vue) ou « quiz:<diapositive> » (réussi). */
+/** `v` : identifiant d'une variable, « seen:<diapositive> » (vue), « quiz:<diapositive> » (réussi) ou « score:<diapositive> » (note sur 100). */
 export interface Cond { v: string; op: Op; val?: Value }
 export type Act =
   | { do: 'set'; v: string; val: Value } | { do: 'add'; v: string; val: Value } | { do: 'toggle'; v: string }
@@ -28,7 +28,7 @@ export function truth(v: Value): boolean { return typeof v === 'string' ? /^(tru
 export function cast(v: Value, t: VarType): Value { if (t === 'number') { const n = num(v); return Number.isFinite(n) ? n : 0; } return t === 'bool' ? truth(v) : String(v); }
 export const DEFAULTS: Record<VarType, Value> = { text: '', number: 0, bool: false };
 
-export interface LogicHost { lang: string; yes: string; no: string; seen(slide: string): boolean; passed(slide: string): boolean; changed(kind: 'vars' | 'objects'): void; say(t: string): void }
+export interface LogicHost { lang: string; yes: string; no: string; seen(slide: string): boolean; passed(slide: string): boolean; score?(slide: string): number; changed(kind: 'vars' | 'objects'): void; say(t: string): void }
 
 export class Logic {
   readonly values = new Map<string, Value>();
@@ -56,7 +56,7 @@ export class Logic {
 
   test(c: Cond): boolean {
     if (c.v.startsWith('seen:') || c.v.startsWith('quiz:')) { const k = c.v.slice(5), r = c.v[0] === 's' ? this.host.seen(k) : this.host.passed(k); return r === ((c.op === 'eq') === truth(c.val ?? true)); }
-    const d = this.file.vars.find(v => v.id === c.v); if (!d) return false; const a = this.values.get(c.v)!;
+    const score = c.v.startsWith('score:'), d = score ? { type: 'number' as VarType } : this.file.vars.find(v => v.id === c.v); if (!d) return false; const a = score ? this.host.score?.(c.v.slice(6)) ?? 0 : this.values.get(c.v)!;
     if (c.op === 'empty' || c.op === 'filled') return (String(a).trim() === '') === (c.op === 'empty');
     const b = this.value(c.val ?? DEFAULTS[d.type]);
     if (d.type === 'bool') return (a === truth(b)) === (c.op !== 'ne');
@@ -65,7 +65,10 @@ export class Logic {
     if (c.op === 'has') return t !== '' && s.includes(t); if (c.op === 'eq') return s === t; if (c.op === 'ne') return s !== t;
     const x = num(s), y = num(t); return Number.isFinite(x) && Number.isFinite(y) && (c.op === 'lt' ? x < y : c.op === 'le' ? x <= y : c.op === 'gt' ? x > y : x >= y);
   }
-  private passes(r: Rule) { const l = r.if ?? []; return !l.length || (r.any ? l.some(c => this.test(c)) : l.every(c => this.test(c))); }
+  check(l: Cond[], any?: boolean) { return !l.length || (any ? l.some(c => this.test(c)) : l.every(c => this.test(c))); }
+  private passes(r: Rule) { return this.check(r.if ?? [], r.any); }
+  /** Actions d'un bloc du parcours ; renvoie la destination demandée par une règle qu'elles déclenchent. */
+  apply(l: Act[]): string | null { return this.play([{ id: '', on: 'enter', do: l }], []); }
 
   /** Un geste de l'apprenant remet le compteur à zéro ; sans lui, les règles qui s'enchaînent finissent par s'arrêter. */
   fresh() { this.spent = 0; this.looped = false; }

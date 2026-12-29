@@ -78,6 +78,11 @@ public static class PlayerConfigBuilder
         if (narration?["captions"] is JsonObject { Count: > 0 } cap) cfg["captions"] = cap.DeepClone();
         if (narration?["camera"] is JsonObject cam) cfg["camera"] = cam.DeepClone();
         if (c["logic"] is JsonObject lg && (bool?)lg["on"] == true) cfg["logic"] = lg.DeepClone();
+        if (c["scenario"] is JsonObject way && (bool?)way["on"] == true)
+        {
+            var g = way.DeepClone().AsObject(); g["nodes"] = new JsonArray(((g["nodes"] as JsonArray) ?? new()).OfType<JsonObject>().Where(n => (string?)n["kind"] != "note").Select(n => (JsonNode)n.DeepClone()).ToArray()); cfg["scenario"] = g; // les notes de l'auteur restent chez lui
+            if (cfg["logic"] == null) cfg["logic"] = new JsonObject { ["on"] = true, ["vars"] = c["logic"]?["vars"]?.DeepClone() ?? new JsonArray(), ["states"] = new JsonObject(), ["rules"] = new JsonArray() };
+        }
         if ((bool?)c["speed"] == false) cfg["speed"] = false;
         if ((bool?)c["showNotes"] == true) cfg["notes"] = true; if ((bool?)c["thumbs"] == false) cfg["thumbs"] = false;
         if (c["success"] is JsonObject ok) cfg["success"] = ok.DeepClone();

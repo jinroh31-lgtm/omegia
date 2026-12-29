@@ -138,6 +138,11 @@ public static class CourseTexts
         foreach (var d in ((o["course"]?["speakers"]?["list"] as JsonArray) ?? new()).OfType<JsonObject>()) foreach (var k in new[] { "role", "bio" }) One(d, k, $"intervenant.{(string?)d["id"]}.{k}", key, swap, k == "role" ? "Fonction d'un intervenant" : "Présentation d'un intervenant");
         foreach (var (k, s) in (o["slides"] as JsonObject) ?? new()) foreach (var w in ((s?["web"] as JsonArray) ?? new()).OfType<JsonObject>()) One(w, "title", $"{k}.web.{(string?)w["id"]}", key, swap, "Titre d'un contenu web");
         foreach (var r in ((o["course"]?["logic"]?["rules"] as JsonArray) ?? new()).OfType<JsonObject>()) foreach (var part in new[] { "do", "else" }) { var n = 0; foreach (var a in ((r[part] as JsonArray) ?? new()).OfType<JsonObject>()) { n++; if ((string?)a["do"] == "say") One(a, "val", $"regle.{(string?)r["id"]}.{part}.{n}", key, swap, "Message affiché par une règle ; garder les {{variables}} telles quelles"); } }
+        foreach (var n in ((o["course"]?["scenario"]?["nodes"] as JsonArray) ?? new()).OfType<JsonObject>())
+        {
+            var id = (string?)n["id"]; if ((string?)n["kind"] is "ask" or "message" or "end") One(n, "text", $"parcours.{id}", key, swap, "Texte montré pendant le parcours ; garder les {{variables}} telles quelles");
+            foreach (var x in ((n["options"] as JsonArray) ?? new()).OfType<JsonObject>()) One(x, "label", $"parcours.{id}.{(string?)x["id"]}", key, swap, "Réponse proposée à l'apprenant");
+        }
     }
     // Ce qui se lit à l'écran ou s'entend ; tout le reste (identifiants, réglages, couleurs, fichiers) est laissé.
     private static readonly HashSet<string> Texts = new(StringComparer.Ordinal) { "title", "text", "prompt", "correct", "incorrect", "retry", "any", "feedback", "left", "right", "label", "comment", "message", "alt", "intro", "aside", "line", "when", "group", "name", "accept", "decoys", "scale", "options" };

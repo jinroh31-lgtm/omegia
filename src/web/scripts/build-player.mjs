@@ -70,7 +70,7 @@ const pdf = resolve(root, 'node_modules/pdfjs-dist'), pdfOut = resolve(uiOut, 'p
 const uiCssName = `app-ui.${h(uiCss)}.css`; writeFileSync(resolve(uiOut, uiCssName), uiCss);
 const ui = {}; writeFileSync(resolve(uiOut, 'icons-data.js'), readFileSync(resolve(root, '../../design/icones-libres.js'))); const guides = { fr: readGuide(resolve(root, '../aide/guide.md'), 'help/'), en: readGuide(resolve(root, '../aide/guide.en.md'), 'help/en/') }; mkdirSync(resolve(uiOut, 'help/en'), { recursive: true }); for (const g of Object.values(guides)) for (const m of g.html.matchAll(/src="help\/([^"]+)"/g)) cpSync(resolve(root, '../aide/images', m[1]), resolve(uiOut, 'help', m[1])); for (const n of ['Guide-Omegia.pdf', 'Omegia-Guide.pdf']) if (existsSync(resolve(root, '../aide', n))) cpSync(resolve(root, '../aide', n), resolve(uiOut, 'help', n));
 const en = JSON.parse(readFileSync(resolve(root, 'packages/app-ui/src/en.json'), 'utf8')); const untranslated = [];
-for (const page of ['settings', 'publish', 'preview', 'fidelity', 'quiz', 'narration', 'activity', 'dialogue', 'video', 'course', 'book', 'assistant', 'review', 'logic', 'look', 'docs', 'web', 'people', 'alt', 'reading', 'help', 'tutorial', 'comments', 'resources']) {
+for (const page of ['settings', 'publish', 'preview', 'fidelity', 'quiz', 'narration', 'activity', 'dialogue', 'video', 'course', 'book', 'assistant', 'review', 'logic', 'scenario', 'look', 'docs', 'web', 'people', 'alt', 'reading', 'help', 'tutorial', 'comments', 'resources']) {
   const b = await bundle(resolve(root, `packages/app-ui/src/${page}.ts`)); noUrl(page, b);
   const n = `${page}.${h(b)}.js`; writeFileSync(resolve(uiOut, n), b); ui[page] = n;
   const htmlSrc = readFileSync(resolve(root, `packages/app-ui/src/${page}.html`), 'utf8');

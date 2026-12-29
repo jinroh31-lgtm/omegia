@@ -2,6 +2,7 @@
 // Calculée à la publication à partir du projet (réglages du module et des diapositives) ; libellés dans la langue du module.
 import type { SlideKey } from '@loriot/model-types';
 import type { LogicFile } from './logic';
+import type { ScenarioFile } from './scenario';
 import type { Look } from './look';
 import type { DocItem, WebItem } from './attach';
 import type { Speaker } from './speaker';
@@ -67,6 +68,7 @@ export interface PlayerConfig {
   /** glossaire du cours (F-216) */ glossary?: { term: string; text: string }[];
   /** habillage (F-136) ; absent : celui d'origine, clair ou sombre selon le poste */ look?: Look;
   /** variables, états et conditions (F-200) */ logic?: LogicFile;
+  /** parcours scénarisé : il décide où mène « Suivant » */ scenario?: ScenarioFile;
   music?: PublishedMusic[]; camera?: CameraView; captions?: Captions;
 }
 

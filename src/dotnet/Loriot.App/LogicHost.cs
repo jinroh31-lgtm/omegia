@@ -21,7 +21,7 @@ internal sealed partial class AppHost
                 {
                     case "ready": w.Post(new JsonObject { ["type"] = "init", ["logic"] = s.Document.Course["logic"]?.DeepClone(), ["readOnly"] = s.ReadOnly }); await BuildPreview(dir, null, slide, "logic"); break;
                     case "refresh": await BuildPreview(dir, null, (string?)m["slide"], "logic"); break;
-                    case "save": if (s.ReadOnly || m["logic"] is not JsonObject l) break; s.Document.Course["logic"] = l.DeepClone(); s.Save(); Post("preview", new JsonObject { ["type"] = "stale" }); break;
+                    case "save": if (s.ReadOnly || m["logic"] is not JsonObject l) break; s.Document.Course["logic"] = l.DeepClone(); s.Save(); Post("scenario", new JsonObject { ["type"] = "vars", ["vars"] = l["vars"]?.DeepClone() }); Post("preview", new JsonObject { ["type"] = "stale" }); break;
                 }
             });
             return w;
