@@ -189,27 +189,43 @@ A PDF, a Word document or a presentation becomes a flip book with a table of con
 
 ### Video capture
 
-Choose what you want to film: the screen, the camera or both. For each device, Omegia says what it is and warns you when a choice is a problem, such as the Windows infrared camera. **Do a test** checks the microphone and the speakers. Tick **Also record the computer's sound** to keep the sound of a video or a program.
+Choose what you want to film: the screen, the camera or both. For each device, Omegia says what it is and warns you when a choice is a problem, such as the Windows infrared camera. **Do a test** checks the microphone and the speakers.
+
+Under the microphone, the computer's sound can be kept or not. When kept, it has its own track while editing: you set its volume without touching your voice. Windows asks for the sound together with the screen: leave the sound box ticked in its window.
 
 During the capture, `Ctrl + Shift + F9` pauses and `Ctrl + Shift + F10` stops. Clicks and shortcuts become editable annotations; the text you type is never recorded.
 
 ### Editing the video
 
-To remove a passage, place the playhead at its start and press `S`. Do the same at its end. Go back to the piece, then press `Delete`. You can also drag along the timeline to choose a passage. The original capture is never changed.
+The window has four areas: the library on the left, the picture in the middle, the settings of the selected item on the right, the tracks at the bottom. Drag an item from the library to a track or onto the picture, or click it to place it at the playhead.
+
+- **Media**: imported videos, pictures and sounds, and a voice recorded while the picture plays.
+- **Texts, marks, effects**: titles, arrows, frames, numbers, spotlight, blur to hide something, zoom.
+- **Subtitles**: typed, imported or taken from the voice.
+
+On the timeline, drag a clip to move it, an edge to shorten it, a corner for a fade, the volume line to adjust it. A transition from the effects tab goes on a cut. The `…` menu of a track lets you add, rename, hide or lock it.
+
+To remove a passage, press `S` at its start and at its end, select the piece, then press `Delete`: the rest closes up. Cutting silences finds the gaps and lets you choose which ones to remove. The original capture is never changed.
 
 | Key | Effect |
 |---|---|
 | `Space` | Play or pause |
+| `J`, `K`, `L` | One second back, pause, play faster |
 | `←` and `→` | One frame back or forward |
 | `Shift` + `←` or `→` | One second |
-| `Ctrl` + `←` or `→` | Previous or next cut, mark or item |
+| `Ctrl` + `←` or `→` | Previous or next cut |
+| `Alt` + `←` or `→` | Shift the selected item by one frame |
 | `S` | Split |
+| `C` and `V` | Razor tool, arrow tool |
 | `I` and `O` | Start and end of the passage |
-| `Delete` | Cut the passage or the piece |
-| `Q` and `W` | Cut everything before or after |
+| `Delete` | Remove and close up |
+| `Shift + Delete` | Remove and leave the gap |
+| `Q` and `W` | Cut what comes before, after |
+| `Z`, `G`, `M` | Zoom, freeze frame, marker |
+| `Ctrl + D` | Duplicate |
 | `+`, `-` and `0` | Timeline zoom, see everything |
 
-The **Shortcuts** button shows the full list. `Ctrl` + wheel enlarges the timeline or the picture, depending on where the mouse is; drag an enlarged picture to move it.
+The `?` button shows the full list. `Ctrl` + wheel enlarges the timeline or the picture, depending on where the mouse is. **Export** saves a file, or places the video on the slide.
 
 ### Web page
 
@@ -249,7 +265,16 @@ Omegia looks for oversights: broken link, question without a correct answer, pic
 
 ### Player skin
 
-Choose a theme, your colours, a logo and a layout. Omegia reports low contrast and suggests a close colour. You can save your own layout under a name; one slide can use a different layout from the rest of the course.
+The window shows your real course: every choice appears at once.
+
+- **Theme**: eleven ready-made themes, colours, background picture or pattern, margin, rounded corners and shadow of the slide, font and text size. Omegia reports low contrast and suggests a close colour.
+- **Window**: nine starting layouts, title bar, presenter video. You can save your own layout under a name; one slide can have its own.
+- **Outline**: left, right, top, bottom, with a button or absent. Thumbnails shown or not, small or large; numbers, ticks, search, progress, width, open or folded at the start.
+- **Controls**: bar at the bottom, at the top, floating or fading during playback; Previous and Next on the sides; shape, size and names of the buttons; progress.
+- **Logo and screens**: position and size of the logo, links, start screen, end screen.
+- **Texts**: the words of the player.
+
+Previous, Next and captions cannot be removed. On a phone, the outline becomes a button again and the bar stays fixed.
 
 ### Remarks
 
@@ -384,6 +409,12 @@ Open **Help > Updates**. Omegia looks for a new version only when you click **Lo
 Describe what you did, with your versions of Windows and PowerPoint, on the project page: github.com/jinroh31-lgtm/omegia. The Omegia log helps to understand an error; a button in the **Help** window opens it. Do not attach a confidential presentation.
 
 ## What is new
+
+### Version 1.4
+
+- **Editing**: new multitrack window with a library, settings, drag and drop, transitions, fades, volume, keyframes, speed, freeze frame, picture in picture, silence cutting and music that drops under the voice.
+- **Capture**: the computer's sound is chosen under the microphone and keeps its own track.
+- **Player skin**: outline on any side, with or without thumbnails; eleven themes, nine layouts, background, frame, control bar, links, start and end screens.
 
 ### Version 1.3
 

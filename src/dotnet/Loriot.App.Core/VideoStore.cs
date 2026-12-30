@@ -43,8 +43,9 @@ public sealed class VideoStore
     public static string Ref(string file) => "media/" + Path.GetFileName(file);
     public void Drop(IEnumerable<string> tracks) { foreach (var k in tracks) foreach (var e in new[] { ".part", ".log" }) try { File.Delete(Part(k, e)); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
 
-    /// <summary>Types acceptés : image, video (MP4), film (vidéo ou image plein écran), audio.</summary>
-    public static string[] Extensions(string kind) => kind switch { "image" => Pictures, "video" => new[] { ".mp4" }, "film" => new[] { ".mp4" }.Concat(Pictures).ToArray(), "audio" => new[] { ".mp3", ".m4a", ".wav" }, _ => throw new InvalidDataException("type inconnu") };
+    /// <summary>Types acceptés : image, video (MP4), film (vidéo ou image plein écran), audio, any (les trois).</summary>
+    public static string[] Extensions(string kind) => kind switch { "image" => Pictures, "video" => new[] { ".mp4" }, "film" => new[] { ".mp4" }.Concat(Pictures).ToArray(), "audio" => Sounds, "any" => new[] { ".mp4" }.Concat(Pictures).Concat(Sounds).ToArray(), _ => throw new InvalidDataException("type inconnu") };
+    private static readonly string[] Sounds = { ".mp3", ".m4a", ".wav" };
     private static readonly string[] Pictures = { ".png", ".jpg", ".jpeg", ".webp", ".gif" };
     /// <summary>Copie un fichier choisi par l'auteur dans le projet ; un contenu déjà présent n'est pas copié deux fois.</summary>
     public string Import(string file, string kind)
@@ -59,7 +60,7 @@ public sealed class VideoStore
     }
     public JsonObject? Load()
     {
-        try { return File.Exists(ProjectFile) && JsonNode.Parse(File.ReadAllText(ProjectFile)) is JsonObject o && Loriot.Project.FormerName.Format(o) == Format && ((int?)o["version"] ?? 1) <= 1 ? o : null; } catch (System.Text.Json.JsonException) { return null; }
+        try { return File.Exists(ProjectFile) && JsonNode.Parse(File.ReadAllText(ProjectFile)) is JsonObject o && Loriot.Project.FormerName.Format(o) == Format && ((int?)o["version"] ?? 1) <= 2 ? o : null; } catch (System.Text.Json.JsonException) { return null; }
     }
     /// <summary>Pistes laissées ouvertes par une panne.</summary>
     public JsonArray Interrupted() => new(Tracks.Where(k => File.Exists(Part(k)) && File.Exists(Part(k, ".log")) && new FileInfo(Part(k)).Length > 0).Select(k => (JsonNode)new JsonObject { ["k"] = k, ["log"] = File.ReadAllText(Part(k, ".log")), ["size"] = new FileInfo(Part(k)).Length }).ToArray());

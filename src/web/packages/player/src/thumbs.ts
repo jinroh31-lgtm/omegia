@@ -4,7 +4,7 @@ const KEEP = 40; // miniatures gardées dessinées ; au-delà, les plus ancienne
 
 export class Thumbs {
   private boxes = new Map<string, HTMLElement>(); private drawn: string[] = []; private inView = new Set<string>(); private queue: string[] = []; private busy = false; private gone = false; private eye: IntersectionObserver;
-  constructor(private src: ThumbSource, private wide: number, root: HTMLElement) {
+  constructor(private src: ThumbSource, readonly wide: number, root: HTMLElement) {
     this.eye = new IntersectionObserver(l => { for (const e of l) { const k = (e.target as HTMLElement).dataset.key!; if (e.isIntersecting) { this.inView.add(k); this.ask(k); } else this.inView.delete(k); } }, { root, rootMargin: '200px 0px' });
   }
   /** Le cadre d'une diapositive ; `held` : pas encore accessible, le contenu n'est pas montré. */

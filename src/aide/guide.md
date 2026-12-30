@@ -202,27 +202,45 @@ Un PDF, un document Word ou une présentation devient un livre à feuilleter, av
 
 ### Capture vidéo
 
-Choisissez ce que vous voulez filmer : l'écran, la caméra ou les deux. Pour chaque appareil, Omegia indique ce que c'est et vous prévient quand un choix pose problème, par exemple la caméra infrarouge de Windows. **Faire un essai** vérifie le micro et les haut-parleurs. Cochez **Enregistrer aussi le son de l'ordinateur** pour garder le son d'une vidéo ou d'un logiciel.
+Choisissez ce que vous voulez filmer : l'écran, la caméra ou les deux. Pour chaque appareil, Omegia indique ce que c'est et vous prévient quand un choix pose problème, par exemple la caméra infrarouge de Windows. **Faire un essai** vérifie le micro et les haut-parleurs.
+
+Sous le micro, **Son de l'ordinateur** propose **Le garder** ou **Ne pas le garder**. Gardé, il a sa propre piste au montage : vous réglez son volume sans toucher à votre voix. Windows demande le son en même temps que l'écran : laissez la case du son cochée dans sa fenêtre.
 
 Pendant la capture, `Ctrl + Maj + F9` met en pause et `Ctrl + Maj + F10` arrête. Les clics et les raccourcis deviennent des annotations modifiables ; les textes que vous tapez ne sont jamais relevés.
 
 ### Monter la vidéo
 
-Pour enlever un passage, placez la tête de lecture à son début et appuyez sur `S`. Faites de même à sa fin. Revenez sur le morceau, puis appuyez sur `Suppr`. Vous pouvez aussi glisser sur la frise pour choisir un passage. La capture d'origine n'est jamais modifiée.
+![Le montage](montage.png)
+
+La fenêtre a quatre zones : la bibliothèque à gauche, l'image au centre, les réglages de l'objet choisi à droite, les pistes en bas. Tirez un élément de la bibliothèque vers une piste ou sur l'image, ou cliquez dessus pour le poser à la tête de lecture.
+
+- **Médias** : vidéos, images et sons importés, voix enregistrée pendant que l'image défile.
+- **Textes, Repères, Effets** : titres, flèches, cadres, numéros, projecteur, flou pour cacher un passage, zoom.
+- **Sous-titres** : écrits à la main, importés ou tirés de la voix.
+
+Dans la frise, tirez un clip pour le déplacer, un bord pour le raccourcir, un coin pour un fondu, la ligne du volume pour le régler. Une transition de l'onglet **Effets** se pose sur une coupe. Le menu `…` d'une piste permet de l'ajouter, de la renommer, de la masquer ou de la verrouiller.
+
+Pour enlever un passage, appuyez sur `S` à son début et à sa fin, choisissez le morceau, puis `Suppr` : la suite se referme. **Couper les silences** trouve les blancs et vous laisse choisir ceux à retirer. La capture d'origine n'est jamais modifiée.
 
 | Touche | Effet |
 |---|---|
 | `Espace` | Lire ou mettre en pause |
+| `J`, `K`, `L` | Une seconde en arrière, pause, lire plus vite |
 | `←` et `→` | Une image en arrière ou en avant |
 | `Maj` + `←` ou `→` | Une seconde |
-| `Ctrl` + `←` ou `→` | Coupe, repère ou objet précédent, suivant |
+| `Ctrl` + `←` ou `→` | Coupe précédente, suivante |
+| `Alt` + `←` ou `→` | Décaler l'objet choisi d'une image |
 | `S` | Scinder |
+| `C` et `V` | Outil ciseaux, outil flèche |
 | `I` et `O` | Début et fin du passage |
-| `Suppr` | Couper le passage ou le morceau |
-| `Q` et `W` | Couper tout ce qui est avant ou après |
+| `Suppr` | Retirer et refermer |
+| `Maj + Suppr` | Retirer en laissant le vide |
+| `Q` et `W` | Couper ce qui précède, ce qui suit |
+| `Z`, `G`, `M` | Zoom, arrêt sur image, repère |
+| `Ctrl + D` | Dupliquer |
 | `+`, `-` et `0` | Zoom de la frise, tout voir |
 
-Le bouton **Raccourcis** montre la liste complète. `Ctrl` + molette agrandit la frise ou l'image, selon l'endroit où se trouve la souris ; l'image agrandie se déplace en la tirant. **Insérer dans la diapositive** place la vidéo dans PowerPoint.
+Le bouton `?` montre la liste complète. `Ctrl` + molette agrandit la frise ou l'image, selon l'endroit où se trouve la souris. **Exporter** enregistre un fichier, ou place la vidéo dans la diapositive.
 
 ### Page web
 
@@ -264,7 +282,16 @@ Omegia cherche les oublis : lien cassé, question sans bonne réponse, image san
 
 ![L'habillage du lecteur](habillage.png)
 
-Choisissez un thème, vos couleurs, un logo et une disposition. Omegia signale un contraste insuffisant et propose une couleur proche. **Créer une disposition à partir de celle-ci** garde vos choix sous un nom ; une diapositive peut utiliser une autre disposition que le reste du cours.
+La fenêtre montre votre vrai cours : chaque choix s'y voit aussitôt.
+
+- **Thème** : onze thèmes prêts, couleurs, image ou motif de fond, marge, coins arrondis et ombre de la diapositive, police et taille des textes. Omegia signale un contraste insuffisant et propose une couleur proche.
+- **Fenêtre** : neuf dispositions de départ, barre de titre, vidéo de l'intervenant. **Créer une disposition à partir de celle-ci** garde vos choix sous un nom ; une diapositive peut avoir la sienne.
+- **Sommaire** : à gauche, à droite, en haut, en bas, avec un bouton ou absent. Miniatures affichées ou non, petites ou grandes ; numéros, coches, recherche, avancement, largeur, ouvert ou replié au départ.
+- **Commandes** : barre en bas, en haut, flottante ou qui s'efface pendant la lecture ; Précédent et Suivant sur les côtés ; forme, taille et noms des boutons ; progression.
+- **Logo et écrans** : emplacement et taille du logo, liens, écran de début, écran de fin.
+- **Textes** : les mots du lecteur, par exemple « Sommaire » au lieu de « Plan ».
+
+Précédent, Suivant et les sous-titres ne peuvent pas être retirés. Sur un téléphone, le sommaire redevient un bouton et la barre reste fixe.
 
 ### Relecture
 
@@ -403,6 +430,12 @@ Ouvrez **Aide > Mises à jour**. Omegia ne cherche une nouvelle version que si v
 Décrivez ce que vous avez fait, avec la version de Windows et de PowerPoint, sur la page du projet : github.com/jinroh31-lgtm/omegia. Le journal d'Omegia aide à comprendre une erreur ; un bouton de la fenêtre **Aide** l'ouvre. Ne joignez pas de présentation confidentielle.
 
 ## Nouveautés
+
+### Version 1.4
+
+- **Montage** : nouvelle fenêtre à plusieurs pistes, avec bibliothèque, réglages, glisser-déposer, transitions, fondus, volume, images clés, vitesse, arrêt sur image, incrustation, coupe des silences et musique qui baisse sous la voix.
+- **Capture** : le son de l'ordinateur se choisit sous le micro et garde sa propre piste.
+- **Habillage** : sommaire sur n'importe quel côté, avec ou sans miniatures ; onze thèmes, neuf dispositions, fond, cadre, barre de commandes, liens, écrans de début et de fin.
 
 ### Version 1.3
 

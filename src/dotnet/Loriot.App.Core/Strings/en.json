@@ -149,6 +149,7 @@
  "web.preview": "This online page will show here in the published module. The preview never goes online.",
  "ribbon.cmdDocuments": "Documents",
  "ribbon.cmdWebPage": "Web page",
+ "look.backBig": "This image is larger than 6 MB. Choose a lighter one: 1920 pixels wide is enough.",
  "look.logoBig": "This image is larger than 2 MB. Choose a lighter one: a logo 400 pixels wide is enough.",
  "module.scenario": "Path…",
  "scenario.newSlide": "New slide",

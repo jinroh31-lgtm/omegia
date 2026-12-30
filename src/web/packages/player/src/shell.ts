@@ -18,7 +18,7 @@ import { NotesPanel } from './notes';
 import { ReviewPanel } from './review';
 import { Thumbs } from './thumbs';
 import { SpeakerView } from './speaker';
-import { COMMANDS, type Layout, type Look, layoutFor, lookVars } from './look';
+import { backdropCss, COMMANDS, type Layout, type Look, layoutFor, lookVars, outlineWidth, stageOf } from './look';
 import { Narrator } from './narrator';
 import { Camera } from './camera';
 import { Effects } from './effects';
@@ -126,7 +126,7 @@ export class Shell {
     if (!resumed) {
       const first = this.first();
       await this.show(first, { via: 'resume', transition: false });
-      if (this.cfg.autoStart) this.play(); else this.startScreen();
+      if (this.cfg.look?.cover && this.cfg.skin === 'full') this.startScreen(true); else if (this.cfg.autoStart) this.play(); else this.startScreen();
     }
     this.watch();
     window.addEventListener('pagehide', () => { this.voice.stop(); if (this.quiz) { this.quiz.run.leave(); this.quiz.run.stopClock(); } void this.persist(); }, { signal: this.gone.signal });
@@ -159,10 +159,11 @@ export class Shell {
     this.root.appendChild(this.live);
     this.mount.appendChild(this.root);
     const fit = () => {
-      frame.style.setProperty('--cam', '0px'); const r = frame.getBoundingClientRect(); // mesurée sans la place de l'intervenant
-      const fw = r.width || window.innerWidth, cw = this.cam.width(fw) || (this.who?.side(this.besideWidth(fw)) ?? 0); frame.style.setProperty('--cam', cw + 'px'); const k = Math.min((fw - cw) / W, (r.height || window.innerHeight) / H);
-      this.stage.style.transform = `scale(${+Math.max(0.05, k).toFixed(5)})`;
+      frame.style.setProperty('--cam', '0px'); const r = frame.getBoundingClientRect(), g = this.insets, sk = stageOf(this.cfg.look); // mesurée sans la place de l'intervenant
+      const fw = (r.width || window.innerWidth) - 2 * g.x, cw = this.cam.width(fw) || (this.who?.side(this.besideWidth(fw)) ?? 0); frame.style.setProperty('--cam', cw + 'px'); const k = Math.min((fw - cw) / W, ((r.height || window.innerHeight) - g.t - g.b) / H);
+      this.stage.style.transform = `scale(${+Math.max(0.05, k).toFixed(5)})`; if (this.cfg.look) this.stage.style.borderRadius = sk.radius ? `${(sk.radius / Math.max(0.05, k)).toFixed(1)}px` : '';
     };
+    for (const e of ['pointermove', 'pointerdown', 'keydown', 'focusin']) this.root.addEventListener(e, this.stir, { signal: this.gone.signal, passive: true });
     this.layout = fit; window.addEventListener('resize', () => { this.arrange(); fit(); }, { signal: this.gone.signal }); requestAnimationFrame(fit); fit();
     document.addEventListener('keydown', ev => this.onKey(ev), { signal: this.gone.signal });
   }
@@ -181,13 +182,14 @@ export class Shell {
   }
 
   private buildControls() {
-    const bar = el('div', 'lp-controls', { role: 'toolbar', 'aria-label': this.t('controls') });
+    const bar = (this.bar = el('div', 'lp-controls', { role: 'toolbar', 'aria-label': this.t('controls') })); this.timeEl = el('p', 'lp-time', { 'aria-hidden': 'true', hidden: '' });
     this.outlineBtn = this.button('lp-outline-btn', this.t('outline'), () => this.toggleOutline(), 'outline');
     this.outlineBtn.setAttribute('aria-expanded', 'false');
     this.outlineBtn.setAttribute('aria-controls', 'lp-outline');
-    const prev = this.button('lp-prev', this.t('prev'), () => void this.prev(), 'prev');
+    this.outlineBtn.append(el('span', 'lp-bl', { 'aria-hidden': 'true' }, this.t('outline')));
+    const prev = (this.prevBtn = this.button('lp-prev', this.t('prev'), () => void this.prev(), 'prev')); prev.append(el('span', 'lp-bl', { 'aria-hidden': 'true' }, this.t('prev')));
     this.playBtn = this.button('lp-play', this.t('pause'), () => this.togglePlay(), 'pause');
-    const next = this.button('lp-next', this.t('next'), () => void this.next(), 'next');
+    const next = (this.nextBtn = this.button('lp-next', this.t('next'), () => void this.next(), 'next')); next.prepend(el('span', 'lp-bl', { 'aria-hidden': 'true' }, this.t('next')));
     const replay = this.button('lp-replay', this.t('replay'), () => void this.replay(), 'replay');
     const progress = el('div', 'lp-progress');
     this.slideBar = el('div', 'lp-slidebar', { role: this.cfg.progressSeek ? 'slider' : 'progressbar', 'aria-label': this.t('progress.slide'), tabindex: this.cfg.progressSeek ? '0' : '-1', 'aria-valuemin': '0' });
@@ -199,7 +201,7 @@ export class Shell {
     this.courseBar = el('div', 'lp-coursebar', { role: 'progressbar', 'aria-valuemin': '0' });
     this.courseBar.appendChild(el('span', 'lp-fill'));
     progress.append(this.slideBar, this.courseBar);
-    bar.append(this.outlineBtn, prev, this.playBtn, next, replay, progress, ...this.voice.controls((c, l, f, i) => this.button(c, l, f, i), m => { this.muteStage(m); this.fx.mute(m); }), ...(Object.values(this.cfg.slides).some(s => s.narration?.cams?.length) ? [this.cam.control((l, f) => this.button('lp-camera', l, f, 'camera'), k => this.t(k))] : []), ...this.speedControl(), ...this.langControl());
+    bar.append(this.outlineBtn, prev, this.playBtn, next, replay, progress, this.timeEl, ...this.voice.controls((c, l, f, i) => this.button(c, l, f, i), m => { this.muteStage(m); this.fx.mute(m); }), ...(Object.values(this.cfg.slides).some(s => s.narration?.cams?.length) ? [this.cam.control((l, f) => this.button('lp-camera', l, f, 'camera'), k => this.t(k))] : []), ...this.speedControl(), ...this.langControl());
     bar.append(...this.reviewControl(), ...this.notesControl(), ...this.docsControl());
     if (document.fullscreenEnabled) bar.appendChild(this.button('lp-fs', this.t('fullscreen'), () => void (this.langs ? this.mount : this.root).requestFullscreen?.().catch(() => undefined), 'fullscreen'));
     return bar;
@@ -222,12 +224,12 @@ export class Shell {
     this.outline = el('nav', 'lp-outline', { id: 'lp-outline', 'aria-label': this.t('outline'), hidden: '' });
     const h = el('h2', 'lp-outline-title', { tabindex: '-1' }, this.t('outline'));
     const close = this.button('lp-outline-close', this.t('outline.close'), () => this.toggleOutline(false), 'close');
-    const label = el('label', 'lp-search-label', { for: 'lp-search' }, this.t('outline.search'));
+    const label = el('label', 'lp-search-label', { for: 'lp-search' }, this.t('outline.search')); this.sumEl = el('p', 'lp-sum', { hidden: '' }); this.sumEl.append(el('span', 'lp-sum-t'), el('span', 'lp-sum-b', { 'aria-hidden': 'true' }, '')); this.sumEl.lastElementChild!.append(el('i'));
     this.searchInput = el('input', 'lp-search', { id: 'lp-search', type: 'search', autocomplete: 'off' });
     this.searchStatus = el('p', 'lp-search-status', { role: 'status' });
     this.searchInput.addEventListener('input', () => void this.renderOutline());
     this.outlineList = el('ol', 'lp-outline-list');
-    this.outline.append(h, close, label, this.searchInput, this.searchStatus, this.outlineList);
+    this.outline.append(h, close, this.sumEl, label, this.searchInput, this.searchStatus, this.outlineList);
     this.outline.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.stopPropagation(); this.toggleOutline(false); } });
     return this.outline;
   }
@@ -242,7 +244,7 @@ export class Shell {
       keys = new Set(hits.map(h => h.key));
       this.searchStatus.textContent = hits.length ? this.t('outline.results', { n: hits.length }) : this.t('outline.noResult', { q });
     } else this.searchStatus.textContent = '';
-    const active = this.outlineList.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.key : undefined; if (this.cfg.thumbs !== false && !this.thumbs) this.thumbs = new Thumbs({ still: k => this.engine.still(k).then(e => { if (this.logic) for (const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); w.nextNode();) { const x = w.currentNode; if (x.nodeValue!.includes('{{')) x.nodeValue = this.logic.fill(x.nodeValue!); } return e; }), width: this.course.slideSize.cx / EMU_PER_PX, height: this.course.slideSize.cy / EMU_PER_PX }, 96, this.outline);
+    const active = this.outlineList.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.key : undefined; const wide = this.thumbWidth(); if (this.thumbs && this.thumbs.wide !== wide) { this.thumbs.dispose(); this.thumbs = null; } if (wide && !this.thumbs) this.thumbs = new Thumbs({ still: k => this.engine.still(k).then(e => { if (this.logic) for (const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); w.nextNode();) { const x = w.currentNode; if (x.nodeValue!.includes('{{')) x.nodeValue = this.logic.fill(x.nodeValue!); } return e; }), width: this.course.slideSize.cx / EMU_PER_PX, height: this.course.slideSize.cy / EMU_PER_PX }, wide, this.outline); const keepX = this.outlineList.scrollLeft;
     this.outlineList.replaceChildren();
     this.course.slides.forEach((s, i) => {
       // Masquées : absentes du plan (F-051) ; une recherche ne les fait pas apparaître non plus.
@@ -265,9 +267,16 @@ export class Shell {
       b.dataset.key = s.key; if (this.thumbs) { const th = this.thumbs.box(s.key, refusal === 'notSeen' || refusal === 'quiz'); li.classList.add('has-thumb'); li.appendChild(th); li.onclick = ev => { ev.stopPropagation(); void this.go(i, 'outline'); }; }
       li.appendChild(b); this.outlineList.appendChild(li);
     });
-    if (active) this.outlineList.querySelector<HTMLElement>(`button[data-key="${active}"]`)?.focus();
+    this.outlineList.scrollLeft = keepX; this.summary(); if (active) this.outlineList.querySelector<HTMLElement>(`button[data-key="${active}"]`)?.focus({ preventScroll: true });
+    // la diapositive en cours reste visible dans un sommaire fixé
+    const now = this.course.slides[this.nav.current]?.key, at = this.outlineList.querySelector<HTMLElement>('.is-current'); if (at && now !== this.outlineAt && this.root.dataset.pin) { this.outlineAt = now; const strip = this.strip, box = strip ? this.outlineList : this.outline, a = at.getBoundingClientRect(), b = box.getBoundingClientRect(); if (strip) box.scrollLeft += a.left - b.left - (b.width - a.width) / 2; else if (a.top < b.top || a.bottom > b.bottom) box.scrollTop += a.top - b.top - (b.height - a.height) / 2; }
   }
 
+  private get strip() { return this.root.dataset.pin === 'top' || this.root.dataset.pin === 'bottom'; }
+  /** Largeur des miniatures du sommaire ; 0 : aucune. */
+  private thumbWidth() { const m = this.lay?.thumbs ?? (this.cfg.thumbs === false ? 'none' : 'small'); return m === 'none' ? 0 : m === 'small' ? 96 : this.strip ? 148 : Math.min(400, ((this.lay && outlineWidth(this.lay)) ?? 300) - 56); }
+  /** Avancement en tête du sommaire. */
+  private summary() { if (!this.sumEl || this.sumEl.hidden) return; const n = this.path ? this.nav.seen.size : this.nav.seenVisibleCount(), of = this.nav.visible.length, k = this.path ? this.along().part : of ? n / of : 0; this.sumEl.firstElementChild!.textContent = this.path ? this.t('path.step', { n: this.along().n }) : this.t('outline.sum', { n, total: of, p: Math.round(100 * k) }); (this.sumEl.querySelector('i') as HTMLElement).style.width = `${Math.round(100 * k)}%`; }
   private toggleOutline(force?: boolean) {
     if (!this.outline) return;
     const open = force ?? this.outline.hidden; if (this.root.dataset.pin) this.folded = !open; else if (this.outlineBtn.hidden && open) return;
@@ -275,30 +284,58 @@ export class Shell {
     this.outlineBtn.setAttribute('aria-expanded', String(open));
     if (open && this.docs && !this.docs.root.hidden && !this.root.dataset.pin) { this.docs.open(false); this.docsBtn!.setAttribute('aria-expanded', 'false'); }
     if (open) { void this.renderOutline(); (this.outline.querySelector('.lp-outline-title') as HTMLElement).focus(); }
-    else this.outlineBtn.focus(); this.layout();
+    else this.outlineBtn.focus(); this.grid(); this.layout();
   }
 
   // ------------------------------------------------------------------ navigation
   private settings(i = this.nav.current): SlideSettings { return this.nav.settings(i); }
 
-  private lay: Layout | null = null; private worn: string[] = []; private folded = false; private logoEl: HTMLElement | null = null;
+  private lay: Layout | null = null; private worn: string[] = []; private folded = false; private foldedFor = ''; private force = false; private logoEl: HTMLElement | null = null; private linksEl: HTMLElement | null = null; private outlineAt?: string;
+  private bar!: HTMLElement; private prevBtn!: HTMLButtonElement; private nextBtn!: HTMLButtonElement; private timeEl: HTMLElement | null = null; private sumEl!: HTMLElement;
+  /** Place prise autour de la diapositive : marge choisie, flèches latérales, barre flottante. */
+  private insets = { x: 0, t: 0, b: 0 };
   /** Pose l'habillage (au départ, ou depuis l'éditeur qui le montre en direct). */
   setLook(k: Look | undefined) {
-    this.cfg.look = k; const v = lookVars(k), s = this.root.style; for (const n of this.worn) s.removeProperty(n); this.worn = Object.keys(v); for (const [n, x] of Object.entries(v)) s.setProperty(n, x); this.root.classList.toggle('has-look', !!k); if (this.titleEl) { void this.logo(); this.arrange(); }
+    this.cfg.look = k; const v = lookVars(k), s = this.root.style, c = this.root.classList; for (const n of this.worn) s.removeProperty(n); this.worn = Object.keys(v); for (const [n, x] of Object.entries(v)) s.setProperty(n, x); c.toggle('has-look', !!k); c.toggle('has-bar', '--lb-surface' in v); const y = stageOf(k); c.toggle('has-shadow', y.shadow); c.toggle('has-border', y.border); if (!y.radius) this.stage.style.borderRadius = '';
+    for (const [a, x] of [['btn', k?.buttons], ['big', k?.large && 'on'], ['titleat', k?.titleAt]] as const) if (x) this.root.dataset[a] = x; else delete this.root.dataset[a];
+    if (this.titleEl) { void this.logo(); void this.backdrop(); this.links(); this.foldedFor = ''; this.force = true; this.arrange(); this.force = false; }
   }
+  private async backdrop() { const k = this.cfg.look, b = k?.backdrop; let src = b?.src; if (src && LRT.vault && !src.startsWith('data:')) src = await LRT.vault.url(src); if (this.cfg.look === k) this.frame.style.background = this.cfg.skin === 'full' && (b || k?.motif) ? backdropCss(k, src) : ''; }
   private async logo() {
     this.logoEl?.remove(); this.logoEl = null; const g = this.cfg.look?.logo; if (!g?.src || this.cfg.skin !== 'full') return; const src = LRT.vault && !g.src.startsWith('data:') ? await LRT.vault.url(g.src) : g.src; if (this.cfg.look?.logo !== g) return; const i = el('img', 'lp-logo', { src, alt: g.alt }); let e: HTMLElement = i;
-    if (g.link && /^https?:/i.test(g.link)) { e = el('a', 'lp-logo-a', { href: g.link, target: '_blank', rel: 'noopener noreferrer' }); if (!g.alt) e.setAttribute('aria-label', new URL(g.link).hostname); e.appendChild(i); } i.addEventListener('load', () => this.layout()); this.titleEl.before(e); this.logoEl = e;
+    if (g.link && /^https?:/i.test(g.link)) { e = el('a', 'lp-logo-a', { href: g.link, target: '_blank', rel: 'noopener noreferrer' }); if (!g.alt) e.setAttribute('aria-label', new URL(g.link).hostname); e.appendChild(i); } i.addEventListener('load', () => this.layout()); (this.logoEl as HTMLElement | null)?.remove();
+    if (g.at === 'outline') this.outline.prepend(e); else if (g.at === 'bar') this.bar.prepend(e); else if (g.at === 'end') this.titleEl.parentElement!.append(e); else this.titleEl.before(e); this.logoEl = e;
   }
-  /** Disposition de la diapositive en cours : zones et commandes présentes, plan fixé sur un côté si la place le permet. */
+  /** Liens de l'auteur (contact, intranet…) : dans la barre de titre, ou au bas du sommaire quand elle manque ou que l'écran est étroit. */
+  private links() {
+    this.linksEl?.remove(); this.linksEl = null; const l = (this.cfg.look?.links ?? []).filter(x => x.label && /^(https?:\/\/|mailto:)/i.test(x.url)); if (!l.length || this.cfg.skin !== 'full') return;
+    const n = (this.linksEl = el('nav', 'lp-links', { 'aria-label': this.t('links') })); for (const x of l) { const a = el('a', undefined, { href: x.url, ...(/^http/i.test(x.url) ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }, x.label); if (/^http/i.test(x.url)) a.append(el('span', 'lp-sr', {}, ' ' + this.t('link.external'))); a.addEventListener('click', ev => ev.stopPropagation()); n.append(a); }
+  }
+  /** Disposition de la diapositive en cours : zones et commandes présentes, sommaire fixé sur un côté si la place le permet. */
   private arrange() {
-    if (this.cfg.skin !== 'full' || !this.outline) return; const l = (this.lay = layoutFor(this.cfg.look, this.settings().look)), d = this.root.dataset, wide = (this.root.clientWidth || window.innerWidth) >= 900, pin = wide && !this.attachedWide() && (l.outline === 'left' || l.outline === 'right') ? l.outline : '', was = d.pin ?? '';
+    if (this.cfg.skin !== 'full' || !this.outline) return; const l = (this.lay = layoutFor(this.cfg.look, this.settings().look)), d = this.root.dataset, vw = this.root.clientWidth || window.innerWidth, wide = vw >= 900, busy = !!this.settings().content, pin = wide && !this.attachedWide() && l.outline !== 'drawer' && l.outline !== 'none' ? l.outline : '', was = d.pin ?? '';
     d.layout = l.id; d.title = l.title ? 'on' : 'off'; d.progress = l.progress; d.pin = pin; const lone = !l.title; this.counter.hidden = !l.counter; const spot = lone ? this.courseBar.parentElement! : null; if (spot) { if (this.counter.previousElementSibling !== spot) spot.after(this.counter, this.lockBadge); if (this.who) spot.after(this.who.badge); } else if (this.counter.parentElement !== this.titleEl.parentElement) this.titleEl.after(...(this.who ? [this.who.badge] : []), this.counter, this.lockBadge);
     for (const [c, k] of [['play', 'lp-play'], ['replay', 'lp-replay'], ['sound', 'lp-mute'], ['speed', 'lp-speed'], ['fullscreen', 'lp-fs']] as [typeof COMMANDS[number], string][]) { const b = this.root.querySelector<HTMLElement>('.lp-controls .' + k); if (b) b.hidden = !!l.hide?.includes(c); }
-    this.outlineBtn.hidden = l.outline === 'none'; if (l.outline === 'none') this.outline.hidden = true; else if (pin !== was) { this.outline.hidden = pin ? this.folded : true; this.outlineBtn.setAttribute('aria-expanded', String(!this.outline.hidden)); if (!this.outline.hidden) void this.renderOutline(); }
-    this.cam.prefer(l.cam, this.cfg.camera); this.layout();
+    // Un quiz ou une activité a ses propres boutons en bas : ni barre posée dessus, ni flèches sur les côtés.
+    const roomy = vw >= 600, set = (k: string, v: string | false | undefined) => { if (v) d[k] = v; else delete d[k]; }, float = l.bar === 'float' && roomy && !busy, fade = !!l.fade && roomy && !busy, sides = !!l.sides && roomy && !busy;
+    set('bar', float ? 'float' : l.bar === 'top' ? 'top' : ''); set('fade', fade && 'on'); set('sides', sides && 'on'); set('names', l.names && roomy && 'on'); set('line', l.line && 'on'); set('align', l.align); set('drawer', l.side); set('strip', this.strip && 'on'); set('thumbs', l.thumbs); for (const x of ['num', 'seen', 'find'] as const) set('no' + x, l.bare?.includes(x) && 'on'); if (!fade) delete d.idle;
+    const w = outlineWidth(l); if (w) this.outline.style.setProperty('--lp-plan', `${w}px`); else this.outline.style.removeProperty('--lp-plan'); this.sumEl.hidden = !l.sum; if (this.timeEl) this.timeEl.hidden = !l.time || !this.voice.on;
+    if (sides !== (this.prevBtn.parentElement === this.root)) { const f = document.activeElement as HTMLElement | null; if (sides) { this.frame.before(this.prevBtn); this.frame.after(this.nextBtn); } else { this.outlineBtn.after(this.prevBtn); (this.playBtn.parentElement === this.bar ? this.playBtn : this.prevBtn).after(this.nextBtn); } if (f === this.prevBtn || f === this.nextBtn) f.focus(); }
+    if (this.linksEl) { const up = l.title && vw >= 700; const to = up ? this.titleEl.parentElement! : this.outline; if (this.linksEl.parentElement !== to) { if (up) this.titleEl.after(this.linksEl); else to.append(this.linksEl); } }
+    this.outlineBtn.hidden = l.outline === 'none'; const show = (on: boolean) => { this.outline.hidden = !on; this.outlineBtn.setAttribute('aria-expanded', String(on)); if (on) void this.renderOutline(); };
+    if (l.outline === 'none') this.outline.hidden = true; else if (pin && (pin !== was || this.force)) { if (this.foldedFor !== l.id) { this.foldedFor = l.id; this.folded = !!l.shut; } this.outlineAt = undefined; show(!this.folded); } else if (!pin && was) show(false); else if (!this.outline.hidden) void this.renderOutline();
+    const m = stageOf(this.cfg.look).margin; this.insets = { x: Math.max(m, sides ? (l.names ? 128 : 72) : 0), t: m, b: Math.max(m, float && !fade ? 84 : 0) }; const s = this.frame.style; for (const [k, v] of [['--in-x', this.insets.x], ['--in-t', this.insets.t], ['--in-b', this.insets.b]] as const) if (v) s.setProperty(k, `${v}px`); else s.removeProperty(k);
+    this.cam.prefer(l.cam, this.cfg.camera); this.grid(); this.layout();
   }
-  /** Un quiz a besoin de largeur : sur un écran moyen, le plan fixé lui laisse la place. */
+  /** Zones de la fenêtre : titre, sommaire, diapositive, commandes. Rien n'est écrit pour la disposition d'origine. */
+  private grid() {
+    const s = this.root.style, d = this.root.dataset, pin = this.outline.hidden ? '' : d.pin, bar = d.bar, over = bar === 'float' || d.fade === 'on'; for (const k of ['grid-template-areas', 'grid-template-columns', 'grid-template-rows']) s.removeProperty(k); d.grid = pin || bar || over || d.sides ? 'on' : ''; if (!d.grid) return;
+    const side = pin === 'left' || pin === 'right', row = (x: string) => (side ? (x === 'frame' ? (pin === 'left' ? 'out frame' : 'frame out') : `${x} ${x}`) : x), rows: [string, string][] = [['head', 'auto']]; if (bar === 'top' && !over) rows.push(['bar', 'auto']); if (pin === 'top') rows.push(['out', 'auto']); rows.push(['frame', 'minmax(0, 1fr)']); if (pin === 'bottom') rows.push(['out', 'auto']); if (bar !== 'top' && !over) rows.push(['bar', 'auto']);
+    const w = 'var(--lp-plan, clamp(220px, 24vw, 320px))'; s.gridTemplateAreas = rows.map(x => `"${row(x[0])}"`).join(' '); s.gridTemplateRows = rows.map(x => x[1]).join(' '); s.gridTemplateColumns = side ? (pin === 'left' ? `${w} minmax(0, 1fr)` : `minmax(0, 1fr) ${w}`) : 'minmax(0, 1fr)'; const pw = this.lay && outlineWidth(this.lay); if (side && pw) s.gridTemplateColumns = s.gridTemplateColumns.replace(w, `${pw}px`);
+  }
+  /** Barre qui s'efface : visible au moindre geste, à la pause, et tant que le clavier est dedans. */
+  private stir = () => { window.clearTimeout(this.idle); delete this.root.dataset.idle; if (this.root.dataset.fade === 'on') this.idle = window.setTimeout(() => { if (this.playing && this.root.dataset.fade === 'on' && !this.bar.contains(document.activeElement) && !this.bar.matches(':hover') && this.outline.hidden) this.root.dataset.idle = '1'; }, 2600); };
+  private idle = 0;
   private attachedWide() { return !!this.settings().content && (this.root.clientWidth || window.innerWidth) < 1200; }
 
   /** Pose les règles (au départ, à la reprise, ou depuis l'éditeur qui les essaie). */
@@ -313,7 +350,7 @@ export class Shell {
     return this.follow(to);
   }
   private follow(to: string | null): boolean {
-    if (!to) return false; if (to === 'end') { this.endModule(); return true; } if (to === 'next' && this.path) { void this.travel(this.path.from(this.nav.slides[this.nav.current].key, this.quizzes.get(this.nav.slides[this.nav.current].key)?.r?.ok === false)); return true; } const i = to === 'next' ? this.nav.nextTarget() : to === 'prev' ? this.nav.prevTarget() : this.nav.indexOf(to); if (i === null || i < 0) return false; void this.go(i, 'link'); return true;
+    if (!to) return false; if (to === 'end') { this.close(); return true; } if (to === 'next' && this.path) { void this.travel(this.path.from(this.nav.slides[this.nav.current].key, this.quizzes.get(this.nav.slides[this.nav.current].key)?.r?.ok === false)); return true; } const i = to === 'next' ? this.nav.nextTarget() : to === 'prev' ? this.nav.prevTarget() : this.nav.indexOf(to); if (i === null || i < 0) return false; void this.go(i, 'link'); return true;
   }
 
   // ------------------------------------------------------------------ parcours scénarisé
@@ -337,7 +374,7 @@ export class Shell {
     if (this.nav.locked() && asked) { this.refuse('locked'); return; }
     if (this.path && ok === undefined) { const c = this.settings().content, r = this.quizzes.get(key)?.r; if (c && !r && (c.kind === 'quiz' || c.kind === 'dialogue' || c.gate !== 'none')) { this.refuse('quiz'); return; } ok = r ? r.ok : null; }
     if (this.rules('next')) return;
-    if (!this.path) { await this.go(this.nav.nextTarget(), via); return; }
+    if (!this.path) { const to = this.nav.nextTarget(); if (to === null && this.cfg.look?.end) { if (this.nav.gateOpen(key)) this.close(); else this.refuse('quiz'); return; } await this.go(to, via); return; }
     if (!this.path.holds(key)) { const t = this.nav.trail.length ? this.nav.prevTarget() : this.first(); this.nav.grant = t ?? -1; await this.go(t, 'prev'); return; } // diapositive hors du parcours, ouverte par un lien : retour au chemin
     await this.travel(this.path.from(key, ok === false));
   }
@@ -477,10 +514,10 @@ export class Shell {
   private async quizGo(t: ContentTarget, ok: boolean | null) {
     if (this.path) { await this.onward('advance', ok); return; }
     if (t.kind === 'stay') return;
-    if (t.kind === 'end') { this.endModule(); return; }
+    if (t.kind === 'end') { this.close(); return; }
     if (t.kind === 'next' && this.rules('next')) return;
     const i = t.kind === 'slide' ? this.nav.indexOf(t.slide) : this.nav.nextTarget();
-    if (i === null || i < 0) { this.say(this.t('end')); return; }
+    if (i === null || i < 0) { if (this.cfg.look?.end) this.close(); else this.say(this.t('end')); return; }
     await this.go(i, 'advance');
   }
   /** Bilan du module : achèvement (diapositives, quiz notés compris), réussite et note (moyenne des quiz notés, 0 si non fait). */
@@ -593,7 +630,7 @@ export class Shell {
         if (!/^(https?:|mailto:|tel:|files\/|[^:]*$)/i.test(a.url)) break;
         window.open(a.url, a.kind === 'mail' ? '_self' : this.cfg.linkTarget, 'noopener'); break;
       case 'file': if (LRT.vault) { void this.secretFile(a.path); break; } window.open(`files/${this.langs ? this.langs.cur.dir + '/' : ''}${a.path.split(/[\\/]/).filter(Boolean).map(safeName).join('/')}`, this.cfg.linkTarget, 'noopener'); break;
-      case 'endShow': this.endModule(); break;
+      case 'endShow': this.close(); break;
       default: break;
     }
   }
@@ -601,6 +638,11 @@ export class Shell {
   /** Fichier lié d'un module protégé : déchiffré, puis proposé au téléchargement. */
   private async secretFile(path: string, name?: string) { const parts = path.split(/[\\/]/).filter(Boolean), p = `files/${this.langs ? this.langs.cur.dir + '/' : ''}${parts.map(safeName).join('/')}`; if (!LRT.vault!.has(p)) return; const a = el('a', '', { href: await LRT.vault!.url(p), download: name ?? parts[parts.length - 1] }); a.click(); }
 
+  /** Fin demandée par l'apprenant : écran de fin de l'auteur s'il en a voulu un, sinon fermeture. */
+  private close() {
+    const e = this.cfg.look?.end; if (!e || this.cfg.skin !== 'full' || this.path) { this.endModule(); return; } this.pause(); this.checkCompletion(); this.updateUi(); void this.persist();
+    this.panel(this.t('end.title'), e.text ?? '', [['lp-btn-primary', this.t('path.close'), () => this.endModule()], ...(e.again !== false ? [['lp-btn-secondary', this.t('path.again'), () => { void this.restart(); }] as [string, string, () => void]] : [])], true);
+  }
   private endModule() {
     this.engine.pause(); this.playing = false; this.voice.stop();
     this.say(this.t('end'));
@@ -611,8 +653,8 @@ export class Shell {
   }
 
   // ------------------------------------------------------------------ lecture
-  play() { this.playing = true; this.engine.play(); this.voice.play(); this.fx.resume(); this.updatePlay(); }
-  pause() { this.playing = false; this.engine.pause(); this.voice.pause(); this.fx.pause(); this.updatePlay(); }
+  play() { this.playing = true; this.stir(); this.engine.play(); this.voice.play(); this.fx.resume(); this.updatePlay(); }
+  pause() { this.playing = false; this.stir(); this.engine.pause(); this.voice.pause(); this.fx.pause(); this.updatePlay(); }
   /** Le navigateur refuse le son avant un geste de l'apprenant : invite « Commencer ». */
   private blocked() { this.pause(); if (!this.root.querySelector('.lp-start, .lp-dialog')) this.startScreen(); }
   togglePlay() { if (this.playing) this.pause(); else this.play(); }
@@ -623,12 +665,15 @@ export class Shell {
     this.playBtn.firstElementChild!.className = `lp-ico lp-ico-${this.playing ? 'pause' : 'play'}`;
   }
 
-  private startScreen() {
-    const box = el('div', 'lp-start', { role: 'group', 'aria-labelledby': 'lp-start-title' });
-    const h = el('h2', undefined, { id: 'lp-start-title' }, this.t('start.title'));
+  /** Éditeur : montre l'écran de début ou de fin. */
+  preview(what: 'cover' | 'end') { this.root.querySelectorAll('.lp-start, .lp-ask').forEach(x => x.remove()); this.pause(); if (what === 'cover') this.startScreen(true); else this.close(); }
+  private startScreen(cover = false) {
+    const box = el('div', cover ? 'lp-start lp-cover' : 'lp-start', { role: 'group', 'aria-labelledby': 'lp-start-title' }), c = this.cfg.look?.cover;
+    const h = el('h2', undefined, { id: 'lp-start-title' }, cover ? this.course.title : this.t('start.title'));
     const b = el('button', 'lp-btn-primary', { type: 'button' }, this.t('start'));
     b.addEventListener('click', ev => { ev.stopPropagation(); box.remove(); this.play(); this.stage.focus(); });
-    box.append(h, b); this.root.appendChild(box); b.focus();
+    const g = cover ? this.cfg.look?.logo : undefined; if (g?.src) { const i = el('img', 'lp-cover-l', { alt: g.alt }); box.append(i); void (LRT.vault && !g.src.startsWith('data:') ? LRT.vault.url(g.src) : Promise.resolve(g.src)).then(u => { i.src = u; }); }
+    box.append(h); if (cover && c?.text) box.append(el('p', 'lp-cover-t', {}, c.text)); if (cover && c?.count) box.append(el('p', 'lp-cover-n', {}, this.t('cover.count', { n: this.nav.visible.length }))); box.append(b); this.root.appendChild(box); b.focus();
   }
 
   private onEngine(e: EngineEvent) {
@@ -674,7 +719,7 @@ export class Shell {
 
   private timeBar() {
     if (!this.slideBar) return; const v = this.voice, n = Math.max(0, Math.min(v.ms, v.at)); this.slideBar.setAttribute('aria-valuemax', String(Math.round(v.ms / 1000))); this.slideBar.setAttribute('aria-valuenow', String(Math.round(n / 1000)));
-    this.slideBar.setAttribute('aria-valuetext', this.t('progress.time', { t: formatClock(n), d: formatClock(v.ms) })); (this.slideBar.firstElementChild as HTMLElement).style.width = `${(100 * n) / Math.max(1, v.ms)}%`;
+    this.slideBar.setAttribute('aria-valuetext', this.t('progress.time', { t: formatClock(n), d: formatClock(v.ms) })); (this.slideBar.firstElementChild as HTMLElement).style.width = `${(100 * n) / Math.max(1, v.ms)}%`; if (this.timeEl && this.lay?.time) { this.timeEl.hidden = false; this.timeEl.textContent = `${formatClock(n)} / ${formatClock(v.ms)}`; }
   }
   private updateLock() {
     if (!this.lockBadge) return;
@@ -788,7 +833,7 @@ export class Shell {
       this.slideBar.setAttribute('aria-valuetext', this.t('progress.step', { k, n: p.stepCount }));
       (this.slideBar.firstElementChild as HTMLElement).style.width = `${(100 * k) / n}%`;
     }
-    if (this.outline && !this.outline.hidden) void this.renderOutline();
+    if (this.timeEl && !this.voice.on) this.timeEl.hidden = true; if (this.outline && !this.outline.hidden) void this.renderOutline();
   }
 
   // ------------------------------------------------------------------ reprise et LMS

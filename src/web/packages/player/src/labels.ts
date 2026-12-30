@@ -3,7 +3,7 @@ export const LABELS: Record<'fr' | 'en', Record<string, string>> = {
   fr: {
     'player.region': 'Lecteur du module', 'controls': 'Commandes de lecture',
     'prev': 'Précédent', 'next': 'Suivant', 'play': 'Lecture', 'pause': 'Pause', 'replay': 'Rejouer la diapositive',
-    'outline': 'Plan', 'outline.close': 'Fermer le plan', 'outline.search': 'Rechercher dans le plan', 'outline.noResult': 'Aucun résultat pour « {q} ».',
+    'outline': 'Plan', 'outline.close': 'Fermer le plan', 'outline.sum': '{n} sur {total} · {p} %', 'links': 'Liens', 'cover.count': 'Diapositives : {n}', 'end.title': 'Vous avez terminé', 'outline.search': 'Rechercher dans le plan', 'outline.noResult': 'Aucun résultat pour « {q} ».',
     'outline.results': '{n} résultat(s)', 'outline.seen': 'vue', 'outline.current': 'diapositive en cours', 'outline.unavailable': 'pas encore accessible',
     'fullscreen': 'Plein écran', 'counter': '{n} / {total}', 'counter.hidden': 'Annexe',
     'progress.course': '{n} vues sur {total}', 'progress.slide': 'Progression de la diapositive', 'progress.step': 'étape {k} sur {n}',
@@ -30,7 +30,7 @@ export const LABELS: Record<'fr' | 'en', Record<string, string>> = {
   en: {
     'player.region': 'Module player', 'controls': 'Playback controls',
     'prev': 'Previous', 'next': 'Next', 'play': 'Play', 'pause': 'Pause', 'replay': 'Replay slide',
-    'outline': 'Outline', 'outline.close': 'Close outline', 'outline.search': 'Search the outline', 'outline.noResult': 'No result for “{q}”.',
+    'outline': 'Outline', 'outline.close': 'Close outline', 'outline.sum': '{n} of {total} · {p}%', 'links': 'Links', 'cover.count': 'Slides: {n}', 'end.title': 'You have finished', 'outline.search': 'Search the outline', 'outline.noResult': 'No result for “{q}”.',
     'outline.results': '{n} result(s)', 'outline.seen': 'viewed', 'outline.current': 'current slide', 'outline.unavailable': 'not available yet',
     'fullscreen': 'Full screen', 'counter': '{n} / {total}', 'counter.hidden': 'Appendix',
     'progress.course': '{n} viewed of {total}', 'progress.slide': 'Slide progress', 'progress.step': 'step {k} of {n}',

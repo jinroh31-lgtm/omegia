@@ -1,6 +1,6 @@
 import { contrast } from '@loriot/quiz';
 import { describe, expect, it } from 'vitest';
-import { BASES, layoutFor, LAYOUTS, lookVars, lowContrasts, palette, type Look } from '../src/look';
+import { backdropCss, barVars, BASES, layoutFor, LAYOUTS, lookVars, lowContrasts, palette, type Look } from '../src/look';
 
 describe('F-136 habillage', () => {
   it('sans choix : rien ne change ; Atelier seul non plus', () => { expect(lookVars(undefined)).toEqual({}); expect(lookVars({ base: 'atelier' })).toEqual({}); });
@@ -10,4 +10,7 @@ describe('F-136 habillage', () => {
   it('« Présentation » suit le thème PowerPoint, sauf couleur choisie', () => { const l: Look = { base: 'deck', deck: { accent: '#C00000', font: 'Cal"ibri;' }, font: 'deck' }; expect(palette(l)!.accent).toBe('#C00000'); expect(palette({ ...l, colors: { accent: '#0000C0' } })!.accent).toBe('#0000C0'); expect(lookVars(l)['--f-texte']).toBe('"Calibri", "Segoe UI", sans-serif'); });
   it('valeurs étrangères ignorées', () => { const v = lookVars({ base: 'inconnu', colors: { accent: 'url(x)' as string }, radius: 900 }); expect(v['--c-marque']).toBeUndefined(); expect(v['--r-2']).toBe('24px'); });
   it('dispositions : propre à la diapositive, absente du thème, modifiée par l’auteur', () => { const l: Look = { base: 'atelier', layout: 'plan', layouts: [{ ...LAYOUTS[0], progress: 'none' }] }; expect(layoutFor(l).id).toBe('plan'); expect(layoutFor(l, 'bare').id).toBe('bare'); expect(layoutFor(l, 'disparue').id).toBe('plan'); expect(layoutFor(l, 'simple').progress).toBe('none'); expect(layoutFor(undefined).id).toBe('simple'); });
+  it('barres d’une autre couleur : texte, boutons et progression restent lisibles', () => { for (const bar of ['#101820', '#FFE100', '#808080', '#8A3B12', '#ffffff']) for (const base of ['garance', 'nuit', 'contraste']) { const v = barVars(palette({ base, colors: { bar } })!); if (!Object.keys(v).length) continue; for (const [a, b, n] of [['--lb-texte', '--lb-surface', 4.5], ['--lb-texte-2', '--lb-surface', 4.5], ['--lb-bordure-forte', '--lb-surface', 3], ['--lb-marque', '--lb-surface', 3], ['--lb-sur', '--lb-marque', 4.5]] as const) expect(contrast(v[a], v[b]), `${bar} ${base} ${a}`).toBeGreaterThanOrEqual(n); } expect(barVars(palette({ base: 'garance' })!)).toEqual({}); });
+  it('fond : image voilée, motif, dégradé ; adresse sans danger', () => { expect(backdropCss(undefined)).toBe(''); expect(backdropCss({ base: 'garance' })).toBe(''); expect(backdropCss({ base: 'garance', motif: 'dots' })).toMatch(/^radial-gradient.*, #F4F1EA$/i); const b = backdropCss({ base: 'garance', backdrop: { src: '', veil: 40 } }, 'media/a"b.png'); expect(b).toContain('url("media/a%22b.png") center / cover'); expect(b).toContain('#F4F1EA66'); });
+  it('dispositions fournies : identifiants uniques, valeurs reconnues', () => { expect(new Set(LAYOUTS.map(x => x.id)).size).toBe(LAYOUTS.length); });
 });

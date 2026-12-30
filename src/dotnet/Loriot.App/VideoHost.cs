@@ -82,7 +82,7 @@ internal sealed partial class AppHost
         {
             switch ((string?)m["type"])
             {
-                case "take": Directory.CreateDirectory(VideoRoot); e.Store = VideoStore.New(VideoRoot, DateTime.Now); w.Map("content", e.Store.Dir); Re(); break;
+                case "take": if ((bool?)m["keep"] == true && Directory.Exists(e.Store.Dir)) { Re(); break; } Directory.CreateDirectory(VideoRoot); e.Store = VideoStore.New(VideoRoot, DateTime.Now); w.Map("content", e.Store.Dir); Re(); break;
                 case "data": { var d = System.Convert.FromBase64String((string?)m["data"] ?? ""); var log = (string?)m["log"] ?? ""; await Task.Run(() => e.Store.Append(kind, d, log)); Re(); break; }
                 case "finish": { var head = System.Convert.FromBase64String((string?)m["head"] ?? ""); var size = (long?)m["size"]; var to = kind == "export" ? e.ExportTo : null; var f = await Task.Run(() => e.Store.Finish(kind, head, size, to)); Re(("ref", kind == "export" ? f : VideoStore.Ref(f))); break; }
                 case "dropTake": e.Store.Drop(VideoStore.Tracks); e.Store.RemoveIfEmpty(); Re(); break;
@@ -98,11 +98,13 @@ internal sealed partial class AppHost
                     }
                 case "pickMedia":
                     {
-                        var ext = VideoStore.Extensions(kind); var d = new Microsoft.Win32.OpenFileDialog { Filter = _s["video.media"] + "|" + string.Join(";", ext.Select(x => "*" + x)) }; if (d.ShowDialog(w) != true) { Re(); break; }
+                        var ext = VideoStore.Extensions(kind); var d = new Microsoft.Win32.OpenFileDialog { Filter = _s["video.media"] + "|" + string.Join(";", ext.Select(x => "*" + x)) }; if (kind == "any") d.Multiselect = true; if (d.ShowDialog(w) != true) { Re(); break; }
+                        if (kind == "any") { var all = new JsonArray(); foreach (var n in d.FileNames) { var one = await Task.Run(() => e.Store.Import(n, kind)); all.Add(new JsonObject { ["ref"] = one, ["name"] = Path.GetFileName(n) }); } Re(("files", all)); break; }
                         var r = await Task.Run(() => e.Store.Import(d.FileName, kind)); Re(("ref", r), ("name", Path.GetFileName(d.FileName))); break;
                     }
                 case "pickText": { var d = new Microsoft.Win32.OpenFileDialog { Filter = "WebVTT|*.vtt" }; if (d.ShowDialog(w) != true || new FileInfo(d.FileName).Length > 4_000_000) { Re(); break; } Re(("text", await File.ReadAllTextAsync(d.FileName)), ("name", Path.GetFileName(d.FileName))); break; }
                 case "saveText": { var d = new Microsoft.Win32.SaveFileDialog { FileName = ModulePublisher.SafeName((string?)m["name"] ?? "video") + ".vtt", Filter = "WebVTT|*.vtt", InitialDirectory = e.Store.Dir }; var ok = d.ShowDialog(w) == true; if (ok) await File.WriteAllTextAsync(d.FileName, (string?)m["text"] ?? ""); Re(("ok", ok)); break; }
+                case "savePng": { var d = new Microsoft.Win32.SaveFileDialog { FileName = ModulePublisher.SafeName((string?)m["name"] ?? "image") + ".png", Filter = "PNG|*.png", InitialDirectory = e.Store.Dir }; var ok = d.ShowDialog(w) == true; if (ok) await File.WriteAllBytesAsync(d.FileName, System.Convert.FromBase64String((string?)m["data"] ?? "")); Re(("ok", ok)); break; }
                 case "sidecar": if (e.ExportTo is { } mp4) await File.WriteAllTextAsync(Path.ChangeExtension(mp4, ".vtt"), (string?)m["text"] ?? ""); Re(); break;
                 case "front": w.Front(); break;   // la barre de partage du navigateur vient de prendre le premier plan
                 case "close": e.Closing = true; w.Close(); break;

@@ -149,6 +149,7 @@
  "web.preview": "Cette page en ligne s'affichera ici dans le module publié. L'aperçu ne va jamais sur internet.",
  "ribbon.cmdDocuments": "Documents",
  "ribbon.cmdWebPage": "Page web",
+ "look.backBig": "Cette image dépasse 6 Mo. Choisissez-en une plus légère : 1920 pixels de large suffisent.",
  "look.logoBig": "Cette image dépasse 2 Mo. Choisissez-en une plus légère : un logo de 400 pixels de large suffit.",
  "module.scenario": "Parcours…",
  "scenario.newSlide": "Nouvelle diapositive",
