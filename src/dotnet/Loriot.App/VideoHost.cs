@@ -14,7 +14,7 @@ namespace Loriot.App;
 /// <summary>Capture vidéo et montage (lot L6) : fenêtre, barre absente de l'image, raccourcis globaux, fichiers, insertion dans PowerPoint.</summary>
 internal sealed partial class AppHost
 {
-    private sealed class VideoEditing { public required VideoStore Store { get; set; } public required WebWindow Window { get; init; } public InputHooks? Hooks; public bool Closing, Bar; public long Slide; public int SlideNo; public string? ExportTo; public Rect Bounds; public bool Top; public readonly List<IntPtr> Hidden = new(); }
+    private sealed class VideoEditing { public required VideoStore Store { get; set; } public required WebWindow Window { get; init; } public InputHooks? Hooks; public bool Closing, Bar; public long Slide; public int SlideNo; public string? ExportTo; public Place.Placement? Was; public bool Top, Shade, Asked; public readonly List<IntPtr> Hidden = new(); }
     private VideoEditing? _video;
     public static string VideoRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "Omegia");
     private static readonly (string What, uint Vk, string Name)[] Hot = { ("pause", 0x78, "F9"), ("stop", 0x79, "F10"), ("abort", 0x7A, "F11") };
@@ -25,16 +25,16 @@ internal sealed partial class AppHost
         if (_video is { } o) { o.Window.Front(); if (slide > 0 && !o.Bar) { await VideoSlide(o, slide); o.Window.Post(new JsonObject { ["type"] = "slide", ["slide"] = SlideInfo(o, await VideoTag(slide)) }); } return; }
         var tag = slide > 0 ? await VideoTag(slide) : null; if (file == null && tag != null && File.Exists(tag)) file = tag;
         VideoStore store; JsonObject? project = null; JsonArray? cut = null;
-        if (file != null) { store = new VideoStore(Path.GetDirectoryName(file)!); project = store.Load(); if (project == null) { Tell(_s["video.badFile"]); return; } }
+        if (file != null) { store = new VideoStore(Path.GetDirectoryName(file)!); project = store.Load(); if (project == null) { Tell(_s["video.badFile"]); return; } if (store.Interrupted() is { Count: > 0 } more) cut = more; }
         else if (VideoStore.FindInterrupted(VideoRoot) is { } lost) { store = lost; cut = store.Interrupted(); }
         else store = new VideoStore(Path.Combine(VideoRoot, "."));                                        // dossier créé au début de la prise
         var win = Window("video", () => new WebWindow(_s, _s["video.title"], Page("video"), null, 1320, 860)); var e = _video = new VideoEditing { Store = store, Window = win }; if (project != null || cut != null) win.Map("content", store.Dir); if (slide > 0) await VideoSlide(e, slide);
-        win.Message += m => _ = Run("vidéo", () => VideoMessage(e, m)); win.Closing += (_, a) => { if (e.Closing) return; a.Cancel = true; win.Post(new JsonObject { ["type"] = "askClose" }); };
+        win.Message += m => _ = Run("vidéo", () => VideoMessage(e, m)); win.Closing += (_, a) => { if (e.Closing) return; a.Cancel = true; win.Post(new JsonObject { ["type"] = "askClose" }); if (e.Bar) Expect(e); }; win.Crashed += () => { if (_video == e && !e.Closing) _ = Run("vidéo", () => Reopen(e, "page arrêtée")); };
         win.Closed += (_, _) => { e.Hooks?.Dispose(); HotKeys(e, false); if (_video == e) _video = null; };
         var free = -1.0; try { free = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(VideoRoot))!).AvailableFreeSpace / 1048576.0; } catch (Exception x) when (x is IOException or ArgumentException or UnauthorizedAccessException) { }
-        var shift = _s.Lang == "fr" ? "Ctrl+Maj+" : "Ctrl+Shift+"; var hot = new JsonObject(); var busy = new JsonArray(); var h = new WindowInteropHelper(win).EnsureHandle(); HwndSource.FromHwnd(h)?.AddHook((IntPtr _, int msg, IntPtr w, IntPtr _, ref bool handled) => { if (msg == 0x312 && (int)w is >= 7001 and <= 7003) { handled = true; win.Post(new JsonObject { ["type"] = "hotkey", ["what"] = Hot[(int)w - 7001].What }); } return IntPtr.Zero; });
+        var shift = _s.Lang == "fr" ? "Ctrl+Maj+" : "Ctrl+Shift+"; var hot = new JsonObject(); var busy = new JsonArray(); var h = new WindowInteropHelper(win).EnsureHandle(); HwndSource.FromHwnd(h)?.AddHook((IntPtr _, int msg, IntPtr w, IntPtr _, ref bool handled) => { if (msg == 0x312 && (int)w is >= 7001 and <= 7003) { handled = true; win.Post(new JsonObject { ["type"] = "hotkey", ["what"] = Hot[(int)w - 7001].What }); Expect(e); } return IntPtr.Zero; });
         for (var i = 0; i < Hot.Length; i++) { hot[Hot[i].What] = shift + Hot[i].Name; if (RegisterHotKey(h, 7001 + i, 0x4006, Hot[i].Vk)) UnregisterHotKey(h, 7001 + i); else busy.Add(shift + Hot[i].Name); }
-        win.Post(new JsonObject { ["type"] = "init", ["file"] = project?.DeepClone(), ["free"] = free, ["hot"] = hot, ["conflicts"] = busy, ["slide"] = SlideInfo(e, tag), ["recovered"] = cut });
+        win.Post(new JsonObject { ["type"] = "init", ["file"] = project?.DeepClone(), ["free"] = free, ["hot"] = hot, ["conflicts"] = busy, ["slide"] = SlideInfo(e, tag), ["recovered"] = cut, ["hwnd"] = h.ToInt64() });
     }
     private void HotKeys(VideoEditing e, bool on) { var h = new WindowInteropHelper(e.Window).Handle; if (h == IntPtr.Zero) return; for (var i = 0; i < Hot.Length; i++) if (on) RegisterHotKey(h, 7001 + i, 0x4006 /* Ctrl, Maj, sans répétition */, Hot[i].Vk); else UnregisterHotKey(h, 7001 + i); }
 
@@ -42,17 +42,30 @@ internal sealed partial class AppHost
     private Task VideoSlide(VideoEditing e, long slide) { e.Slide = slide; var i = 0; e.SlideNo = 0; foreach (var id in _link?.Tracker.SlideIds ?? Array.Empty<long>()) { i++; if (id == slide) e.SlideNo = i; } return Task.CompletedTask; }
     private JsonNode? SlideInfo(VideoEditing e, string? tag) => e.Slide > 0 && _link != null ? new JsonObject { ["n"] = e.SlideNo, ["linked"] = tag != null && string.Equals(tag, e.Store.ProjectFile, StringComparison.OrdinalIgnoreCase) } : null;
 
-    /// <summary>Pendant la prise, la fenêtre devient une barre que Windows retire de toute capture d'écran.</summary>
-    private void VideoBar(VideoEditing e, bool on)
+    /// <summary>Pendant la prise, la fenêtre devient un petit aperçu avec les commandes, que Windows retire de toute capture d'écran. `w`, `h` : contenu.</summary>
+    private void VideoBar(VideoEditing e, bool on, double w, double h)
     {
-        if (e.Bar == on) return; e.Bar = on; var w = e.Window; var h = new WindowInteropHelper(w).Handle;
+        var win = e.Window; var hw = new WindowInteropHelper(win).Handle; if (on) { w = Math.Clamp(w, 240, 900); h = Math.Clamp(h, 80, 900); } if (e.Bar == on) { if (on) Place.Corner(hw, w, h); return; } e.Bar = on;
         if (on)
         {
-            w.WindowState = WindowState.Normal; e.Bounds = new Rect(w.Left, w.Top, w.Width, w.Height); e.Top = w.Topmost; if (!SetWindowDisplayAffinity(h, 0x11 /* WDA_EXCLUDEFROMCAPTURE */)) Log.Write("vidéo : barre visible dans la capture (" + Marshal.GetLastWin32Error() + ")");
-            w.Compact(true); w.Width = 700; w.Height = 130; var a = SystemParameters.WorkArea; w.Left = a.Right - w.Width - 12; w.Top = a.Bottom - w.Height - 12; w.Topmost = true;
+            e.Was = Place.Save(hw); e.Top = win.Topmost; if (!SetWindowDisplayAffinity(hw, 0x11 /* WDA_EXCLUDEFROMCAPTURE */)) { Log.Write("vidéo : commandes visibles dans la capture (" + Marshal.GetLastWin32Error() + ")"); win.Post(new JsonObject { ["type"] = "seen" }); }
+            win.WindowState = WindowState.Normal; win.Compact(true); win.Topmost = true; Place.Corner(hw, w, h); win.Dispatcher.InvokeAsync(() => { if (e.Bar) Place.Corner(hw, w, h); }, System.Windows.Threading.DispatcherPriority.ApplicationIdle); // après la mise en page, qui peut changer l'échelle
         }
-        else { SetWindowDisplayAffinity(h, 0); w.Compact(false); w.Left = e.Bounds.Left; w.Top = e.Bounds.Top; w.Width = e.Bounds.Width; w.Height = e.Bounds.Height; w.Topmost = e.Top; w.Front(); }
+        else
+        {
+            e.Asked = false; SetWindowDisplayAffinity(hw, e.Shade ? 0x11u : 0u); win.Compact(false); if (e.Was is { } p) { Place.Restore(hw, p); win.Dispatcher.InvokeAsync(() => { if (!e.Bar && IsWindow(hw)) Place.Restore(hw, p); }, System.Windows.Threading.DispatcherPriority.ApplicationIdle); } win.Topmost = e.Top; win.Front();
+        }
         HotKeys(e, on); ShareBar(e, on);
+    }
+    /// <summary>Un ordre donné à la page (arrêter, fermer) doit être reçu aussitôt ; sinon elle est bloquée : la fenêtre est refaite et la prise, déjà sur le disque, est retrouvée.</summary>
+    private void Expect(VideoEditing e)
+    {
+        if (e.Asked) return; e.Asked = true; var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(6) };
+        t.Tick += (_, _) => { t.Stop(); if (e.Asked && _video == e && !e.Closing) _ = Run("vidéo", () => Reopen(e, "page sans réponse")); }; t.Start();
+    }
+    private async Task Reopen(VideoEditing e, string why)
+    {
+        Log.Write("vidéo : " + why + ", fenêtre rouverte"); var file = File.Exists(e.Store.ProjectFile) ? e.Store.ProjectFile : null; var slide = e.Slide; e.Closing = true; if (e.Bar) { e.Bar = false; HotKeys(e, false); ShareBar(e, false); } e.Hooks?.Dispose(); e.Hooks = null; e.Window.Close(); await Task.Delay(400); await OpenVideo(slide, file);
     }
     /// <summary>La barre « … partage votre écran » du moteur web se retrouverait dans la vidéo : elle est masquée pendant la prise (la barre d'Omegia indique la capture et permet de l'arrêter), puis rendue.</summary>
     private void ShareBar(VideoEditing e, bool on)
@@ -88,7 +101,10 @@ internal sealed partial class AppHost
                 case "dropTake": e.Store.Drop(VideoStore.Tracks); e.Store.RemoveIfEmpty(); Re(); break;
                 case "dropExport": if (VideoStore.Outputs.Contains(kind)) e.Store.Drop(new[] { kind }); Re(); break;
                 case "save": { var f = m["file"]!.AsObject(); await Task.Run(() => e.Store.Save(f)); Re(); break; }
-                case "bar": VideoBar(e, (bool?)m["on"] == true); break;
+                case "bar": VideoBar(e, (bool?)m["on"] == true, (double?)m["w"] ?? 560, (double?)m["h"] ?? 150); break;
+                case "ack": e.Asked = false; break;
+                case "shade": e.Shade = (bool?)m["on"] == true; if (!e.Bar) SetWindowDisplayAffinity(new WindowInteropHelper(w).Handle, e.Shade ? 0x11u : 0u); break;   // sans cela, l'aperçu de l'écran se filmerait lui-même
+                case "interrupted": Re(("tracks", e.Store.Interrupted())); break;
                 case "hooks": e.Hooks?.Dispose(); e.Hooks = null; if ((bool?)m["on"] == true) e.Hooks = new InputHooks((string?)m["label"] ?? "", (int?)m["w"] ?? 0, (int?)m["h"] ?? 0, _s.Lang == "fr", g => { var o = new JsonObject { ["type"] = "input", ["kind"] = g.Kind, ["text"] = g.Text }; if (g.X is { } x) { o["x"] = x; o["y"] = g.Y; } w.Post(o); }); break;
                 case "exportTo": { var d = new Microsoft.Win32.SaveFileDialog { FileName = ModulePublisher.SafeName((string?)m["name"] ?? "video") + ".mp4", Filter = "MP4|*.mp4", InitialDirectory = e.Store.Dir }; var ok = d.ShowDialog(w) == true; e.ExportTo = ok ? d.FileName : null; e.Store.Drop(VideoStore.Outputs); Re(("ok", ok)); break; }
                 case "insert":

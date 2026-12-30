@@ -18,7 +18,7 @@ public static class Attachments
     {
         var i = new FileInfo(file); var ext = i.Extension.ToLowerInvariant(); if (!i.Exists || i.Length > MaxFile || DocsContent.Refused.Contains(ext)) return null;
         string h; using (var s = i.OpenRead()) h = System.Convert.ToHexString(SHA256.HashData(s))[..12].ToLowerInvariant(); var r = $"media/doc-{h}{ModulePublisher.SafeName(ext)}"; var to = Path.Combine(dataDir, r.Replace('/', Path.DirectorySeparatorChar)); Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-        if (!File.Exists(to)) { File.Copy(file, to + ".tmp", true); File.SetAttributes(to + ".tmp", FileAttributes.Normal); File.Move(to + ".tmp", to, true); }
+        if (!File.Exists(to)) { File.Copy(file, to + ".tmp", true); File.SetAttributes(to + ".tmp", FileAttributes.Normal); Loriot.Project.SafeFile.Move(to + ".tmp", to); }
         return new JsonObject { ["ref"] = r, ["name"] = i.Name, ["size"] = i.Length, ["title"] = Path.GetFileNameWithoutExtension(i.Name).Replace('_', ' ').Trim() };
     }
 

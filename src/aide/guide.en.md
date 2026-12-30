@@ -191,7 +191,7 @@ Choose what you want to film: the screen, the camera or both. For each device, O
 
 Under the microphone, the computer's sound can be kept or not. When kept, it has its own track while editing: you set its volume without touching your voice. Windows asks for the sound together with the screen: turn on "Share system audio" in its window.
 
-During the capture, `Ctrl + Shift + F9` pauses and `Ctrl + Shift + F10` stops. Clicks and shortcuts become editable annotations; the text you type is never recorded.
+During the capture, the window shrinks to a preview: what is being filmed, the level of your voice and of the computer, the controls. The video does not show it. `Ctrl + Shift + F9` pauses and `Ctrl + Shift + F10` stops. Clicks and shortcuts become editable annotations; the text you type is never recorded.
 
 ### Editing the video
 
@@ -407,6 +407,13 @@ Open **Help > Updates**. Omegia looks for a new version only when you click **Lo
 Describe what you did, with your versions of Windows and PowerPoint, on the project page: github.com/jinroh31-lgtm/omegia. The Omegia log helps to understand an error; a button in the **Help** window opens it. Do not attach a confidential presentation.
 
 ## What is new
+
+### Version 1.4.2
+
+- **Capture**: the filmed picture is shown live while recording, with the sound levels.
+- **End of the capture**: a file held for a moment by the antivirus or by synchronisation no longer makes the recording fail.
+- **Several screens**: the capture window always stays fully visible, even when the screens have different scales.
+- **Rescue**: if the window stops responding when you finish, it opens again with the take.
 
 ### Version 1.4.1
 

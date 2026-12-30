@@ -271,7 +271,7 @@ public sealed class ModulePublisher
                 var e = z.CreateEntry(p, CompressionLevel.Optimal); e.LastWriteTime = fixedTime;
                 using var s = e.Open(); s.Write(b);
             }
-        File.Move(tmp, zipPath, overwrite: true);
+        SafeFile.Move(tmp, zipPath);
     }
 
     // ------------------------------------------------------------------ contenus

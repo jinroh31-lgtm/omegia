@@ -37,7 +37,7 @@ internal static class Speech
             var src = await Windows.Storage.StorageFile.GetFileFromPathAsync(file).AsTask(ct); var v = (await Windows.Media.MediaProperties.MediaEncodingProfile.CreateFromFileAsync(src).AsTask(ct)).Video; File.WriteAllBytes(tmp, Array.Empty<byte>()); var dst = await Windows.Storage.StorageFile.GetFileFromPathAsync(tmp).AsTask(ct);
             var p = Windows.Media.MediaProperties.MediaEncodingProfile.CreateMp4(Windows.Media.MediaProperties.VideoEncodingQuality.HD720p); p.Audio = null; if (v is { Width: > 0, Height: > 0 }) { p.Video.Width = v.Width & ~1u; p.Video.Height = v.Height & ~1u; p.Video.Bitrate = v.Height > 800 ? 4_000_000u : v.Height > 500 ? 2_000_000u : 1_000_000u; }
             p.Video.FrameRate.Numerator = 30; p.Video.FrameRate.Denominator = 1; var r = await new Windows.Media.Transcoding.MediaTranscoder { HardwareAccelerationEnabled = true }.PrepareFileTranscodeAsync(src, dst, p).AsTask(ct); if (!r.CanTranscode) { Log.Write("caméra : " + r.FailureReason); return; }
-            await r.TranscodeAsync().AsTask(ct); if (new FileInfo(tmp).Length > 1000) File.Move(tmp, file, true);
+            await r.TranscodeAsync().AsTask(ct); if (new FileInfo(tmp).Length > 1000) Loriot.Project.SafeFile.Move(tmp, file);
         }
         catch (Exception e) when (e is not OperationCanceledException) { Log.Error("caméra", e); }
         finally { try { if (File.Exists(tmp)) File.Delete(tmp); } catch (IOException) { } }

@@ -19,7 +19,7 @@ public static class ExePackage
                 using (var z = new ZipArchive(new Offset(o), ZipArchiveMode.Create, true)) foreach (var f in Directory.EnumerateFiles(moduleDir, "*", SearchOption.AllDirectories).OrderBy(x => x, StringComparer.Ordinal)) z.CreateEntryFromFile(f, Path.GetRelativePath(moduleDir, f).Replace('\\', '/'));
                 var len = o.Length - start; if (len > Max) throw new InvalidDataException("trop lourd"); o.Seek(0, SeekOrigin.End); o.Write(BitConverter.GetBytes(len)); o.Write(Mark);
             }
-            File.Move(tmp, target, true);
+            Loriot.Project.SafeFile.Move(tmp, target);
         }
         finally { File.Delete(tmp); }
     }

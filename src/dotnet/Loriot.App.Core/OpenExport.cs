@@ -40,7 +40,7 @@ public sealed class OpenExport(string contentDir, string lang, bool older = fals
                 void Text(string n, JsonNode j) { using var w = new StreamWriter(z.CreateEntry(n, CompressionLevel.Optimal).Open(), new System.Text.UTF8Encoding(false)); w.Write(j.ToJsonString(o)); }
                 Text("h5p.json", meta); Text("content/content.json", body); foreach (var (src, dst) in _files) z.CreateEntryFromFile(src, "content/" + dst, CompressionLevel.NoCompression);
             }
-            File.Move(tmp, path, true);
+            Loriot.Project.SafeFile.Move(tmp, path);
         }
         catch { try { File.Delete(tmp); } catch (IOException) { } throw; }
         return new(_n, _left, _notes.ToList());

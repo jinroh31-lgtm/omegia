@@ -44,7 +44,7 @@ public static class ProjectArchive
             using var ms = m.Open();
             ms.Write(DeterministicJson.ToBytes(new JsonObject { ["format"] = "omegia.archive", ["version"] = 1, ["entries"] = entries }));
         }
-        File.Move(tmp, zipPath, overwrite: true);
+        SafeFile.Move(tmp, zipPath);
     }
 
     /// <summary>Vérifie une archive sans rien extraire.</summary>

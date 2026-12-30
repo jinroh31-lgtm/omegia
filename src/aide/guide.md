@@ -206,7 +206,7 @@ Choisissez ce que vous voulez filmer : l'écran, la caméra ou les deux. Pour ch
 
 Sous le micro, **Son de l'ordinateur** propose **Le garder** ou **Ne pas le garder**. Gardé, il a sa propre piste au montage : vous réglez son volume sans toucher à votre voix. Windows demande le son en même temps que l'écran : activez « Partager l'audio système » dans sa fenêtre.
 
-Pendant la capture, `Ctrl + Maj + F9` met en pause et `Ctrl + Maj + F10` arrête. Les clics et les raccourcis deviennent des annotations modifiables ; les textes que vous tapez ne sont jamais relevés.
+Pendant la capture, la fenêtre se réduit à un aperçu : ce qui est filmé, le niveau de la voix et celui de l'ordinateur, les commandes. La vidéo ne la montre pas. `Ctrl + Maj + F9` met en pause et `Ctrl + Maj + F10` arrête. Les clics et les raccourcis deviennent des annotations modifiables ; les textes que vous tapez ne sont jamais relevés.
 
 ### Monter la vidéo
 
@@ -430,6 +430,13 @@ Ouvrez **Aide > Mises à jour**. Omegia ne cherche une nouvelle version que si v
 Décrivez ce que vous avez fait, avec la version de Windows et de PowerPoint, sur la page du projet : github.com/jinroh31-lgtm/omegia. Le journal d'Omegia aide à comprendre une erreur ; un bouton de la fenêtre **Aide** l'ouvre. Ne joignez pas de présentation confidentielle.
 
 ## Nouveautés
+
+### Version 1.4.2
+
+- **Capture** : l'image filmée se voit en direct pendant l'enregistrement, avec les niveaux du son.
+- **Fin de la capture** : un fichier tenu un instant par l'antivirus ou la synchronisation ne fait plus échouer l'enregistrement.
+- **Plusieurs écrans** : la fenêtre de capture reste toujours entière à l'écran, même quand les écrans n'ont pas la même échelle.
+- **Secours** : si la fenêtre ne répond plus à l'arrêt, elle se rouvre avec la prise.
 
 ### Version 1.4.1
 

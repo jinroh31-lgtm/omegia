@@ -51,6 +51,7 @@ export class Session {
   async prepare(sink: (k: SourceKind) => Sink) { await Promise.all(this.list.map(([k, t]) => t.prepare(sink(k)))); }
   start() { this.clock.start(); for (const [, t] of this.list) t.start(this.clock); }
   get error() { for (const [, t] of this.list) if (t.error) return t.error; return null; }
-  async stop(): Promise<{ ms: number; src: Partial<Record<SourceKind, Source>> }> { this.clock.pause(); const ms = Math.round(this.clock.at()), src: Partial<Record<SourceKind, Source>> = {}; for (const [k, t] of this.list) { src[k] = await t.stop(ms); t.close(); } return { ms, src }; }
+  /** Une piste qui ne peut pas être refermée ne fait pas perdre les autres : son nom est rendu dans `bad`. */
+  async stop(): Promise<{ ms: number; src: Partial<Record<SourceKind, Source>>; bad: Partial<Record<SourceKind, unknown>> }> { const bad: Partial<Record<SourceKind, unknown>> = {}; this.clock.pause(); const ms = Math.round(this.clock.at()), src: Partial<Record<SourceKind, Source>> = {}; for (const [k, t] of this.list) { try { src[k] = await t.stop(ms); } catch (e) { bad[k] = e; } t.close(); } return { ms, src, bad }; }
   close() { for (const [, t] of this.list) t.close(); }
 }

@@ -33,7 +33,7 @@ public sealed class NarrationStore
     public string CameraDone(string ext)
     {
         var f = CameraTemp(ext); string h; using (var s = File.OpenRead(f)) { if (s.Length < 100) throw new InvalidDataException("vidéo vide"); h = System.Convert.ToHexString(SHA256.HashData(s))[..16].ToLowerInvariant(); }
-        var name = "intervenant-" + h + ext; File.Move(f, Path.Combine(ContentDir, "media", name), true); return "media/" + name;
+        var name = "intervenant-" + h + ext; Loriot.Project.SafeFile.Move(f, Path.Combine(ContentDir, "media", name)); return "media/" + name;
     }
 
     /// <summary>Écrit le fichier puis retire les pistes calculées devenues inutiles ; les enregistrements sources ne sont jamais supprimés.</summary>

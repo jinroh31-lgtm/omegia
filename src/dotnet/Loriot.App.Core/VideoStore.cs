@@ -25,7 +25,7 @@ public sealed class VideoStore
 
     public void Append(string k, byte[] data, string log)
     {
-        Directory.CreateDirectory(Media); var p = Part(k); using (var s = new FileStream(p, FileMode.Append)) s.Write(data); if (Tracks.Contains(k)) File.AppendAllText(Part(k, ".log"), log);
+        Directory.CreateDirectory(Media); var p = Part(k); SafeFile.Retry(() => { using var s = new FileStream(p, FileMode.Append, FileAccess.Write, FileShare.Read); s.Write(data); }); if (Tracks.Contains(k)) SafeFile.Retry(() => File.AppendAllText(Part(k, ".log"), log));
     }
     /// <summary>En-tête puis données ; `size` : octets à garder (capture interrompue). Rend le chemin du fichier fini.</summary>
     public string Finish(string k, byte[] head, long? size = null, string? to = null)
@@ -34,10 +34,10 @@ public sealed class VideoStore
         var file = to ?? Path.Combine(Media, k == "slide" ? "diapositive.mp4" : $"{k}-{DateTime.UtcNow.Ticks:x}{(k is "mic" or "sys" or "voice" ? ".m4a" : ".mp4")}"); var tmp = file + ".tmp";
         try
         {
-            using (var o = new FileStream(tmp, FileMode.Create)) { o.Write(head); using var i = File.OpenRead(part); if (size is { } n) { var buf = new byte[1 << 20]; while (n > 0) { var r = i.Read(buf, 0, (int)Math.Min(buf.Length, n)); if (r <= 0) break; o.Write(buf, 0, r); n -= r; } } else i.CopyTo(o, 1 << 20); }
-            File.Move(tmp, file, true);
+            using (var o = new FileStream(tmp, FileMode.Create)) { o.Write(head); using var i = SafeFile.Retry(() => new FileStream(part, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)); if (size is { } n) { var buf = new byte[1 << 20]; while (n > 0) { var r = i.Read(buf, 0, (int)Math.Min(buf.Length, n)); if (r <= 0) break; o.Write(buf, 0, r); n -= r; } } else i.CopyTo(o, 1 << 20); }
+            SafeFile.Move(tmp, file);   // l'antivirus ouvre une vidéo dès qu'elle paraît : un refus passager n'arrête pas la prise
         }
-        catch { try { File.Delete(tmp); } catch (IOException) { } throw; }
+        catch { try { File.Delete(tmp); } catch (IOException) { } catch (UnauthorizedAccessException) { } throw; }
         Drop(new[] { k }); return file;
     }
     public static string Ref(string file) => "media/" + Path.GetFileName(file);
@@ -51,7 +51,7 @@ public sealed class VideoStore
     public string Import(string file, string kind)
     {
         var ext = Path.GetExtension(file).ToLowerInvariant(); if (!Extensions(kind).Contains(ext)) throw new InvalidDataException("type de fichier non pris en charge"); string hash; using (var s = File.OpenRead(file)) hash = System.Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(s))[..16].ToLowerInvariant();
-        Directory.CreateDirectory(Media); var to = Path.Combine(Media, "ajout-" + hash + ext); if (!File.Exists(to)) { var tmp = to + ".tmp"; File.Copy(file, tmp, true); File.Move(tmp, to, true); } return Ref(to);
+        Directory.CreateDirectory(Media); var to = Path.Combine(Media, "ajout-" + hash + ext); if (!File.Exists(to)) { var tmp = to + ".tmp"; File.Copy(file, tmp, true); SafeFile.Move(tmp, to); } return Ref(to);
     }
 
     public void Save(JsonObject f)

@@ -155,6 +155,8 @@ internal sealed class WebWindow : ToolWindow
     private readonly List<JsonObject> _early = new();
     private bool _ready;
     public event Action<JsonObject>? Message;
+    /// <summary>La page ne répond plus ou s'est arrêtée ; sans abonné, elle est simplement rechargée.</summary>
+    public event Action? Crashed;
 
     public WebWindow(Strings s, string title, string path, string? moduleDir, double w = 1180, double h = 780) : base(s, title, w, h)
     {
@@ -208,7 +210,7 @@ internal sealed class WebWindow : ToolWindow
         // aperçu en plein écran : la fenêtre suit, puis retrouve sa taille
         (WindowStyle, WindowState, ResizeMode)? was = null; core.ContainsFullScreenElementChanged += (_, _) => { if (core.ContainsFullScreenElement) { was ??= (WindowStyle, WindowState, ResizeMode); WindowState = WindowState.Normal; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; WindowState = WindowState.Maximized; } else if (was is { } x) { was = null; WindowState = WindowState.Normal; WindowStyle = x.Item1; ResizeMode = x.Item3; WindowState = x.Item2; } };
         core.PermissionRequested += (_, e) => { e.Handled = true; e.State = (e.PermissionKind == CoreWebView2PermissionKind.Microphone && (e.IsUserInitiated || DateTime.UtcNow < _micUntil) || e.PermissionKind == CoreWebView2PermissionKind.Camera && _path.StartsWith("/ui/narration.", StringComparison.Ordinal) || e.PermissionKind is CoreWebView2PermissionKind.Camera or CoreWebView2PermissionKind.Microphone && _path.StartsWith("/ui/video.", StringComparison.Ordinal)) && e.Uri.StartsWith(LocalRouter.Origin + "/", StringComparison.Ordinal) && (_path.StartsWith("/ui/quiz.", StringComparison.Ordinal) || _path.StartsWith("/ui/narration.", StringComparison.Ordinal) || _path.StartsWith("/ui/video.", StringComparison.Ordinal)) ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny; };
-        core.ProcessFailed += (_, e) => { Log.Write("webview2 : processus " + e.ProcessFailedKind); _ready = false; if (e.ProcessFailedKind != CoreWebView2ProcessFailedKind.BrowserProcessExited) core.Reload(); };
+        core.ProcessFailed += (_, e) => { Log.Write("webview2 : processus " + e.ProcessFailedKind); if (e.ProcessFailedKind is CoreWebView2ProcessFailedKind.GpuProcessExited or CoreWebView2ProcessFailedKind.UtilityProcessExited or CoreWebView2ProcessFailedKind.FrameRenderProcessExited) return; _ready = false; if (Crashed != null) { Dispatcher.InvokeAsync(() => Crashed?.Invoke()); return; } if (e.ProcessFailedKind != CoreWebView2ProcessFailedKind.BrowserProcessExited) core.Reload(); };
         core.Navigate(LocalRouter.Origin + _path);
     }
 

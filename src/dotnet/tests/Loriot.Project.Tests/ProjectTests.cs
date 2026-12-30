@@ -355,4 +355,15 @@ public class ProjectTests
         Assert.Equal(new[] { "s3", "s1" }, d.Slides.Select(k => k.Key));
         Assert.True((bool)d.Root["ext"]!["orphanSlides"]!["s2"]!["locked"]!);
     }
+
+    [Fact]
+    public void Fichier_tenu_par_un_autre_programme_un_instant()
+    {
+        var n = 0; Assert.Equal(7, SafeFile.Retry(() => ++n < 4 ? throw new UnauthorizedAccessException() : 7)); Assert.Equal(4, n);
+        n = 0; Assert.Throws<UnauthorizedAccessException>(() => SafeFile.Retry(() => { n++; throw new UnauthorizedAccessException(); }, 120)); Assert.True(n > 1);
+        n = 0; Assert.Throws<FileNotFoundException>(() => SafeFile.Retry(() => { n++; throw new FileNotFoundException(); })); Assert.Equal(1, n);
+        n = 0; Assert.Throws<IOException>(() => SafeFile.Retry(() => { n++; throw new IOException("disque plein", unchecked((int)0x80070070)); })); Assert.Equal(1, n);
+        n = 0; SafeFile.Retry(() => { if (++n < 3) throw new IOException("pris", unchecked((int)0x80070020)); }); Assert.Equal(3, n);
+        var d = Directory.CreateTempSubdirectory().FullName; var a = Path.Combine(d, "a.tmp"); var b = Path.Combine(d, "b.mp4"); File.WriteAllText(a, "x"); File.WriteAllText(b, "ancien"); SafeFile.Move(a, b); Assert.Equal("x", File.ReadAllText(b)); Assert.False(File.Exists(a)); Directory.Delete(d, true);
+    }
 }
