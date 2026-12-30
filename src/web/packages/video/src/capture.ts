@@ -22,14 +22,20 @@ export class VideoTap {
   async stop(ms: number): Promise<Source> { window.clearInterval(this.beat); const o = this.out!; this.out = null; await o.end(ms); return { ref: await this.store.done([o.track]), ms: o.track.endMs, off: 0, w: this.w, h: this.h }; }
   close() { window.clearInterval(this.beat); void this.reader.cancel().catch(() => undefined); this.last?.close(); this.last = null; this.track.stop(); }
 }
+/** Instant de captation d'un paquet de son, dans le temps de la page. L'horodatage de la source avance régulièrement ; le plus petit retard constaté donne le décalage entre les deux horloges. */
+export class Placer {
+  private lead = Infinity; private last = -Infinity;
+  /** `stamp` : horodatage du début du paquet ; `now` : heure de lecture ; `ms` : durée du paquet. */
+  at(stamp: number, now: number, ms: number): number { if (stamp < this.last - 1000 || stamp > this.last + 5000) this.lead = Infinity; this.last = stamp; this.lead = Math.min(this.lead, now - ms - stamp); return stamp + this.lead; }
+}
 export class AudioTap {
-  level = 0; muted = false; private out: AudioOut | null = null; private store!: Store; private beat = 0; private reader: ReadableStreamDefaultReader<AudioData>; private clock: Clock | null = null; private rate = 0; private ch = 1; dead = false;
+  level = 0; muted = false; private out: AudioOut | null = null; private store!: Store; private beat = 0; private reader: ReadableStreamDefaultReader<AudioData>; private clock: Clock | null = null; private rate = 0; private ch = 1; private place = new Placer(); dead = false; /** le son est arrivé au moins une fois (un micro coupé par Windows n'envoie que des zéros) */ heard = false;
   constructor(readonly track: MediaStreamTrack, private stereo = false) { this.reader = new MediaStreamTrackProcessor<AudioData>({ track }).readable.getReader(); void this.loop(); }
   private async loop() {
-    for (;;) { const r = await this.reader.read().catch(() => ({ done: true, value: undefined })); if (r.done || !r.value) { this.dead = true; return; } const d = r.value, n = d.numberOfFrames, C = d.numberOfChannels, planes: Float32Array[] = []; for (let c = 0; c < C; c++) { const p = new Float32Array(n); d.copyTo(p, { planeIndex: c, format: 'f32-planar' }); planes.push(p); } this.rate = d.sampleRate; d.close();
-      let pk = 0; for (const p of planes) for (let i = 0; i < n; i += 4) pk = Math.max(pk, Math.abs(p[i])); this.level = Math.max(pk, this.level * 0.85); if (!this.out || !this.clock?.running) continue;
-      // Le compte d'échantillons suit l'horloge : un silence comble ce que la source n'a pas envoyé.
-      const want = Math.round((this.clock.at() * this.rate) / 1000) - n, gap = want - this.out.count; if (gap > this.rate * 0.06) this.quiet(gap); else if (gap < -this.rate * 0.2) continue;
+    for (;;) { const r = await this.reader.read().catch(() => ({ done: true, value: undefined })); if (r.done || !r.value) { this.dead = true; return; } const d = r.value, n = d.numberOfFrames, C = d.numberOfChannels, planes: Float32Array[] = []; for (let c = 0; c < C; c++) { const p = new Float32Array(n); d.copyTo(p, { planeIndex: c, format: 'f32-planar' }); planes.push(p); } this.rate = d.sampleRate; const born = this.place.at(d.timestamp / 1000, performance.now(), (n * 1000) / d.sampleRate); d.close();
+      let pk = 0; for (const p of planes) for (let i = 0; i < n; i += 4) pk = Math.max(pk, Math.abs(p[i])); this.level = Math.max(pk, this.level * 0.85); if (pk > 5e-4) this.heard = true; if (!this.out || !this.clock?.running) continue;
+      // Le compte d'échantillons suit l'instant où le son a été capté, pas celui où la page le lit : un retard de la page ne troue plus la voix.
+      const want = Math.round((this.clock.at(born) * this.rate) / 1000), gap = want - this.out.count; if (gap > this.rate * 0.06) this.quiet(gap); else if (gap < -this.rate * 0.2) continue;
       const mix = this.stereo ? [planes[0], planes[1] ?? planes[0]] : [C > 1 ? planes[0].map((v, i) => (v + planes[1][i]) / 2) : planes[0]]; this.out.add(this.muted ? mix.map(p => p.fill(0)) : mix); }
   }
   private quiet(n: number) { for (let k = n; k > 0; k -= 4800) this.out!.add(Array.from({ length: this.ch }, () => new Float32Array(Math.min(4800, k)))); }

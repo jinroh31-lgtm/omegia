@@ -113,8 +113,8 @@ namespace Loriot.AddIn
             C("cmdSkin", "grpVerify", "paint-brush-broad", "Habillage", "Player skin", "B", lot: 8, tipFr: "Couleurs, logo et disposition du lecteur autour des diapositives", tipEn: "Colours, logo and layout of the player around the slides"),
 
             C("cmdPublish", "grpPublish", "paper-plane-tilt", "Publier", "Publish", "P", large: true),
-            C("cmdCourseVideo", "grpPublish", "record", "Cours en vidéo", "Course as video", "1", lot: 6, tipFr: "Enregistrer tout le cours, narration et animations comprises, dans un fichier MP4", tipEn: "Save the whole course, narration and animations included, to an MP4 file"),
-            C("cmdTranslate", "grpPublish", "globe-simple", "Traduire", "Translate", "3", lot: 7, tipFr: "Exporter tous les textes du cours pour les faire traduire, puis créer le cours dans l'autre langue", tipEn: "Export all the texts of the course for translation, then create the course in the other language"),
+            C("cmdCourseVideo", "grpPublish", "film", "Cours en vidéo", "Course as video", "1", lot: 6, tipFr: "Enregistrer tout le cours, narration et animations comprises, dans un fichier MP4", tipEn: "Save the whole course, narration and animations included, to an MP4 file"),
+            C("cmdTranslate", "grpPublish", "translate", "Traduire", "Translate", "3", lot: 7, tipFr: "Exporter tous les textes du cours pour les faire traduire, puis créer le cours dans l'autre langue", tipEn: "Export all the texts of the course for translation, then create the course in the other language"),
             C("cmdAssistant", "grpAi", "sparkle", "Assistant", "Assistant", "S", large: true, lot: 8, tipFr: "Brouillon de cours et aide à la rédaction, avec le moteur d'IA de votre choix ; aucun par défaut", tipEn: "Course draft and writing help, with the AI engine of your choice; none by default"),
         };
 

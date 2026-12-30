@@ -3,7 +3,7 @@ import { AudioOut, Store, videoConfig, VideoOut, type Sink } from './codec';
 import { demux, type Demuxed, type Read } from './mp4';
 import { blend, edgeVeil, paint, paintHold, veil, type Pic } from './paint';
 import { mixDown, weave, type Part } from './sound';
-import { at, gainOf, lengthOf, liftOf, outCues, plan, shown, type VideoFile } from './types';
+import { at, gainOf, lengthOf, liftOf, outCues, plan, shown, voiceLift, type VideoFile } from './types';
 
 /** Images d'un fichier dans l'ordre du temps : décodage au plus juste, reprise à l'image clé après une coupe. */
 export class Frames {
@@ -26,6 +26,14 @@ export class Frames {
 
 export interface RenderOptions { height?: number; fps?: number; quality?: number; signal?: AbortSignal; progress?: (p: number) => void }
 export interface Media { read(ref: string): Read; sound(ref: string, rate: number): Promise<Float32Array[] | null>; image?(ref: string): Promise<Pic | null> }
+/** Sources sonores d'une vidéo, prêtes à mélanger : l'export et l'écoute du montage passent par là, on entend donc ce qui sera produit. `soft` : une source illisible est laissée de côté. */
+export async function soundOf(f: VideoFile, media: Pick<Media, 'sound'>, R: number, soft = false) {
+  const parts: Part[] = [], get = async (ref: string, name = 'son') => { const d = await media.sound(ref, R); if (!d?.length && !soft) throw new Error(name); return d?.length ? d : null; }, lift = (s: 'mic' | 'sys', d: Float32Array[]) => (f.src[s]!.lift === undefined ? f.vol[s] * (s === 'sys' ? liftOf(d) : voiceLift(d, R)) : gainOf(f, s));
+  if (f.patches.length && f.vol.mic > 0) { const d = f.src.mic ? await get(f.src.mic.ref) : null, l = []; for (const p of f.patches) { const x = await get(p.ref); if (x) l.push({ ...p, data: x }); } const off = f.src.mic?.off ?? 0; parts.push({ data: weave(d, off, l, R, f.ms), gain: d ? lift('mic', d) : f.vol.mic, off }); }
+  for (const s of ['mic', 'sys'] as const) if (f.src[s] && !(s === 'mic' && f.patches.length) && f.vol[s] > 0) { const d = await get(f.src[s]!.ref); if (d) parts.push({ data: d, gain: lift(s, d), off: f.src[s]!.off }); }
+  const holds = new Map<string, Float32Array[]>(), sounds = new Map<string, Float32Array[]>(); for (const h of f.holds) if (h.kind === 'clip' && h.ref && h.vol !== 0) { const d = await media.sound(h.ref, R); if (d?.length) holds.set(h.id, d); } for (const x of f.sounds) { const d = await get(x.ref, x.name); if (d) sounds.set(x.id, d); }
+  return { parts, holds, sounds };
+}
 export async function render(file: VideoFile, media: Media, sink: Sink, o: RenderOptions = {}): Promise<{ ref: string; w: number; h: number; ms: number; frames: number }> {
   const f = shown(file), fps = o.fps ?? 30, k = o.height && o.height < f.h ? o.height / f.h : 1, w = Math.round(f.w * k) & ~1, h = Math.round(f.h * k) & ~1, P = plan(f), ms = lengthOf(P), N = Math.max(1, Math.round((ms * fps) / 1000)), stop = () => { if (o.signal?.aborted) throw new DOMException('abandon', 'AbortError'); };
   const cfg = await videoConfig(w, h, { live: false, q: o.quality ?? 1, fps }); if (!cfg) throw new Error('h264'); const store = new Store(sink, 4_000_000), v = new VideoOut(store, cfg), R = 48000, open = async (s: 'screen' | 'cam') => (f.src[s] ? Frames.open(media.read(f.src[s]!.ref)) : null), scr = await open('screen'), cam = f.cam.on || !f.src.screen ? await open('cam') : null; if (f.src.screen && !scr) throw new Error('source');
@@ -33,9 +41,7 @@ export async function render(file: VideoFile, media: Media, sink: Sink, o: Rende
   const pics = new Map<string, Pic>(), clips = new Map<string, Frames>();
   try {
     // son d'abord : une source illisible se voit tout de suite
-    const parts: Part[] = []; if (f.patches.length && f.vol.mic > 0) { const d = f.src.mic ? await media.sound(f.src.mic.ref, R) : null, l = []; if (f.src.mic && !d) throw new Error('son'); for (const p of f.patches) { const x = await media.sound(p.ref, R); if (!x) throw new Error('son'); l.push({ ...p, data: x }); } const off = f.src.mic?.off ?? 0; parts.push({ data: weave(d, off, l, R, f.ms), gain: f.vol.mic, off }); }
-    for (const s of ['mic', 'sys'] as const) if (f.src[s] && !(s === 'mic' && f.patches.length) && f.vol[s] > 0) { const d = await media.sound(f.src[s]!.ref, R); if (!d) throw new Error('son'); parts.push({ data: d, gain: s === 'sys' && f.src.sys!.lift === undefined ? f.vol.sys * liftOf(d) : gainOf(f, s), off: f.src[s]!.off }); }
-    const holds = new Map<string, Float32Array[]>(), sounds = new Map<string, Float32Array[]>(); for (const h of f.holds) if (h.kind === 'clip' && h.ref && h.vol !== 0) { const d = await media.sound(h.ref, R); if (d?.length) holds.set(h.id, d); } for (const x of f.sounds) { const d = await media.sound(x.ref, R); if (!d) throw new Error(x.name); sounds.set(x.id, d); }
+    const { parts, holds, sounds } = await soundOf(f, media, R);
     for (const r of new Set([...f.notes, ...f.holds].filter(x => x.kind === 'image' && x.ref).map(x => x.ref!))) { const p = await media.image?.(r); if (!p) throw new Error(r); pics.set(r, p); } for (const h of f.holds) if (h.kind === 'clip' && h.ref && !clips.has(h.ref)) { const c = await Frames.open(media.read(h.ref)); if (!c) throw new Error(h.name ?? h.ref); clips.set(h.ref, c); }
     let a: AudioOut | null = null, mix: Float32Array[] = [], fed = 0; if (parts.length || holds.size || sounds.size) { a = new AudioOut(store); if (!(await a.open(R, 2, 160000))) throw new Error('aac'); mix = mixDown(f, parts, R, { holds, sounds }); }
     const cues = f.burn ? outCues(f) : [], images = (r: string) => pics.get(r) ?? null; let seg = -1, prev: OffscreenCanvas | null = null;

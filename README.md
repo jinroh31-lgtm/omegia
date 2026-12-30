@@ -44,6 +44,7 @@ L'interface, le cours et le guide existent en français et en anglais : Omegia s
 
 | | |
 |---|---|
+| ![Onglet Omegia](docs/captures/onglet.png) | ![Montage vidéo](docs/captures/montage.png) |
 | ![Parcours](docs/captures/parcours.png) | ![Règles](docs/captures/logique-regles.png) |
 | ![Dialogue](docs/captures/dlg.png) | ![Livre](docs/captures/livre-tourne.png) |
 | ![Relecture](docs/captures/relecture.png) | ![Habillage](docs/captures/habillage-editeur.png) |
@@ -58,7 +59,7 @@ Omegia n'envoie aucune statistique. Il n'utilise le réseau que pour ce que vous
 
 ## État du projet
 
-Version 1.2.0 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
+Version 1.3.0 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
 
 **Essayé sur de vraies plateformes :** Moodle 5.2 avec un compte d'étudiant (SCORM 1.2, SCORM 2004 2e, 3e et 4e éditions, AICC, H5P : ouverture, reprise, réponses, note, achèvement) ; base de suivi xAPI de référence de l'ADL (reprise, réponses, réussite, fermeture).
 

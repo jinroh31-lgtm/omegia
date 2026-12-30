@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'; import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { addCut, courseAt, CourseMix, demux, emptyVideo, gainOf, inkOn, kept, liftOf, mixDown, mp4Head, normalize, notesOf, guard, outCues, outMs, plan, setCrop, shown, weave, recover, restore, setSpeed, skip, toOut, toSrc, toVtt, viewAt, type AudioTrack, type VideoTrack } from '../src';
+import { pieceAt, Placer, voiceLift, addCut, courseAt, CourseMix, demux, emptyVideo, gainOf, inkOn, kept, liftOf, mixDown, mp4Head, normalize, notesOf, guard, outCues, outMs, plan, setCrop, shown, weave, recover, restore, setSpeed, skip, toOut, toSrc, toVtt, viewAt, type AudioTrack, type VideoTrack } from '../src';
 const cam = readFileSync(resolve(__dirname, '../../../fixtures/video/screen.mp4')), read = (b: Uint8Array) => async (a: number, e: number) => new Uint8Array(b.slice(a, e)), dir = mkdtempSync(join(tmpdir(), 'mp4-'));
 const probe = (f: string, ...a: string[]) => execFileSync('ffprobe', ['-v', 'error', ...a, '-of', 'json', f], { encoding: 'utf8' });
 describe('MP4', () => {
@@ -74,4 +74,9 @@ describe('montage', () => {
     const v = normalize({ id: 'h', ms: 4000, holds: [{ id: 'k', t: 2000, ms: 3000, kind: 'image', ref: 'a.png', cues: [{ id: 'q', t: 500, ms: 9000, text: 'Ici' }] }], cues: [{ id: 'c', t: 3000, ms: 500, text: 'Après' }] }); expect(outCues(v)).toEqual([{ start: 2500, end: 5000, text: 'Ici' }, { start: 6000, end: 6500, text: 'Après' }]);
   });
   it('texte lisible sur toute couleur', () => { expect(inkOn('#006a67')).toBe('#ffffff'); expect(inkOn('#ffd900')).toBe('#101a1c'); expect(emptyVideo('a', 'b').cuts).toEqual([]); });
+});
+describe('1.3 : son et découpe', () => {
+  it('F-109 : la voix captée est placée à son heure même si la page la lit en retard', () => { const p = new Placer(); const late = [0, 0, 0, 140, 130, 120, 0]; const at = late.map((d, i) => p.at(5000 + i * 10, 1010 + i * 10 + d, 10)); at.forEach((x, i) => expect(x).toBeCloseTo(1000 + i * 10, 5)); });
+  it('F-109 : voix basse remontée, choc isolé ignoré, silence et bon niveau inchangés', () => { const R = 8000, talk = (g: number) => Float32Array.from({ length: R * 4 }, (_, i) => (i % R < R * 0.6 ? g * Math.sin(i / 3) : g * 0.01)), a = talk(0.05); a[100] = 0.9; expect(voiceLift([a], R)).toBeCloseTo(8, 0); expect(voiceLift([talk(0.5)], R)).toBe(1); expect(voiceLift([new Float32Array(R)], R)).toBe(1); });
+  it('F-112 : morceau sous la tête de lecture, repères gardés dans le projet', () => { const f = normalize({ ...emptyVideo('a', 'b'), ms: 10000, splits: [3000, 6000, 3000, NaN, 99999], cuts: [[7000, 8000]] }); expect(f.splits).toEqual([3000, 6000]); expect([pieceAt(f, 100), pieceAt(f, 3000), pieceAt(f, 6500), pieceAt(f, 7500), pieceAt(f, 9000)]).toEqual([[0, 3000], [3000, 6000], [6000, 7000], null, [8000, 10000]]); });
 });

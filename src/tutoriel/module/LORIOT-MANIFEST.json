@@ -79,7 +79,7 @@
     },
     {
       "path": "data/s/s260.js",
-      "sha256": "e1f7a7b7c548e6f5bb195f996008895df69e38d4c17ff385159cfc1f07a5e2c4",
+      "sha256": "07b8b6de00a3678873b043e3d68791f29844f6a58b2731105f3dcc68a6a54e93",
       "size": 16676
     },
     {
@@ -99,7 +99,7 @@
     },
     {
       "path": "data/s/s264.js",
-      "sha256": "39828606e45301e270aeedb8627a67d6782ab83fee9bcab16d673e64c440401d",
+      "sha256": "66f5e61fec0a750d77a51a5870b19005089375fe02395c555e529f8807543773",
       "size": 74073
     },
     {
@@ -148,14 +148,14 @@
       "size": 609351
     },
     {
-      "path": "m/i/1278a686ec23.png",
-      "sha256": "1278a686ec23a9ebf00c5a5f74a9383a71ac489462f3fec5ad61d8433716bb6d",
-      "size": 92212
+      "path": "m/i/429a3881689d.png",
+      "sha256": "429a3881689d3cb9557f93db860ef98883d22e232746e6638e60e4ba7f19ff10",
+      "size": 92170
     },
     {
-      "path": "m/i/6eec2cb860b5.png",
-      "sha256": "6eec2cb860b534e7fcee4d7c7486c0e858944384cd547a50fe118df7acf7efd7",
-      "size": 76831
+      "path": "m/i/7da9519bbf49.png",
+      "sha256": "7da9519bbf4980dc2d45fb55ab4add20b476bc1c841abb224965fd6feadfd5ee",
+      "size": 76855
     },
     {
       "path": "m/i/f7c8530b64ed.png",
@@ -164,43 +164,43 @@
     },
     {
       "path": "media/groupe-activities.png",
-      "sha256": "b35dd435ad0f5b9da7c255b2cfd99100db22943a49cde645d2370872f0c8e5bf",
-      "size": 18498
+      "sha256": "f1961167b7670fb6fcac29ba080024f023466cea469b08c6097219885498949a",
+      "size": 20256
     },
     {
       "path": "media/groupe-ai.png",
-      "sha256": "538f2d830bc24799c73da30f3684902bb2446a4d204d084c7124d7b06896e2e6",
-      "size": 3321
+      "sha256": "9fc2162db00e8fdefd0f76b268e36427b265eb056cd3b7de5513965e6115f65d",
+      "size": 3066
     },
     {
       "path": "media/groupe-navigation.png",
-      "sha256": "dba8e27a0772023aff52be8412a71d413c49a9e6041c7c44fc298cd811152066",
-      "size": 17851
+      "sha256": "ad33c7b14035099578ac8ea21d9751774306538848f9520666bf6800b9900fde",
+      "size": 19548
     },
     {
       "path": "media/groupe-publish.png",
-      "sha256": "d638af47611ba2626b578d9191b39c6850aa0ffa6953d1b90eea5ac264a1e9d9",
-      "size": 8061
+      "sha256": "6c45f56a6a24e8d6052d12b18ca4a983d1efec9d65702caa1d555c9f89e47462",
+      "size": 7955
     },
     {
       "path": "media/groupe-start.png",
-      "sha256": "8378c775d41253e34a6da5abeb1da47e7fd64effcc52f0ada6bf4349fb198ac5",
-      "size": 7552
+      "sha256": "9aa410f1cb897d19dc41caf643feafa8049487d7f379f9fae517e6bc10d99bf1",
+      "size": 8385
     },
     {
       "path": "media/groupe-verify.png",
-      "sha256": "05643b65d4b9e3468b258aff904b5608c3d49279965dcdf74e1aabf609b979e2",
-      "size": 14393
+      "sha256": "10befce2b25f78a3454b1e01a44a1ad9242bd1ed29174e08f4fdcb20c30e3b24",
+      "size": 16115
     },
     {
       "path": "media/groupe-voice.png",
-      "sha256": "64b4bd8424a80c63173dc5c108958f924066bdef94e7f37bc69882df160db95d",
-      "size": 9254
+      "sha256": "1e752e88f33f00fc3855fa9dea650e4b641b1bb080fc5b54811101395ede8a0f",
+      "size": 10597
     },
     {
       "path": "media/ruban-replie.png",
-      "sha256": "4f7aa8fd831bb9bd6a0bdf3e1684d8fdf23d117b3e9d61280ad4180829ec0eac",
-      "size": 80757
+      "sha256": "5ee215fa7ca92e7b7e180a3a26e15ecf3b9921bd5c21fea0902180da733bf8cf",
+      "size": 87783
     }
   ]
 }

@@ -1,7 +1,7 @@
 // Projet vidéo (lot L6) : une capture, ses pistes séparées et les réglages rejoués à l'export. Les fichiers d'origine ne sont jamais modifiés.
 export type Range = [number, number];
 /** `off` : retard de la piste sur le début de la capture, en ms. */
-export interface Source { ref: string; ms: number; off: number; w?: number; h?: number; /** remontée automatique du niveau (facteur), pour le son de l'ordinateur */ lift?: number }
+export interface Source { ref: string; ms: number; off: number; w?: number; h?: number; /** remontée automatique du niveau (facteur) */ lift?: number }
 export type SourceKind = 'screen' | 'cam' | 'mic' | 'sys';
 /** Dessins posés sur l'image. Positions en fraction de l'image filmée : ils suivent les zooms. */
 export type NoteKind = 'click' | 'key' | 'text' | 'arrow' | 'box' | 'oval' | 'spot' | 'blur' | 'image';
@@ -22,7 +22,7 @@ export interface Cue { id: string; t: number; ms: number; text: string }
 export interface Sound { id: string; t: number; ms: number; ref: string; name: string; vol: number }
 export interface VideoFile {
   format: 'omegia.video'; version: 1; id: string; title: string; w: number; h: number; ms: number;
-  src: Partial<Record<SourceKind, Source>>; cuts: Range[]; notes: Note[]; zooms: Zoom[]; holds: Hold[]; speeds: Speed[]; cues: Cue[]; sounds: Sound[];
+  src: Partial<Record<SourceKind, Source>>; cuts: Range[]; notes: Note[]; zooms: Zoom[]; holds: Hold[]; speeds: Speed[]; cues: Cue[]; sounds: Sound[]; /** repères de découpe : ils ne changent rien à la vidéo, ils délimitent les morceaux à couper */ splits?: number[];
   /** transition de toutes les coupes, et exceptions repérées par un instant du passage coupé */ join: Trans; joins: (Trans & { t: number })[]; fade: { in: number; out: number }; burn: boolean;
   /** image filmée rognée (les annotations restent en fraction de l'image rognée) */ crop: Crop | null; patches: Patch[]; /** pistes masquées : exclues de la vidéo */ off: Lane[]; /** pistes verrouillées */ lock: Lane[];
   cam: { on: boolean; x: number; y: number; w: number; shape: 'rect' | 'round'; turn: number }; show: { clicks: boolean; keys: boolean }; color: string; vol: { mic: number; sys: number };
@@ -92,13 +92,21 @@ export function guard(f: VideoFile, was: VideoFile): boolean {
 export function normalize(x: Partial<VideoFile>): VideoFile {
   const d = emptyVideo(x.id ?? 'v', x.title ?? ''), f: VideoFile = { ...d, ...x, cam: { ...d.cam, ...x.cam }, show: { ...d.show, ...x.show }, vol: { ...d.vol, ...x.vol }, src: { ...x.src } }; f.w = clamp(f.w, 16, 8192, 1280); f.h = clamp(f.h, 16, 8192, 720); f.ms = clamp(f.ms, 0, 864e5, 0); f.cuts = merge((x.cuts ?? []).filter(c => Array.isArray(c) && c.every(Number.isFinite)), f.ms); const ok = <T extends { t: number }>(l?: T[]) => (Array.isArray(l) ? l : []).filter(n => n && Number.isFinite(n.t)); f.notes = ok(x.notes).map(n => ({ ...n, ms: clamp(n.ms, 100, 864e5, 1500), text: String(n.text ?? '') }));
   f.zooms = ok(x.zooms).map(z => ({ ...z, ms: clamp(z.ms, 300, 864e5, 3000), k: clamp(z.k, 1.1, 8, 2), x: clamp(z.x, 0, 1, 0.5), y: clamp(z.y, 0, 1, 0.5) })); f.holds = ok(x.holds).map(h => ({ ...h, ms: clamp(h.ms, 100, 36e5, 2000), ...(h.crop ? { crop: cropOf(h.crop) ?? undefined } : {}), ...(h.turn ? { turn: turnOf(h.turn) } : {}), ...(h.cues ? { cues: ok(h.cues).map(c => ({ ...c, ms: clamp(c.ms, 100, 6e5, 2000), text: String(c.text ?? '') })) } : {}) })); f.crop = cropOf(x.crop); f.patches = ok(x.patches).filter(p => p.ref && p.ms > 0); const tr = (l?: Lane[]) => (Array.isArray(l) ? LANES.filter(t => l.includes(t)) : []); f.off = tr(x.off); f.lock = tr(x.lock); f.cam.turn = turnOf(f.cam.turn); f.speeds = (Array.isArray(x.speeds) ? x.speeds : []).filter(v => v && v.b > v.a).map(v => ({ ...v, k: clamp(v.k, 0.25, 8, 1) })); f.cues = ok(x.cues).map(c => ({ ...c, ms: clamp(c.ms, 100, 6e5, 2000), text: String(c.text ?? '') })).sort((a, b) => a.t - b.t); f.sounds = ok(x.sounds).map(s => ({ ...s, vol: clamp(s.vol, 0, 3, 1) }));
-  f.join = { ...d.join, ...x.join }; f.joins = ok(x.joins); f.fade = { ...d.fade, ...x.fade }; f.burn = x.burn !== false; f.cam.w = clamp(f.cam.w, 0.08, 0.6, 0.22); f.vol = { mic: clamp(f.vol.mic, 0, 3, 1), sys: clamp(f.vol.sys, 0, 3, 0.8) }; if (!/^#[0-9a-f]{6}$/i.test(f.color)) f.color = d.color; return f;
+  const sp = (Array.isArray(x.splits) ? x.splits : []).filter(t => Number.isFinite(t) && t > 0 && t < f.ms).map(Math.round); if (sp.length) f.splits = [...new Set(sp)].sort((a, b) => a - b); else delete f.splits; f.join = { ...d.join, ...x.join }; f.joins = ok(x.joins); f.fade = { ...d.fade, ...x.fade }; f.burn = x.burn !== false; f.cam.w = clamp(f.cam.w, 0.08, 0.6, 0.22); f.vol = { mic: clamp(f.vol.mic, 0, 3, 1), sys: clamp(f.vol.sys, 0, 3, 0.8) }; if (!/^#[0-9a-f]{6}$/i.test(f.color)) f.color = d.color; return f;
 }
 
 /** Windows livre le son de l'ordinateur après son réglage de volume : à 10 %, il est presque muet. Facteur qui le ramène vers -6 dB (1 : niveau déjà bon, ou silence). */
 export function liftOf(data: Float32Array[]): number { let m = 0; for (const c of data) for (let i = 0; i < c.length; i++) { const a = Math.abs(c[i]); if (a > m) m = a; } return m < 3e-4 || m >= 0.25 ? 1 : Math.min(200, 0.5 / m); }
 /** Volume réel d'une piste sonore : réglage de l'auteur et remontée automatique. */
-export const gainOf = (f: VideoFile, k: 'mic' | 'sys') => f.vol[k] * (k === 'sys' ? Math.min(200, Math.max(1, Number(f.src.sys?.lift) || 1)) : 1);
+export const gainOf = (f: VideoFile, k: 'mic' | 'sys') => f.vol[k] * Math.min(k === 'sys' ? 200 : 12, Math.max(1, Number(f.src[k]?.lift) || 1));
+/** Remontée d'une voix enregistrée trop bas : d'après ses passages parlés, pas d'après un choc isolé ; un micro resté muet n'est pas amplifié. */
+export function voiceLift(data: Float32Array[], rate: number): number {
+  const d = data[0]; if (!d) return 1; const N = Math.max(1, Math.round(rate * 0.05)), p: number[] = []; for (let i = 0; i < d.length; i += N) { let m = 0; for (let j = i, e = Math.min(d.length, i + N); j < e; j++) { const a = Math.abs(d[j]); if (a > m) m = a; } p.push(m); }
+  p.sort((a, b) => a - b); const loud = p[Math.floor(p.length * 0.92)] ?? 0, floor = p[Math.floor(p.length * 0.1)] ?? 0; if (loud < 0.004 || loud > 0.28 || loud < floor * 2) return 1; return Math.min(12, 0.4 / loud);
+}
+
+/** Morceau sous l'instant `t` : entre les repères, les coupes et les bords. */
+export function pieceAt(f: VideoFile, t: number): Range | null { if (f.cuts.some(([a, b]) => t >= a && t < b)) return null; const e = [0, f.ms, ...(f.splits ?? []), ...f.cuts.flat()].sort((a, b) => a - b); let a = 0, b = f.ms; for (const x of e) if (x <= t) a = x; else { b = x; break; } return b - a >= 1 ? [a, b] : null; }
 
 /** Règle la vitesse d'un passage ; les vitesses déjà posées dessous sont rognées, jamais superposées. */
 export function setSpeed(f: VideoFile, a: number, b: number, k: number, uid: () => string): string | null {

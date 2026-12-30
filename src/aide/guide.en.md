@@ -118,7 +118,7 @@ The script of a slide is the text of its PowerPoint notes. You can also edit it 
 
 ### Recording your voice
 
-1. Click **Record voice** and choose your microphone. The level should read as correct.
+1. Click **Record voice** and choose your microphone. The level should read as correct. **Do a test** records you for four seconds, then plays the result back.
 2. Click the start button and speak.
 3. Press **Space** to bring in the next animation step, then to move to the next slide. Omegia remembers these moments.
 4. Click **Stop and keep**.
@@ -187,7 +187,27 @@ A PDF, a Word document or a presentation becomes a flip book with a table of con
 
 ### Video capture
 
-Choose the screen, the camera or both, then record. During the capture, `Ctrl + Shift + F9` pauses and `Ctrl + Shift + F10` stops. When editing, drag along the timeline to choose a passage, then cut it. Clicks and shortcuts become editable annotations; the text you type is never recorded.
+Choose what you want to film: the screen, the camera or both. For each device, Omegia says what it is and warns you when a choice is a problem, such as the Windows infrared camera. **Do a test** checks the microphone and the speakers. Tick **Also record the computer's sound** to keep the sound of a video or a program.
+
+During the capture, `Ctrl + Shift + F9` pauses and `Ctrl + Shift + F10` stops. Clicks and shortcuts become editable annotations; the text you type is never recorded.
+
+### Editing the video
+
+To remove a passage, place the playhead at its start and press `S`. Do the same at its end. Go back to the piece, then press `Delete`. You can also drag along the timeline to choose a passage. The original capture is never changed.
+
+| Key | Effect |
+|---|---|
+| `Space` | Play or pause |
+| `←` and `→` | One frame back or forward |
+| `Shift` + `←` or `→` | One second |
+| `Ctrl` + `←` or `→` | Previous or next cut, mark or item |
+| `S` | Split |
+| `I` and `O` | Start and end of the passage |
+| `Delete` | Cut the passage or the piece |
+| `Q` and `W` | Cut everything before or after |
+| `+`, `-` and `0` | Timeline zoom, see everything |
+
+The **Shortcuts** button shows the full list. `Ctrl` + wheel enlarges the timeline or the picture, depending on where the mouse is; drag an enlarged picture to move it.
 
 ### Web page
 
@@ -362,6 +382,14 @@ Open **Help > Updates**. Omegia looks for a new version only when you click **Lo
 Describe what you did, with your versions of Windows and PowerPoint, on the project page: github.com/jinroh31-lgtm/omegia. The Omegia log helps to understand an error; a button in the **Help** window opens it. Do not attach a confidential presentation.
 
 ## What is new
+
+### Version 1.3
+
+- **Capture**: sound no longer drops out when the computer is busy, and a voice recorded too low is raised.
+- **Playback while editing**: picture and sound stay in step, without stutter, including across cuts.
+- **Editing**: playback bar, frame-by-frame stepping, timeline zoom down to the frame, thumbnails, picture zoom and keyboard cutting.
+- **Microphone, camera, speakers**: each device is explained, with a four-second test.
+- **Omegia tab**: new colour icons.
 
 ### Version 1.2
 

@@ -120,7 +120,7 @@ Le script d'une diapositive est le texte de ses notes PowerPoint. Vous pouvez au
 
 ### Enregistrer sa voix
 
-1. Cliquez sur **Enregistrer la voix** et choisissez votre micro. Le niveau doit indiquer « correct ».
+1. Cliquez sur **Enregistrer la voix** et choisissez votre micro. Le niveau doit indiquer « correct ». **Faire un essai** vous enregistre quatre secondes, puis vous fait entendre le résultat.
 2. Cliquez sur **Démarrer** et parlez.
 3. Appuyez sur **Espace** pour faire apparaître l'étape d'animation suivante, puis pour passer à la diapositive suivante. Omegia retient ces moments.
 4. Cliquez sur **Arrêter et garder**.
@@ -202,7 +202,27 @@ Un PDF, un document Word ou une présentation devient un livre à feuilleter, av
 
 ### Capture vidéo
 
-Choisissez l'écran, la caméra ou les deux, puis **Enregistrer**. Pendant la capture, `Ctrl + Maj + F9` met en pause et `Ctrl + Maj + F10` arrête. Au montage, glissez sur la frise pour choisir un passage, puis coupez-le. Les clics et les raccourcis deviennent des annotations modifiables ; les textes que vous tapez ne sont jamais relevés. **Insérer dans la diapositive** place la vidéo dans PowerPoint.
+Choisissez ce que vous voulez filmer : l'écran, la caméra ou les deux. Pour chaque appareil, Omegia indique ce que c'est et vous prévient quand un choix pose problème, par exemple la caméra infrarouge de Windows. **Faire un essai** vérifie le micro et les haut-parleurs. Cochez **Enregistrer aussi le son de l'ordinateur** pour garder le son d'une vidéo ou d'un logiciel.
+
+Pendant la capture, `Ctrl + Maj + F9` met en pause et `Ctrl + Maj + F10` arrête. Les clics et les raccourcis deviennent des annotations modifiables ; les textes que vous tapez ne sont jamais relevés.
+
+### Monter la vidéo
+
+Pour enlever un passage, placez la tête de lecture à son début et appuyez sur `S`. Faites de même à sa fin. Revenez sur le morceau, puis appuyez sur `Suppr`. Vous pouvez aussi glisser sur la frise pour choisir un passage. La capture d'origine n'est jamais modifiée.
+
+| Touche | Effet |
+|---|---|
+| `Espace` | Lire ou mettre en pause |
+| `←` et `→` | Une image en arrière ou en avant |
+| `Maj` + `←` ou `→` | Une seconde |
+| `Ctrl` + `←` ou `→` | Coupe, repère ou objet précédent, suivant |
+| `S` | Scinder |
+| `I` et `O` | Début et fin du passage |
+| `Suppr` | Couper le passage ou le morceau |
+| `Q` et `W` | Couper tout ce qui est avant ou après |
+| `+`, `-` et `0` | Zoom de la frise, tout voir |
+
+Le bouton **Raccourcis** montre la liste complète. `Ctrl` + molette agrandit la frise ou l'image, selon l'endroit où se trouve la souris ; l'image agrandie se déplace en la tirant. **Insérer dans la diapositive** place la vidéo dans PowerPoint.
 
 ### Page web
 
@@ -383,6 +403,14 @@ Ouvrez **Aide > Mises à jour**. Omegia ne cherche une nouvelle version que si v
 Décrivez ce que vous avez fait, avec la version de Windows et de PowerPoint, sur la page du projet : github.com/jinroh31-lgtm/omegia. Le journal d'Omegia aide à comprendre une erreur ; un bouton de la fenêtre **Aide** l'ouvre. Ne joignez pas de présentation confidentielle.
 
 ## Nouveautés
+
+### Version 1.3
+
+- **Capture** : le son ne se coupe plus quand l'ordinateur est chargé, et une voix enregistrée trop bas est remontée.
+- **Lecture au montage** : image et son restent calés, sans à-coups, y compris au passage des coupes.
+- **Montage** : barre de lecture, avance image par image, zoom de la frise jusqu'à l'image, vignettes, zoom de l'image et découpe au clavier.
+- **Micro, caméra, haut-parleurs** : chaque appareil est expliqué, avec un essai de quatre secondes.
+- **Onglet Omegia** : nouvelles icônes en couleur.
 
 ### Version 1.2
 
