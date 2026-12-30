@@ -204,7 +204,7 @@ Un PDF, un document Word ou une présentation devient un livre à feuilleter, av
 
 Choisissez ce que vous voulez filmer : l'écran, la caméra ou les deux. Pour chaque appareil, Omegia indique ce que c'est et vous prévient quand un choix pose problème, par exemple la caméra infrarouge de Windows. **Faire un essai** vérifie le micro et les haut-parleurs.
 
-Sous le micro, **Son de l'ordinateur** propose **Le garder** ou **Ne pas le garder**. Gardé, il a sa propre piste au montage : vous réglez son volume sans toucher à votre voix. Windows demande le son en même temps que l'écran : laissez la case du son cochée dans sa fenêtre.
+Sous le micro, **Son de l'ordinateur** propose **Le garder** ou **Ne pas le garder**. Gardé, il a sa propre piste au montage : vous réglez son volume sans toucher à votre voix. Windows demande le son en même temps que l'écran : activez « Partager l'audio système » dans sa fenêtre.
 
 Pendant la capture, `Ctrl + Maj + F9` met en pause et `Ctrl + Maj + F10` arrête. Les clics et les raccourcis deviennent des annotations modifiables ; les textes que vous tapez ne sont jamais relevés.
 
@@ -430,6 +430,10 @@ Ouvrez **Aide > Mises à jour**. Omegia ne cherche une nouvelle version que si v
 Décrivez ce que vous avez fait, avec la version de Windows et de PowerPoint, sur la page du projet : github.com/jinroh31-lgtm/omegia. Le journal d'Omegia aide à comprendre une erreur ; un bouton de la fenêtre **Aide** l'ouvre. Ne joignez pas de présentation confidentielle.
 
 ## Nouveautés
+
+### Version 1.4.1
+
+- **Capture** : le message sous « Son de l'ordinateur » nomme la case à activer dans la fenêtre de Windows, « Partager l'audio système ».
 
 ### Version 1.4
 

@@ -191,7 +191,7 @@ A PDF, a Word document or a presentation becomes a flip book with a table of con
 
 Choose what you want to film: the screen, the camera or both. For each device, Omegia says what it is and warns you when a choice is a problem, such as the Windows infrared camera. **Do a test** checks the microphone and the speakers.
 
-Under the microphone, the computer's sound can be kept or not. When kept, it has its own track while editing: you set its volume without touching your voice. Windows asks for the sound together with the screen: leave the sound box ticked in its window.
+Under the microphone, the computer's sound can be kept or not. When kept, it has its own track while editing: you set its volume without touching your voice. Windows asks for the sound together with the screen: turn on "Share system audio" in its window.
 
 During the capture, `Ctrl + Shift + F9` pauses and `Ctrl + Shift + F10` stops. Clicks and shortcuts become editable annotations; the text you type is never recorded.
 
@@ -409,6 +409,10 @@ Open **Help > Updates**. Omegia looks for a new version only when you click **Lo
 Describe what you did, with your versions of Windows and PowerPoint, on the project page: github.com/jinroh31-lgtm/omegia. The Omegia log helps to understand an error; a button in the **Help** window opens it. Do not attach a confidential presentation.
 
 ## What is new
+
+### Version 1.4.1
+
+- **Capture**: the message about the computer's sound names the switch to turn on in the Windows dialog, "Share system audio".
 
 ### Version 1.4
 

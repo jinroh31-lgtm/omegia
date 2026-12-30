@@ -59,7 +59,7 @@ Omegia n'envoie aucune statistique. Il n'utilise le réseau que pour ce que vous
 
 ## État du projet
 
-Version 1.4.0 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
+Version 1.4.1 : complète pour un usage courant, encore jeune. Avant de publier un cours important, faites un essai sur votre plateforme.
 
 **Essayé sur de vraies plateformes :** Moodle 5.2 avec un compte d'étudiant (SCORM 1.2, SCORM 2004 2e, 3e et 4e éditions, AICC, H5P : ouverture, reprise, réponses, note, achèvement) ; base de suivi xAPI de référence de l'ADL (reprise, réponses, réussite, fermeture).
 
